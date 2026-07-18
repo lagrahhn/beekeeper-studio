@@ -60,7 +60,7 @@
         @click.prevent="showUpgradeModal"
         class="btn btn-brand btn-icon btn-upgrade"
         v-tooltip="$t('upgrade.bannerTooltip')"
-        v-if="$store.getters.isCommunity"
+        v-if="!$hidePaidPrompts && $store.getters.isCommunity"
       >
         <i class="material-icons">stars</i> {{ $t('common.upgrade') }}
       </a>

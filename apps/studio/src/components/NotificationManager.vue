@@ -58,7 +58,7 @@ export default Vue.extend({
         clearTimeout(this.timeoutID)
         this.timeoutID = null
       }
-      if (!this.isCommunity) {
+      if (!this.isCommunity || this.$hidePaidPrompts) {
         return
       }
 
@@ -71,6 +71,7 @@ export default Vue.extend({
       }, 1000 * 60 * 5)
     },
     notifyUpsell() {
+      if (this.$hidePaidPrompts) return
       if (!this.isShowingOnboardingNoty) {
         new Noty(this.upsellNotificationOptions).show()
       }

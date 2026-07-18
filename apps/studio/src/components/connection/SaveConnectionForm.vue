@@ -16,7 +16,7 @@
     </div>
 
     <div class="form-group" v-if="folders && folders.length > 0">
-      <label>{{ $t('connection.save.folder') }} <i v-if="!isUltimate && !isCloud" class="material-icons menu-icon">stars</i></label>
+      <label>{{ $t('connection.save.folder') }} <i v-if="!isUltimate && !isCloud && !$hidePaidPrompts" class="material-icons menu-icon">stars</i></label>
       <select v-model="config.connectionFolderId" :disabled="disabled || (!isUltimate && !isCloud)">
         <option :value="null">
           {{ $t('connection.save.noFolder') }}

@@ -42,6 +42,7 @@ import PluginStoreService from '@/services/plugin/web/PluginStoreService'
 import * as UIKit from '@beekeeperstudio/ui-kit'
 import ProductTourPlugin from '@/plugins/ProductTourPlugin'
 import { i18n } from '@/plugins/I18nPlugin'
+import { HIDE_PAID_PROMPTS } from '@/common/hidePaidPrompts'
 
 (async () => {
 
@@ -183,6 +184,7 @@ import { i18n } from '@/plugins/I18nPlugin'
     })
     Vue.use(VueKeyboardTrapDirectivePlugin)
     Vue.use(ProductTourPlugin, { store, utility })
+    Vue.prototype.$hidePaidPrompts = HIDE_PAID_PROMPTS
 
     const app = new Vue({
       i18n,

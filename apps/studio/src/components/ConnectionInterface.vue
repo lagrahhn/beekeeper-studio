@@ -199,7 +199,7 @@
                       v-model="config.readOnlyMode"
                     >
                     <span>{{ $t('connection.field.readOnlyMode') }}</span>
-                    <i v-if="!isUltimate" v-tooltip="$t('connection.tooltip.readOnlyUpgrade')" class="material-icons">stars</i>
+                    <i v-if="!isUltimate && !$hidePaidPrompts" v-tooltip="$t('connection.tooltip.readOnlyUpgrade')" class="material-icons">stars</i>
                     <!-- <i class="material-icons" v-tooltip="'Limited to '">help_outlined</i> -->
                   </label>
                 </div>
@@ -254,7 +254,7 @@
             standalone
             class="connection-upgrade-panel"
           />
-          <template v-if="!config.connectionType">
+          <template v-if="!config.connectionType && !$hidePaidPrompts">
             <div class="pitch" v-if="!isUltimate">
               {{ $t('connection.pitch.upgrade') }}
               <a href="https://beekeeperstudio.io/pricing" class="">{{ $t('connection.action.upgrade') }}</a>.

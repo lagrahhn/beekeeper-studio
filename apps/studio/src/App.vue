@@ -162,8 +162,10 @@ export default Vue.extend({
     clearInterval(this.licenseInterval)
   },
   async mounted() {
-    this.notifyFreeTrial()
-    this.interval = setInterval(this.notifyFreeTrial, globals.trialNotificationInterval)
+    if (!this.$hidePaidPrompts) {
+      this.notifyFreeTrial()
+      this.interval = setInterval(this.notifyFreeTrial, globals.trialNotificationInterval)
+    }
     this.$store.dispatch('licenses/updateAll');
     this.licenseInterval = setInterval(
       () => {
@@ -201,6 +203,7 @@ export default Vue.extend({
   },
   methods: {
     notifyFreeTrial() {
+      if (this.$hidePaidPrompts) return
       Noty.closeAll('trial')
       if (this.isTrial && this.isUltimate) {
         const ta = new TimeAgo('en-US')

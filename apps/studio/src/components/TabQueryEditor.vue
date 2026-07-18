@@ -196,7 +196,7 @@
           >
             <x-label>{{ $t('query.dryRun') }}</x-label>
             <i
-              v-if="isCommunity"
+              v-if="isCommunity && !$hidePaidPrompts"
               class="material-icons menu-icon"
             >stars</i>
             <input
@@ -251,7 +251,7 @@
                   <x-label>{{ runPrimaryText(true) }}</x-label>
                   <x-shortcut :value="displayShortcut('queryEditor.primaryQueryToFileAction')" />
                   <i
-                    v-if="isCommunity"
+                    v-if="isCommunity && !$hidePaidPrompts"
                     class="material-icons menu-icon "
                   >
                     stars
@@ -264,7 +264,7 @@
                   <x-label>{{ runSecondaryText(true) }}</x-label>
                   <x-shortcut :value="displayShortcut('queryEditor.secondaryQueryToFileAction')" />
                   <i
-                    v-if="isCommunity"
+                    v-if="isCommunity && !$hidePaidPrompts"
                     class="material-icons menu-icon"
                   >
                     stars
@@ -454,7 +454,7 @@
                 >
               </div>
               <div class="form-group" v-if="queryFolders && queryFolders.length > 0">
-                <label>{{ $t('query.folder') }} <i v-if="!isUltimate && !isCloud" class="material-icons menu-icon">stars</i></label>
+                <label>{{ $t('query.folder') }} <i v-if="!isUltimate && !isCloud && !$hidePaidPrompts" class="material-icons menu-icon">stars</i></label>
                 <select v-model="query.queryFolderId" :disabled="!isUltimate && !isCloud">
                   <option :value="null">
                     {{ $t('query.noFolder') }}

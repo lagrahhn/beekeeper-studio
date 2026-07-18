@@ -28,7 +28,7 @@
             >{{ option.icon }}</i>
             <!-- NOTE (@day): this is supposed to only appear when you don't have an ult license, but this component can't use the store -->
             <i
-              v-if="option.ultimate && $store.getters.isCommunity"
+              v-if="option.ultimate && $store.getters.isCommunity && !$hidePaidPrompts"
               class="material-icons menu-icon"
             >stars</i>
           </span>

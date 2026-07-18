@@ -149,7 +149,7 @@
                 <x-label>
                   {{ $t('sidebar.entities.fromFile', { name: newTableOrCollection }) }}
                   <i
-                    v-if="$store.getters.isCommunity"
+                    v-if="$store.getters.isCommunity && !$hidePaidPrompts"
                     class="material-icons menu-icon"
                   >stars</i>
                 </x-label>

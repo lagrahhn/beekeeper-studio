@@ -14,6 +14,7 @@ import { escapeHtml } from "@shared/lib/tabulator";
 import _ from "lodash";
 // ?? not sure about this but :shrug:
 import Vue from "vue";
+import { HIDE_PAID_PROMPTS } from "@/common/hidePaidPrompts";
 
 type ColumnMenuItem = MenuObject<ColumnComponent>;
 type RangeData = Record<string, any>[];
@@ -110,7 +111,7 @@ export function createMenuItem(label: string, shortcut: string | string[] = "", 
     shortcut = shortcut[0];
   }
   if (shortcut) shortcut = `<x-shortcut value="${escapeHtml(shortcut)}" />`;
-  const ultimateIcon = ultimate ? `<i class="material-icons menu-icon">stars</i>` : '';
+  const ultimateIcon = ultimate && !HIDE_PAID_PROMPTS ? `<i class="material-icons menu-icon">stars</i>` : '';
   return `<x-menuitem>${label}${shortcut}${ultimateIcon}</x-menuitem>`;
 }
 

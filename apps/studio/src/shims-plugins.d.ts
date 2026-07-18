@@ -30,6 +30,7 @@ declare module 'vue/types/vue' {
     $confirmById(id: string): Promise<boolean>
     $vHotkeyKeymap: typeof createVHotkeyKeymap
     $CMKeymap: typeof createCodemirrorKeymap
+    $hidePaidPrompts: boolean
 
     // TODO: figure out how to add these automatically from AppEvent.ts
     registerHandlers(bindings: RootBinding[]): void

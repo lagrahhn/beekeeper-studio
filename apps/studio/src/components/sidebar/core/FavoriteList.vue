@@ -28,7 +28,7 @@
                   >
                     <x-label>{{ $t('sidebar.queries.importWorkspace') }}</x-label>
                     <i
-                      v-if="$store.getters.isCommunity"
+                      v-if="$store.getters.isCommunity && !$hidePaidPrompts"
                       class="material-icons menu-icon"
                     >stars</i>
                   </x-menuitem>
