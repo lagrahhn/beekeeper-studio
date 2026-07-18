@@ -50,10 +50,6 @@ interface ModalContext extends ModalOptions {
   noDisplay: boolean;
 }
 
-const DEFAULT_TITLE = "Are you sure?";
-const DEFAULT_MESSAGE = "This action cannot be undone.";
-const DEFAULT_YES_LABEL = "Confirm";
-const DEFAULT_NO_LABEL = "Cancel";
 const MODAL_NAME_PREFIX = "beekeeper-confirmation-modal";
 
 export default Vue.extend({
@@ -97,10 +93,10 @@ export default Vue.extend({
       const modal: ModalContext = {
         ...options,
         id: `${MODAL_NAME_PREFIX}-${this.idCounter++}`,
-        title: options.title || DEFAULT_TITLE,
-        message: options.message || DEFAULT_MESSAGE,
-        cancelLabel: options.cancelLabel || DEFAULT_NO_LABEL,
-        confirmLabel: options.confirmLabel || DEFAULT_YES_LABEL,
+        title: options.title || this.$t('modal.confirm.title'),
+        message: options.message || this.$t('modal.confirm.message'),
+        cancelLabel: options.cancelLabel || this.$t('modal.confirm.cancel'),
+        confirmLabel: options.confirmLabel || this.$t('modal.confirm.confirm'),
         noDisplay: false,
       }
       this.modals.push(modal);

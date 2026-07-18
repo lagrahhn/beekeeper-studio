@@ -48,7 +48,7 @@ export default Vue.extend({
   computed: {
     ...mapState('tabs', { 'activeTab': 'active' }),
     jsonViewerTitle() {
-      return "JSON Viewer";
+      return this.$t('sidebar.secondary.jsonViewer');
     },
     reinitializeJsonViewer() {
       return 0;

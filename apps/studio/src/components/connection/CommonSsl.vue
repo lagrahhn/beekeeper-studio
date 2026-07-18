@@ -1,7 +1,7 @@
 <template>
   <div>
     <toggle-form-area
-      title="Enable SSL"
+      :title="$t('connection.ssl.enable')"
       v-if="supportComplexSSL && supportsSsl"
     >
       <template #header>
@@ -17,16 +17,16 @@
           <div class="alert alert-info">
             <i class="material-icons-outlined">info</i>
             <div>
-              Providing certificate files is optional. By default Beekeeper will just trust the server certificate.
+              {{ $t('connection.ssl.info') }}
               <external-link href="https://docs.beekeeperstudio.io/user_guide/connecting/connecting/#ssl">
-                Read More
+                {{ $t('connection.action.readMore') }}
               </external-link>
             </div>
           </div>
         </div>
         <div class="row gutter">
           <div class="col form-group">
-            <label>CA Cert (optional)</label>
+            <label>{{ $t('connection.ssl.caCert') }}</label>
             <file-picker
               v-model="config.sslCaFile"
               :disabled="disabled || !config.ssl"
@@ -36,7 +36,7 @@
 
         <div class="row gutter">
           <div class="col form-group">
-            <label>Certificate (optional)</label>
+            <label>{{ $t('connection.ssl.cert') }}</label>
             <file-picker
               v-model="config.sslCertFile"
               :disabled="disabled || !config.ssl"
@@ -46,7 +46,7 @@
 
         <div class="row gutter">
           <div class="col form-group">
-            <label>Key File (optional)</label>
+            <label>{{ $t('connection.ssl.keyFile') }}</label>
             <file-picker
               v-model="config.sslKeyFile"
               :disabled="disabled || !config.ssl"
@@ -67,10 +67,10 @@
                 v-model="config.sslRejectUnauthorized"
                 :disabled="disabled"
               >
-              <span>Reject Unauthorized</span>
+              <span>{{ $t('connection.ssl.rejectUnauthorized') }}</span>
               <i
                 class="material-icons"
-                v-tooltip="'This only takes effect if you provide certificate files'"
+                v-tooltip="$t('connection.ssl.rejectTooltip')"
               >help_outlined</i>
             </label>
           </div>
@@ -88,7 +88,7 @@
           class="advanced-heading flex"
           :class="{enabled: config.ssl}"
         >
-          <span class="expand">Enable SSL</span>
+          <span class="expand">{{ $t('connection.ssl.enable') }}</span>
           <x-switch
             @click.prevent="toggleSsl"
             :toggled="config.ssl"

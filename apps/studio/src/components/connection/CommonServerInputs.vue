@@ -6,7 +6,7 @@
         class="form-group col"
         v-if="supportsSocketPath"
       >
-        <label for="connectionMode">Connection Mode</label>
+        <label for="connectionMode">{{ $t('connection.field.connectionMode') }}</label>
         <select
           name=""
           v-model="config.socketPathEnabled"
@@ -14,10 +14,10 @@
           :disabled="disabled"
         >
           <option :value="false">
-            Host and Port
+            {{ $t('connection.mode.hostAndPort') }}
           </option>
           <option :value="true">
-            Socket
+            {{ $t('connection.mode.socket') }}
           </option>
         </select>
       </div>
@@ -27,7 +27,7 @@
       v-show="config.socketPathEnabled"
     >
       <div class="col form-group" :class="{ s9: supportsSocketPathWithCustomPort }">
-        <label for="socketPath">Socket Path</label>
+        <label for="socketPath">{{ $t('connection.field.socketPath') }}</label>
         <input
           id="socketPath"
           class="form-control"
@@ -38,7 +38,7 @@
         >
       </div>
       <div class="col s3 form-group" v-if="supportsSocketPathWithCustomPort">
-        <label for="port">Port</label>
+        <label for="port">{{ $t('connection.field.port') }}</label>
         <masked-input
           :value="config.port"
           :type="'number'"
@@ -52,7 +52,7 @@
       v-show="!config.socketPathEnabled"
     >
       <div class="col s9 form-group">
-        <label for="Host">Host</label>
+        <label for="Host">{{ $t('connection.field.host') }}</label>
         <masked-input
           :value="config.host"
           @input="val => config.host = val"
@@ -60,7 +60,7 @@
         />
       </div>
       <div class="col s3 form-group">
-        <label for="port">Port</label>
+        <label for="port">{{ $t('connection.field.port') }}</label>
         <masked-input
           :value="config.port"
           :type="'number'"
@@ -80,7 +80,7 @@
 
     <div v-if="!hideCredentials" class="row gutter">
       <div class="col form-group" :class="[showPasswordForm ? 's6' : 's12']">
-        <label for="user">User</label>
+        <label for="user">{{ $t('connection.field.user') }}</label>
         <masked-input
           :value="config.username"
           @input="val => config.username = val"
@@ -88,7 +88,7 @@
         />
       </div>
       <div class="col s6 form-group" v-show="showPasswordForm">
-        <label for="password">{{ passwordLabel }}</label>
+        <label for="password">{{ resolvedPasswordLabel }}</label>
         <password-input v-model="config.password" :disabled="disabled" />
       </div>
     </div>
@@ -97,11 +97,11 @@
       <label
         v-if="!['cassandra', 'scylladb'].includes(config.connectionType)"
         for="defaultDatabase"
-      >Default {{ topLevelEntityName }}</label>
+      >{{ $t('connection.field.defaultEntity', { entity: topLevelEntityName }) }}</label>
       <label
         v-else
         for="defaultDatabase"
-      >Keyspace <span class="optional-text">(optional)</span></label>
+      >{{ $t('connection.field.keyspace') }} <span class="optional-text">{{ $t('connection.hint.optional') }}</span></label>
       <input
         type="text"
         class="form-control"
@@ -143,7 +143,7 @@ export default {
     },
     passwordLabel: {
       type: String,
-      default: 'Password'
+      default: null
     },
     disabled: {
       type: Boolean,
@@ -164,6 +164,9 @@ export default {
     },
     topLevelEntityName() {
       return findClient(this.config.connectionType).topLevelEntity || 'Database'
+    },
+    resolvedPasswordLabel() {
+      return this.passwordLabel ?? this.$t('connection.field.password')
     }
   },
   methods: {

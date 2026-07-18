@@ -16,17 +16,17 @@
         <div class="alert alert-warning alert-small">
           <i class="material-icons">error_outline</i>
           <div class="alert-body">
-            Run Current unavailable
+            {{ $t('query.runCurrentUnavailable') }}
           </div>
           <div class="btn-group">
             <a
               @click.prevent="copyQuerySelectionError"
               class="btn btn-flat btn-small"
-            >Copy error</a>
+            >{{ $t('query.copyError') }}</a>
             <a
               @click.prevent="openTroubleshooting"
               class="btn btn-flat btn-small"
-            >Report issue</a>
+            >{{ $t('query.reportIssue') }}</a>
           </div>
         </div>
       </div>
@@ -45,12 +45,12 @@
         <div class="alert alert-danger">
           <i class="material-icons">error_outline</i>
           <div class="alert-body">
-            This query was deleted by someone else. It is no longer editable.
+            {{ $t('query.remoteDeleted') }}
           </div>
           <a
             @click.prevent="close"
             class="btn btn-flat"
-          >Close Tab</a>
+          >{{ $t('query.closeTab') }}</a>
         </div>
       </div>
       <component
@@ -101,25 +101,25 @@
                 :toggled="!isManualCommit"
                 @click.prevent="toggleCommitMode('auto')"
                 v-tooltip="getCommitModeVTooltip({
-                  title: 'Auto commit mode',
-                  description: 'This is the way it works by default. No need to worry about it.',
+                  title: $t('query.autoCommitTooltipTitle'),
+                  description: $t('query.autoCommitDesc'),
                 })"
               >
                 <span class="togglebutton-content">
-                  {{ !isManualCommit ? 'Auto Commit' : 'Auto' }}
+                  {{ !isManualCommit ? $t('query.autoCommit') : $t('query.auto') }}
                 </span>
               </x-button>
               <x-button
                 :toggled="isManualCommit"
                 @click.prevent="toggleCommitMode('manual')"
                 v-tooltip="getCommitModeVTooltip({
-                  title: 'Manual commit mode',
-                  description: 'Write actions will require you to manually commit your changes',
+                  title: $t('query.manualCommitTooltipTitle'),
+                  description: $t('query.manualCommitDesc'),
                   learnMoreLink: 'https://docs.beekeeperstudio.io/user_guide/sql_editor/manual-transaction-management',
                 })"
               >
                 <span class="togglebutton-content">
-                  {{ isManualCommit ? 'Manual Commit' : 'Manual' }}
+                  {{ isManualCommit ? $t('query.manualCommit') : $t('query.manual') }}
                 </span>
               </x-button>
             </x-buttons>
@@ -130,8 +130,8 @@
               class="transaction-indicator"
               v-tooltip="{
                 ...getCommitModeVTooltip({
-                  title: `<i class='material-icons'>commit</i><span>Transaction active</span>`,
-                  description: 'Once committed or rolled back, it will be deactivated.',
+                  title: `<i class='material-icons'>commit</i><span>${$t('query.transactionActive')}</span>`,
+                  description: $t('query.transactionActiveDesc'),
                   learnMoreLink: 'https://docs.beekeeperstudio.io/user_guide/sql_editor/manual-transaction-management',
                   className: 'transaction-active',
                   show: showTransactionActiveTooltip,
@@ -142,7 +142,7 @@
               }"
             >
               <i class="material-icons">commit</i>
-              <span>Transaction active</span>
+              <span>{{ $t('query.transactionActive') }}</span>
             </div>
           </transition>
         </div>
@@ -153,7 +153,7 @@
               @click.prevent="manualBegin"
               class="btn btn-flat btn-small"
             >
-              Begin
+              {{ $t('query.begin') }}
             </x-button>
           </x-buttons>
 
@@ -162,7 +162,7 @@
               @click.prevent="keepAliveTransaction"
               class="btn btn-flat btn-small"
             >
-              <x-label>Keep Alive</x-label>
+              <x-label>{{ $t('query.keepAlive') }}</x-label>
             </x-button>
           </x-buttons>
           <x-buttons>
@@ -171,7 +171,7 @@
               class="btn btn-flat btn-small"
               :disabled="!hasActiveTransaction"
             >
-              <x-label>Commit</x-label>
+              <x-label>{{ $t('query.commit') }}</x-label>
             </x-button>
           </x-buttons>
           <x-buttons>
@@ -180,7 +180,7 @@
               class="btn btn-flat btn-small"
               :disabled="!hasActiveTransaction"
             >
-              <x-label>Rollback</x-label>
+              <x-label>{{ $t('query.rollback') }}</x-label>
             </x-button>
           </x-buttons>
         </div>
@@ -194,7 +194,7 @@
             :disabled="isCommunity"
             @click="dryRun = !dryRun"
           >
-            <x-label>Dry Run</x-label>
+            <x-label>{{ $t('query.dryRun') }}</x-label>
             <i
               v-if="isCommunity"
               class="material-icons menu-icon"
@@ -210,7 +210,7 @@
             class="btn btn-flat btn-small"
             :disabled="readOnly"
           >
-            Save
+            {{ $t('query.save') }}
           </x-button>
 
           <x-buttons class="" v-tooltip="runButtonTooltip">
@@ -313,7 +313,7 @@
       >
         <div class="alert alert-info">
           <i class="material-icons-outlined">info</i>
-          <span>Query {{ selectedResult + 1 }}/{{ results.length }}: No Results. {{ result.affectedRows || 0 }} rows affected. See the select box in the bottom left ↙ for more query results.</span>
+          <span>{{ $t('query.noResults', { current: selectedResult + 1, total: results.length, rows: result.affectedRows || 0 }) }}</span>
         </div>
       </div>
       <div
@@ -384,7 +384,7 @@
         <div class="dialog-content">
           <div class="dialog-c-title">
             <p>
-              Super Formatter
+              {{ $t('query.superFormatter') }}
             </p>
           </div>
           <bks-super-formatter
@@ -434,7 +434,7 @@
         >
           <div class="dialog-content">
             <div class="dialog-c-title">
-              Saved Query Name
+              {{ $t('query.savedQueryName') }}
             </div>
             <div class="modal-form">
               <div
@@ -454,10 +454,10 @@
                 >
               </div>
               <div class="form-group" v-if="queryFolders && queryFolders.length > 0">
-                <label>Folder <i v-if="!isUltimate && !isCloud" class="material-icons menu-icon">stars</i></label>
+                <label>{{ $t('query.folder') }} <i v-if="!isUltimate && !isCloud" class="material-icons menu-icon">stars</i></label>
                 <select v-model="query.queryFolderId" :disabled="!isUltimate && !isCloud">
                   <option :value="null">
-                    No folder
+                    {{ $t('query.noFolder') }}
                   </option>
                   <option v-for="f in queryFolders" :key="f.id" :value="f.id">
                     {{ f.name }}
@@ -472,13 +472,13 @@
               type="button"
               @click.prevent="$modal.hide(`save-modal-${tab.id}`)"
             >
-              Cancel
+              {{ $t('common.cancel') }}
             </button>
             <button
               class="btn btn-primary"
               type="submit"
             >
-              Save
+              {{ $t('common.save') }}
             </button>
           </div>
         </form>
@@ -501,10 +501,10 @@
         >
           <div class="dialog-content">
             <div class="dialog-c-title">
-              Provide parameter values
+              {{ $t('query.provideParams') }}
             </div>
             <div class="dialog-c-subtitle">
-              You need to use single quotes around string values. Blank values are invalid
+              {{ $t('query.provideParamsSubtitle') }}
             </div>
             <div class="modal-form">
               <div class="form-group">
@@ -533,13 +533,13 @@
               type="button"
               @click.prevent="$modal.hide(`parameters-modal-${tab.id}`)"
             >
-              Cancel
+              {{ $t('common.cancel') }}
             </button>
             <button
               class="btn btn-primary"
               type="submit"
             >
-              Run
+              {{ $t('query.run') }}
             </button>
           </div>
         </form>
@@ -1077,27 +1077,27 @@ import { KeybindingPath } from '@/common/bksConfig/BksConfigProvider'
         }
       },
       runPrimaryText(isWrite = false) {
-        const writeText = isWrite ? ' to File' : '';
+        const writeText = isWrite ? this.$t('query.toFile') : '';
 
         let runText: string;
         if (this.hasSelectedText) {
-          runText = 'Run Selection';
+          runText = this.$t('query.runSelection');
         } else if (this.primaryIsTab) {
-          runText = 'Run All';
+          runText = this.$t('query.runAll');
         } else {
-          runText = 'Run Current';
+          runText = this.$t('query.runCurrent');
         }
 
         return `${runText}${writeText}`
       },
       runSecondaryText(isWrite = false) {
-        const writeText = isWrite ? ' to File' : '';
+        const writeText = isWrite ? this.$t('query.toFile') : '';
 
         let runText: string;
         if (this.primaryIsCurrent) {
-          runText = 'Run All';
+          runText = this.$t('query.runAll');
         } else {
-          runText = 'Run Current';
+          runText = this.$t('query.runCurrent');
         }
 
         return `${runText}${writeText}`
@@ -1148,14 +1148,14 @@ import { KeybindingPath } from '@/common/bksConfig/BksConfigProvider'
 
         this.$util.send('appdb/formatter/deletePreset', { id })
           .then(() => {
-            this.$noty.success('Formatter Configuration successfully deleted')
+            this.$noty.success(this.$t('query.toast.formatterDeleted'))
             this.selectedFormatter = null
             this.handleFormatterPresetModal({ showFormatter: false })
           })
           .catch(err => {
-            const error_notice = this.$noty.error(`Formatter Configuration delete failed: ${err.message}`, {
+            const error_notice = this.$noty.error(this.$t('query.toast.formatterDeleteFailed', { message: err.message }), {
               buttons: [
-                Noty.button('Close', 'btn btn-primary', () => {
+                Noty.button(this.$t('common.close'), 'btn btn-primary', () => {
                   error_notice.close()
                 })
               ]
@@ -1171,7 +1171,7 @@ import { KeybindingPath } from '@/common/bksConfig/BksConfigProvider'
         let endpoint
 
         if (id == null){
-          notyMessage = 'Add new preset'
+          notyMessage = 'add'
           endpoint = 'appdb/formatter/newPreset'
           inputData = {
             insertValues: {
@@ -1180,7 +1180,7 @@ import { KeybindingPath } from '@/common/bksConfig/BksConfigProvider'
             }
           }
         } else {
-          notyMessage = 'Updating preset'
+          notyMessage = 'update'
           endpoint = 'appdb/formatter/updatePreset'
           inputData = {
             id,
@@ -1192,14 +1192,14 @@ import { KeybindingPath } from '@/common/bksConfig/BksConfigProvider'
 
         this.$util.send(endpoint, inputData)
           .then((presetValues) => {
-            this.$noty.success(`${notyMessage} complete`)
+            this.$noty.success(this.$t(notyMessage === 'add' ? 'query.toast.presetAddComplete' : 'query.toast.presetUpdateComplete'))
             this.selectedFormatter = { id: presetValues.id, ...presetValues.config }
             presetId = presetValues.id
           })
           .catch(err => {
-            const error_notice = this.$noty.error(`${notyMessage} failed: ${err.message}`, {
+            const error_notice = this.$noty.error(this.$t(notyMessage === 'add' ? 'query.toast.presetAddFailed' : 'query.toast.presetUpdateFailed', { message: err.message }), {
               buttons: [
-                Noty.button('Close', 'btn btn-primary', () => {
+                Noty.button(this.$t('common.close'), 'btn btn-primary', () => {
                   error_notice.close()
                 })
               ]
@@ -1302,7 +1302,7 @@ import { KeybindingPath } from '@/common/bksConfig/BksConfigProvider'
         if (this.running && this.runningQuery) {
           this.running = false
           this.tab.isRunning = false
-          this.info = 'Query Execution Cancelled'
+          this.info = this.$t('query.cancelled')
           await this.runningQuery.cancel();
           this.runningQuery = null;
         }
@@ -1325,9 +1325,9 @@ import { KeybindingPath } from '@/common/bksConfig/BksConfigProvider'
           this.$refs.table.rebuildColumns()
 
           if (!resultEditData.some((e) => e.editable)) {
-            this.$noty.warning("Editing results cannot be enabled because no primary keys are included in the query", {
+            this.$noty.warning(this.$t('query.toast.editingNoPk'), {
               buttons: [
-                Noty.button('Learn More', 'btn btn-primary', () => {
+                Noty.button(this.$t('common.learnMore'), 'btn btn-primary', () => {
                   window.main.openExternally('https://beekeeperstudio.io/user_guide_sql_editor/editing-data.md')
                 })
               ]
@@ -1426,10 +1426,10 @@ import { KeybindingPath } from '@/common/bksConfig/BksConfigProvider'
               this.tab.title = this.query.title
               this.originalText = this.query.text
             })
-            this.$noty.success('Query Saved')
+            this.$noty.success(this.$t('query.saved'))
           } catch (ex) {
             this.saveError = ex
-            this.$noty.error(`Save Error: ${ex.message}`)
+            this.$noty.error(this.$t('query.saveError', { message: ex.message }))
           }
         }
       },
@@ -1443,9 +1443,9 @@ import { KeybindingPath } from '@/common/bksConfig/BksConfigProvider'
         const connectionType = this.connectionType === 'postgresql' ? 'postgres' : this.connectionType;
         this.transactionTimeoutWarningListenerId = this.$util.addListener(`transactionTimeoutWarning/${this.tab.id}`, () => {
           this.showKeepAlive = true;
-          this.warningNoty = this.$noty.warning(`The Transaction in ${this.tab?.query?.title ?? this.tab?.title } will be automatically rolled back soon!`, {
+          this.warningNoty = this.$noty.warning(this.$t('query.toast.transactionRollbackSoon', { title: this.tab?.query?.title ?? this.tab?.title }), {
             buttons: [
-              Noty.button('Show Tab', "btn btn-primary", () => {
+              Noty.button(this.$t('query.toast.showTab'), "btn btn-primary", () => {
                 this.$store.dispatch('tabs/setActive', this.tab);
               })
             ],
@@ -1455,9 +1455,9 @@ import { KeybindingPath } from '@/common/bksConfig/BksConfigProvider'
 
         this.transactionTimeoutListenerId = this.$util.addListener(`transactionTimedOut/${this.tab.id}`, () => {
           this.toggleCommitMode();
-          this.$noty.info("Transaction timed out and was automatically rolled back.", {
+          this.$noty.info(this.$t('query.toast.transactionTimedOut'), {
             buttons: [
-              Noty.button('Show Tab', "btn btn-primary", () => {
+              Noty.button(this.$t('query.toast.showTab'), "btn btn-primary", () => {
                 this.$store.dispatch('tabs/setActive', this.tab);
               })
             ]
@@ -1806,7 +1806,7 @@ import { KeybindingPath } from '@/common/bksConfig/BksConfigProvider'
         await this.connection.commitTransaction(this.tab.id);
         await this.connection.releaseConnection(this.tab.id);
         this.hasActiveTransaction = false;
-        this.$noty.success("Successfully committed transaction")
+        this.$noty.success(this.$t('query.toast.transactionCommitted'))
 
         if (this.enteredTransactionFromIdent) {
           await this.toggleCommitMode();
@@ -1819,7 +1819,7 @@ import { KeybindingPath } from '@/common/bksConfig/BksConfigProvider'
         this.showKeepAlive = false;
         this.maybeCloseWarningNoty();
         this.hasActiveTransaction = false;
-        this.$noty.success("Successfully rolled back transaction")
+        this.$noty.success(this.$t('query.toast.transactionRolledBack'))
 
         if (this.enteredTransactionFromIdent) {
           await this.toggleCommitMode();

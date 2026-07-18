@@ -7,12 +7,12 @@
     >
       <i class="material-icons">error_outline</i>
       <div>
-        {{ warning.message }}
+        {{ $t(warning.messageKey) }}
         <a
           v-if="warning.link"
           :href="warning.link"
         >
-          {{ warning.linkText || 'Read more' }}
+          {{ $t(warning.linkTextKey || 'common.readMore') }}
         </a>
       </div>
     </div>

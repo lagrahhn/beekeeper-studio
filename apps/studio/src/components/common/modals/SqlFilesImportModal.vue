@@ -7,7 +7,7 @@
     <div v-kbd-focus="true">
       <div class="dialog-content">
         <div class="dialog-c-title">
-          Import SQL Files into Saved Queries
+          {{ $t('modal.importSql.title') }}
         </div>
         <a
           class="close-btn btn btn-fab"
@@ -17,21 +17,14 @@
           <i class="material-icons">clear</i>
         </a>
         <div class="message">
-          This will make a copy of your .sql files and add them to your Beekeeper
-          Studio saved queries. Any changes to the original .sql files will not be
-          reflected in Beekeeper Studio.
+          {{ $t('modal.importSql.body') }}
         </div>
         <div class="file-picker-wrapper">
           <file-picker
             v-model="files"
             multiple
-            button-text="Choose Files"
-            :options="{
-              filters: [
-                { name: 'SQL files (*.sql, *.txt)', extensions: ['sql', 'txt'] },
-                { name: 'All files', extensions: ['*'] },
-              ],
-            }"
+            :button-text="$t('modal.importSql.choose')"
+            :options="filePickerOptions"
           />
         </div>
       </div>
@@ -41,7 +34,7 @@
           type="button"
           @click="close"
         >
-          Cancel
+          {{ $t('common.cancel') }}
         </button>
         <button
           class="btn btn-primary"
@@ -49,7 +42,7 @@
           :disabled="files.length === 0"
           @click="submit"
         >
-          Import
+          {{ $t('common.import') }}
         </button>
       </div>
     </div>
@@ -77,6 +70,14 @@ export default {
     },
     rootBindings() {
       return [{ event: AppEvent.promptSqlFilesImport, handler: this.open }];
+    },
+    filePickerOptions() {
+      return {
+        filters: [
+          { name: this.$t('modal.importSql.sqlFilesFilter'), extensions: ['sql', 'txt'] },
+          { name: this.$t('modal.importSql.allFilesFilter'), extensions: ['*'] },
+        ],
+      };
     },
   },
   methods: {

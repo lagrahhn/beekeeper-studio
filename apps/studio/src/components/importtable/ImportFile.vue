@@ -2,10 +2,10 @@
   <div class="import mini-wrap">
     <form class="import-section-wrapper card-flat padding">
       <h3 class="card-title">
-        Choose file
+        {{ $t('import.chooseFile') }}
       </h3>
       <div class="form-group">
-        <label for="fileName">Select File To Import (.csv, .xlsx, .json, .jsonl only)</label>
+        <label for="fileName">{{ $t('import.selectFileLabel') }}</label>
         <file-picker
           v-model="fileName"
           :options="filePickerOptions"
@@ -20,11 +20,11 @@
               type="checkbox"
               v-model="trimWhitespaces"
               class="form-control"
-            > Automatically Trim Whitespace
+            > {{ $t('import.trimWhitespace') }}
           </label>
         </div>
         <toggle-form-area
-          title="Auto Detect Separators"
+          :title="$t('import.autoDetectSeparators')"
           :hide-toggle="true"
           :expanded="!isAutodetect"
         >
@@ -44,7 +44,7 @@
               <div class="col s6">
                 <div class="form-group">
                   <label for="columnDelimeter">
-                    Column Separator
+                    {{ $t('import.columnSeparator') }}
                   </label>
                   <input
                     type="text"
@@ -55,7 +55,7 @@
                 </div>
                 <div class="form-group">
                   <label for="quoteCharacter">
-                    Text Quote Character
+                    {{ $t('import.textQuoteCharacter') }}
                   </label>
                   <input
                     type="text"
@@ -68,7 +68,7 @@
               <div class="col s6">
                 <div class="form-group">
                   <label for="escapeCharacter">
-                    Escape Character
+                    {{ $t('import.escapeCharacter') }}
                   </label>
                   <input
                     type="text"
@@ -79,7 +79,7 @@
                 </div>
                 <div class="form-group">
                   <label for="newlineCharacter">
-                    Newline Character
+                    {{ $t('import.newlineCharacter') }}
                   </label>
                   <input
                     type="text"
@@ -93,8 +93,8 @@
           </template>
         </toggle-form-area>
         <div class="options-wrapper flex-row">
-          <toggle-form-area title="Null Value Detection">
-            <label>Select which values should be interpreted as NULL</label>
+          <toggle-form-area :title="$t('import.nullValueDetection')">
+            <label>{{ $t('import.nullValueHint') }}</label>
             <fieldset class="form-group row gutters">
               <div class="col s6">
                 <label class="checkbox-group">
@@ -103,7 +103,7 @@
                     value=""
                     v-model="nullableValues"
                     class="form-control"
-                  > Empty String
+                  > {{ $t('import.emptyString') }}
                 </label>
                 <label class="checkbox-group">
                   <input
@@ -139,8 +139,8 @@
           class="options-wrapper flex-row"
           v-if="this.fileType === 'xlsx'"
         >
-          <toggle-form-area title="Select Sheet to import">
-            <label>Only 1 sheet can be imported at a time.</label>
+          <toggle-form-area :title="$t('import.selectSheet')">
+            <label>{{ $t('import.oneSheetOnly') }}</label>
             <fieldset class="form-group row gutters">
               <div class="col s6">
                 <label
@@ -168,7 +168,7 @@
             type="button"
             @click.prevent="previewFile"
           >
-            Preview File With Selection
+            {{ $t('import.previewFile') }}
           </button>
           <button
             class="btn btn-primary btn-icon"
@@ -176,7 +176,7 @@
             :disabled="!this.fileName"
             @click.prevent="$emit('finish')"
           >
-            <span>Map to Table</span>
+            <span>{{ $t('import.mapToTable') }}</span>
             <span class="material-icons">
               keyboard_arrow_right
             </span>
@@ -186,7 +186,7 @@
     </form>
     <div>
       <h3 v-show="tabulator">
-        Parsed File Preview
+        {{ $t('import.parsedPreview') }}
       </h3>
       <div
         class="file-picker-wrapper"
@@ -244,7 +244,7 @@
       filePickerOptions() {
         return {
           filters: [
-            { name: 'Import Files', extensions: ['csv', 'json', 'jsonl', 'xlsx']}
+            { name: this.$t('import.importFiles'), extensions: ['csv', 'json', 'jsonl', 'xlsx']}
           ]
         }
       },
@@ -307,7 +307,7 @@
           data: data,
           columns: tableColumns,
           renderHorizontal: 'virtual',
-          placeholder: 'No Data',
+          placeholder: this.$t('common.noData'),
           width: '100%',
           columnDefaults: {
             resizable: false,

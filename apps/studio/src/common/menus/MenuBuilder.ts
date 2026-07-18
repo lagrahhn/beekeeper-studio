@@ -2,6 +2,7 @@ import DefaultMenu from './BaseMenuBuilder'
 import { IMenuActionHandler } from '@/common/interfaces/IMenuActionHandler'
 import { IGroupedUserSettings } from '../transport/TransportUserSetting'
 import { IPlatformInfo } from '../IPlatformInfo'
+import { t } from '@/common/i18n'
 
 export default class extends DefaultMenu {
   constructor(settings: IGroupedUserSettings, handler: IMenuActionHandler, platformInfo: IPlatformInfo, private bksConfig: IBksConfig) {
@@ -10,7 +11,7 @@ export default class extends DefaultMenu {
 
   viewMenu(): Electron.MenuItemConstructorOptions {
     const result: Electron.MenuItemConstructorOptions = {
-      label: 'View',
+      label: t('menu.view'),
       role: 'viewMenu',
       submenu: [
         this.menuItems.zoomreset,
@@ -41,7 +42,7 @@ export default class extends DefaultMenu {
   devMenu() {
     return {
       id: 'dev',
-      label: 'Dev',
+      label: t('menu.dev'),
       submenu: [
         this.menuItems.reload,
         this.menuItems.simulatePlatform,
@@ -53,7 +54,7 @@ export default class extends DefaultMenu {
   helpMenu() {
     const helpMenu: Electron.MenuItemConstructorOptions = {
       id: "help",
-      label: "Help",
+      label: t('menu.help'),
       role: "help",
       submenu: [
         this.menuItems.keyboardShortcuts,
@@ -84,7 +85,7 @@ export default class extends DefaultMenu {
     const appMenu: Electron.MenuItemConstructorOptions[] = []
     if (this.platformInfo.isMac) {
       appMenu.push({
-        label: "Beekeeper Studio",
+        label: t('menu.app'),
         role: "appMenu",
         submenu: [
           this.menuItems.about,
@@ -103,7 +104,7 @@ export default class extends DefaultMenu {
 
     const fileMenu: Electron.MenuItemConstructorOptions = {
       id: 'file',
-      label: 'File',
+      label: t('menu.file'),
       role: 'fileMenu',
       submenu: [
         this.menuItems.newWindow,
@@ -121,7 +122,7 @@ export default class extends DefaultMenu {
     const windowMenu: Electron.MenuItemConstructorOptions[] = []
     if (this.platformInfo.isMac) {
       windowMenu.push({
-        label: 'Window',
+        label: t('menu.window'),
         role: 'windowMenu'
       })
     }
@@ -131,7 +132,7 @@ export default class extends DefaultMenu {
       fileMenu,
       {
         id: 'edit',
-        label: 'Edit',
+        label: t('menu.edit'),
         role: 'editMenu',
         submenu: [
           this.menuItems.undo,
@@ -147,7 +148,7 @@ export default class extends DefaultMenu {
       this.viewMenu(),
       {
         id: "tools",
-        label: "Tools",
+        label: t('menu.tools'),
         submenu: [
           this.menuItems.backupDatabase,
           this.menuItems.restoreDatabase,

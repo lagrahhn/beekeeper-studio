@@ -1,7 +1,7 @@
 <template>
   <div class="save-connection expand">
     <h3 class="dialog-c-title">
-      Save Connection
+      {{ $t('connection.save.title') }}
     </h3>
     <div class="form-group">
       <input
@@ -10,16 +10,16 @@
         @keydown.enter.prevent.stop="save"
         type="text"
         v-model="config.name"
-        placeholder="Connection Name"
+        :placeholder="$t('connection.save.namePlaceholder')"
         :disabled="disabled"
       >
     </div>
 
     <div class="form-group" v-if="folders && folders.length > 0">
-      <label>Folder <i v-if="!isUltimate && !isCloud" class="material-icons menu-icon">stars</i></label>
+      <label>{{ $t('connection.save.folder') }} <i v-if="!isUltimate && !isCloud" class="material-icons menu-icon">stars</i></label>
       <select v-model="config.connectionFolderId" :disabled="disabled || (!isUltimate && !isCloud)">
         <option :value="null">
-          No folder
+          {{ $t('connection.save.noFolder') }}
         </option>
         <option v-for="f in folders" :key="f.id" :value="f.id">
           {{ f.name }}
@@ -40,10 +40,10 @@
           v-model="config.rememberPassword"
           :disabled="disabled"
         >
-        <span>Save Passwords</span>
+        <span>{{ $t('connection.save.rememberPassword') }}</span>
         <i
           class="material-icons"
-          v-tooltip="'Passwords are encrypted when saved'"
+          v-tooltip="$t('connection.save.passwordTooltip')"
         >help_outlined</i>
       </label>
       <span class="expand" />
@@ -61,14 +61,14 @@
         @click.prevent="$emit('cancel')"
         :disabled="disabled"
       >
-        Cancel
+        {{ $t('connection.action.cancel') }}
       </button>
       <button
         class="btn btn-primary save"
         @click.prevent="save"
         :disabled="disabled"
       >
-        Save
+        {{ $t('connection.action.save') }}
       </button>
     </div>
   </div>

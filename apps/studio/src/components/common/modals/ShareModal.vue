@@ -15,14 +15,14 @@
               }}
             </h2>
           </template>
-          <h2 v-else>Share</h2>
+          <h2 v-else>{{ $t('modal.share.title') }}</h2>
         </div>
-        <div class="modal-subtitle">Share & Permissions</div>
+        <div class="modal-subtitle">{{ $t('modal.share.subtitle') }}</div>
       </div>
     </template>
     <template v-if="subject">
       <div class="member-access">
-        <h3>Who has access</h3>
+        <h3>{{ $t('modal.share.whoHasAccess') }}</h3>
 
         <ul>
           <li class="access-grant">
@@ -30,15 +30,15 @@
               <i class="material-icons-outlined">people_alt</i>
             </div>
             <div class="label">
-              <span>Your team</span>
+              <span>{{ $t('modal.share.yourTeam') }}</span>
               <div class="hint" v-if="teamPermission === 'edit'">
-                Your team has full editing access
+                {{ $t('modal.share.teamFullEdit') }}
               </div>
               <div class="hint" v-else-if="teamPermission === 'view'">
-                Your team can view but not edit
+                {{ $t('modal.share.teamViewOnly') }}
               </div>
               <div class="hint" v-else-if="teamPermission === 'no-access'">
-                Only team members that are listed below have access
+                {{ $t('modal.share.teamListedOnly') }}
               </div>
               <div class="hint error" v-if="teamPermissionError" v-text="teamPermissionError.userMessage" />
             </div>
@@ -46,16 +46,16 @@
               <loading-spinner v-if="loadingTeamPermission" />
               <select class="auto-width" v-if="subject.canManage" :value="teamPermission"
                 :disabled="loadingTeamPermission" @change="changeTeamPermission($event.target.value)">
-                <option value="view">can view</option>
-                <option value="edit">can edit</option>
-                <option value="no-access">No access</option>
+                <option value="view">{{ $t('modal.share.canView') }}</option>
+                <option value="edit">{{ $t('modal.share.canEdit') }}</option>
+                <option value="no-access">{{ $t('modal.share.noAccess') }}</option>
               </select>
               <template v-else>
-                <template v-if="teamPermission === 'view'">can view</template>
+                <template v-if="teamPermission === 'view'">{{ $t('modal.share.canView') }}</template>
                 <template v-else-if="teamPermission === 'edit'">
-                  can edit
+                  {{ $t('modal.share.canEdit') }}
                 </template>
-                <template v-else>No access</template>
+                <template v-else>{{ $t('modal.share.noAccess') }}</template>
               </template>
             </div>
           </li>
@@ -63,18 +63,18 @@
             <div class="icon">{{ getInitials(subject.membership.name) }}</div>
             <div class="label">
               <span>{{ subject.membership.name }}</span>
-              <span v-if="isItYou(subject.membership.userId)"> (You)</span>
+              <span v-if="isItYou(subject.membership.userId)"> {{ $t('modal.share.you') }}</span>
             </div>
-            <div class="access">Owner</div>
+            <div class="access">{{ $t('modal.share.owner') }}</div>
           </li>
           <!-- We don't want to show admin if it's the same user as the owner -->
           <li class="access-grant" v-if="subject.membership.userId !== workspace.owner.id">
             <div class="icon">{{ getInitials(workspace.owner.name) }}</div>
             <div class="label">
               <span>{{ workspace.owner.name }}</span>
-              <span v-if="isItYou(workspace.owner.id)"> (You)</span>
+              <span v-if="isItYou(workspace.owner.id)"> {{ $t('modal.share.you') }}</span>
             </div>
-            <div class="access">Admin</div>
+            <div class="access">{{ $t('modal.share.admin') }}</div>
           </li>
           <li class="access-grant" v-for="grant of accessGrants" :key="grant.id" :class="{
             highlight: highlightedMembers.includes(grant.membershipId),
@@ -82,7 +82,7 @@
             <div class="icon">{{ getInitials(grant.membership.name) }}</div>
             <div class="label">
               {{ grant.membership.name }}
-              <span v-if="isItYou(grant.membership.userId)"> (You)</span>
+              <span v-if="isItYou(grant.membership.userId)"> {{ $t('modal.share.you') }}</span>
             </div>
             <div class="access">
               <loading-spinner v-if="loadingGrants.includes(grant.id)" />
@@ -91,17 +91,17 @@
                   ? removeAccess(grant)
                   : changeAccess(grant, $event.target.value)
                 " v-if="subject.canManage" :disabled="loadingGrants.includes(grant.id)">
-                <option value="view">can view</option>
-                <option value="edit">can edit</option>
+                <option value="view">{{ $t('modal.share.canView') }}</option>
+                <option value="edit">{{ $t('modal.share.canEdit') }}</option>
                 <hr />
-                <option value="remove">Remove</option>
+                <option value="remove">{{ $t('modal.share.remove') }}</option>
               </select>
               <template v-else>
                 <template v-if="grantToPermission(grant) === 'view'">
-                  can view
+                  {{ $t('modal.share.canView') }}
                 </template>
                 <template v-else-if="grantToPermission(grant) === 'edit'">
-                  can edit
+                  {{ $t('modal.share.canEdit') }}
                 </template>
               </template>
             </div>
@@ -122,29 +122,29 @@
       <div class="add-member-access" v-if="subject.canManage">
         <div class="search-members">
           <div class="form-group">
-            <label for="share-modal-search-member">Add member access</label>
+            <label for="share-modal-search-member">{{ $t('modal.share.addMemberAccess') }}</label>
             <div class="input-wrapper">
-              <multi-select input-id="share-modal-search-member" placeholder="Search a member" v-model="search"
+              <multi-select input-id="share-modal-search-member" :placeholder="$t('modal.share.searchMember')" v-model="search"
                 option-label="name" :focus-trigger="focusTrigger" :suggestions="memberships"
                 :selected-options="selectedMembers" @item-add="handleMemberAdd" @item-remove="handleMemberRemove"
                 @keyup.esc.stop @keydown.esc.stop>
                 <template #empty-state v-if="loadingMemberships">
-                  Loading ...
+                  {{ $t('modal.share.loading') }}
                 </template>
                 <template #selected-option="{ option }">
                   {{ option.name }}
                 </template>
               </multi-select>
               <select v-show="search.length > 0 || selectedMembers.length > 0" v-model="permission" class="auto-width">
-                <option value="view">can view</option>
-                <option value="edit">can edit</option>
+                <option value="view">{{ $t('modal.share.canView') }}</option>
+                <option value="edit">{{ $t('modal.share.canEdit') }}</option>
               </select>
             </div>
           </div>
           <button class="btn btn-primary btn-icon add-btn" type="button"
             :disabled="selectedMembers.length === 0 || savingGrants" @click="addSelectedMembers">
             <i class="material-icons">add</i>
-            Add
+            {{ $t('modal.share.add') }}
           </button>
         </div>
       </div>

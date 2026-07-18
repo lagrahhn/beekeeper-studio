@@ -14,10 +14,12 @@ const ensureInstalled = [
 const isWatching = process.argv[2] === 'watch';
 
 function getElectronBinary() {
-  const winLinux = path.join('../../node_modules/electron/dist/electron')
+  const win = path.join('../../node_modules/electron/dist/electron.exe')
+  const linux = path.join('../../node_modules/electron/dist/electron')
   const mac = path.join('../../node_modules/electron/dist/Electron.app/Contents/MacOS/Electron')
-  const result = process.platform === 'darwin' ? mac : winLinux
-  return path.resolve(result)
+  if (process.platform === 'darwin') return path.resolve(mac)
+  if (process.platform === 'win32') return path.resolve(win)
+  return path.resolve(linux)
 }
 
 let electronBin
@@ -49,7 +51,11 @@ const configWatchers = {}
 // electron restart.
 const restartElectron = _.debounce(() => {
   if (electron) {
-    process.kill(electron.pid, 'SIGINT')
+    // Remove exit listener before kill so an intentional restart is not
+    // treated as a crash. On Windows, process.kill(..., 'SIGINT') often
+    // exits with code 1 and signal=null, which would otherwise kill the watcher.
+    electron.removeAllListeners('exit')
+    electron.kill()
   }
   // start electron again
   electron = spawn(electronBin, ['.'], { stdio: 'inherit' })

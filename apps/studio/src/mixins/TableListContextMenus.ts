@@ -8,25 +8,19 @@ function disabled(...args: boolean[]) {
   return args.some((v) => v) ? 'disabled' : '';
 }
 
-function disabledTitle(dialectName: string, feature: string, isDisabled: boolean, isReadOnly: boolean): string {
-  if (isReadOnly) return 'Read-only mode is enabled';
-  if (isDisabled) return `${feature} is not supported for ${dialectName}`;
-  return '';
-}
-
 export default {
-  data() {
-    // HACK (@day): this stuff will be removed once we get write mode working for BQ
-    const isBQClass = this.$store.getters.dialect === 'bigquery' ? 'disabled' : '';
-    return {
-      routineMenuOptions: [
+  computed: {
+    routineMenuOptions(): ContextOption[] {
+      // HACK (@day): this stuff will be removed once we get write mode working for BQ
+      const isBQClass = this.$store.getters.dialect === 'bigquery' ? 'disabled' : '';
+      return [
         {
-          name: "Copy Name",
+          name: this.$t('sidebar.context.copyName'),
           slug: 'copy-name',
           handler: this.routineMenuClick
         },
         {
-          name: "Hide",
+          name: this.$t('common.hide'),
           slug: 'hide-entity',
           handler: ({ item }) => {
             this.trigger(AppEvent.toggleHideEntity, item, true)
@@ -36,48 +30,51 @@ export default {
           type: 'divider',
         },
         {
-          name: "SQL: Create",
+          name: this.$t('sidebar.context.sqlCreate'),
           slug: 'sql-create',
           class: isBQClass,
           handler: this.routineMenuClick
         },
-      ] as ContextOption[],
-
-    }
-  },
-  computed: {
-    tableMenuOptions() {
+      ]
+    },
+    tableMenuOptions(): ContextOption[] {
       const dialect: DialectData = this.$store.getters.dialectData;
       const dialectName: string = this.$store.getters.dialect;
       const usedConfig: IConnection = this.$store.state.usedConfig;
+      const t = this.$t.bind(this)
+      const disabledTitle = (featureKey: string, isDisabled: boolean, isReadOnly: boolean): string => {
+        if (isReadOnly) return t('sidebar.context.readOnly')
+        if (isDisabled) return t('sidebar.context.unsupported', { feature: t(featureKey), dialect: dialectName })
+        return ''
+      }
       return [
         {
-          name: "View Data",
+          name: t('sidebar.context.viewData'),
           slug: 'view-data',
           handler: ({ item }) => {
             this.$root.$emit(AppEvent.loadTable, { table: item })
           }
         },
         {
-          name: "View Structure",
+          name: t('sidebar.context.viewStructure'),
           slug: 'view-structure',
           handler: ({ item }) => {
             this.$root.$emit(AppEvent.openTableProperties, { table: item })
           }
         },
         {
-          name: "Export To File",
+          name: t('sidebar.context.exportToFile'),
           slug: 'export',
           class: disabled(dialect.disabledFeatures?.exportTable),
-          title: disabledTitle(dialectName, 'Export', !!dialect.disabledFeatures?.exportTable, false),
+          title: disabledTitle('sidebar.context.feature.export', !!dialect.disabledFeatures?.exportTable, false),
           handler: ({ item }) => {
             this.trigger(AppEvent.beginExport, { table: item })
           }
         },
         {
-          name: "Import from File",
+          name: t('sidebar.context.importFromFile'),
           class: disabled(dialect.disabledFeatures?.importFromFile, usedConfig.readOnlyMode),
-          title: disabledTitle(dialectName, 'Import', !!dialect.disabledFeatures?.importFromFile, usedConfig.readOnlyMode),
+          title: disabledTitle('sidebar.context.feature.import', !!dialect.disabledFeatures?.importFromFile, usedConfig.readOnlyMode),
           slug: 'import',
           ultimate: true,
           handler: ({ item }) => {
@@ -88,14 +85,14 @@ export default {
           type: 'divider'
         },
         {
-          name: "Copy Name",
+          name: t('sidebar.context.copyName'),
           slug: 'copy-name',
           handler: ({ item }) => {
             this.$copyText(item.name)
           }
         },
         {
-          name: "Hide",
+          name: t('common.hide'),
           slug: 'hide-entity',
           handler: ({ item }) => {
             this.trigger(AppEvent.toggleHideEntity, item, true)
@@ -106,16 +103,16 @@ export default {
           type: 'divider'
         },
         {
-          name: "SQL: Create",
+          name: t('sidebar.context.sqlCreate'),
           slug: 'sql-create',
           class: disabled(dialect.disabledFeatures?.sqlCreate),
-          title: disabledTitle(dialectName, 'SQL: Create', !!dialect.disabledFeatures?.sqlCreate, false),
+          title: disabledTitle('sidebar.context.feature.sqlCreate', !!dialect.disabledFeatures?.sqlCreate, false),
           handler: ({ item }) => {
             this.$root.$emit('loadTableCreate', item)
           }
         },
         {
-          name: "Rename",
+          name: t('common.rename'),
           slug: 'rename',
           class: ({ item  }) => {
             if (item.entityType === 'table' && dialect.disabledFeatures?.alter?.renameTable) {
@@ -130,12 +127,12 @@ export default {
             return ''
           },
           title: ({ item }) => {
-            if (usedConfig.readOnlyMode) return 'Read-only mode is enabled';
+            if (usedConfig.readOnlyMode) return t('sidebar.context.readOnly')
             if (item.entityType === 'table' && dialect.disabledFeatures?.alter?.renameTable) {
-              return `Rename is not supported for ${dialectName}`;
+              return t('sidebar.context.unsupported', { feature: t('sidebar.context.feature.rename'), dialect: dialectName })
             }
             if (item.entityType === 'view' && dialect.disabledFeatures?.alter?.renameView) {
-              return `Rename is not supported for ${dialectName}`;
+              return t('sidebar.context.unsupported', { feature: t('sidebar.context.feature.rename'), dialect: dialectName })
             }
             return '';
           },
@@ -147,40 +144,41 @@ export default {
           }
         },
         {
-          name: "Drop",
+          name: t('sidebar.context.drop'),
           slug: 'sql-drop',
           class: disabled(dialect.disabledFeatures?.dropTable, usedConfig.readOnlyMode),
-          title: disabledTitle(dialectName, 'Drop', !!dialect.disabledFeatures?.dropTable, usedConfig.readOnlyMode),
+          title: disabledTitle('sidebar.context.feature.drop', !!dialect.disabledFeatures?.dropTable, usedConfig.readOnlyMode),
           handler: ({ item }) => {
             this.$root.$emit(AppEvent.dropDatabaseElement, { item, action: 'drop' })
           }
         },
         {
-          name: "Truncate",
+          name: t('sidebar.context.truncate'),
           slug: 'sql-truncate',
           class: disabled(dialect.disabledFeatures?.truncateElement, usedConfig.readOnlyMode),
-          title: disabledTitle(dialectName, 'Truncate', !!dialect.disabledFeatures?.truncateElement, usedConfig.readOnlyMode),
+          title: disabledTitle('sidebar.context.feature.truncate', !!dialect.disabledFeatures?.truncateElement, usedConfig.readOnlyMode),
           handler: ({ item }) => {
             this.$root.$emit(AppEvent.dropDatabaseElement, { item, action: 'truncate' })
           }
         },
         {
-          name: "Duplicate",
+          name: t('common.duplicate'),
           slug: 'sql-duplicate',
           class: disabled(dialect.disabledFeatures?.duplicateTable, usedConfig.readOnlyMode),
-          title: disabledTitle(dialectName, 'Duplicate', !!dialect.disabledFeatures?.duplicateTable, usedConfig.readOnlyMode),
+          title: disabledTitle('sidebar.context.feature.duplicate', !!dialect.disabledFeatures?.duplicateTable, usedConfig.readOnlyMode),
           handler: ({ item }) => {
             this.$root.$emit(AppEvent.duplicateDatabaseTable, { item, action: 'duplicate' })
           }
         },
-      ] as ContextOption[]
+      ]
     },
-    schemaMenuOptions() {
+    schemaMenuOptions(): ContextOption[] {
       const dialect: DialectData = this.$store.getters.dialectData;
+      const t = this.$t.bind(this)
 
       return [
         {
-          name: "Hide",
+          name: t('common.hide'),
           slug: 'hide-schema',
           handler: ({ item }) => {
             this.trigger(AppEvent.toggleHideSchema, item, true)
@@ -188,13 +186,13 @@ export default {
         },
         { type: 'divider' },
         {
-          name: "Rename",
+          name: t('common.rename'),
           slug: 'rename',
           class: dialect.disabledFeatures?.alter?.renameSchema ? 'disabled' : '',
           handler: ({ item }) => this.trigger(AppEvent.setDatabaseElementName, { type: DatabaseElement.SCHEMA, item })
         },
         {
-          name: "Drop",
+          name: t('sidebar.context.drop'),
           slug: 'sql-drop',
           disabled: disabled(dialect.disabledFeatures?.dropSchema),
           handler: ({ item }) => {
@@ -202,14 +200,14 @@ export default {
           }
         },
         {
-          name: "Truncate",
+          name: t('sidebar.context.truncate'),
           slug: 'sql-truncate',
           class: disabled(dialect.disabledFeatures?.truncateElement),
           handler: ({ item }) => {
             this.$root.$emit(AppEvent.dropDatabaseElement, {item, action: 'truncate'})
           }
         },
-      ] as ContextOption[]
+      ]
     }
   },
   methods: {

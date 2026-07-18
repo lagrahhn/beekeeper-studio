@@ -15,22 +15,21 @@
         <div class="dialog-content">
           <div class="dialog-c-title flex flex-middle">
             <div>
-              Export
+              {{ $t('export.title') }}
               <span class="text-primary truncate">{{ table ? table.name : queryName }}</span>
               <span
                 v-if="filters"
                 class="text-light"
                 v-tooltip="filterTooltip"
-              >(Filtered)</span>
+              >{{ $t('export.filtered') }}</span>
               <span class="badge badge-info">Beta</span>
             </div>
           </div>
 
-          <p>This will {{ table ? 'export table rows' : 'run your query and save the results' }}  directly to a file.</p>
-          <p>You can choose the format and file name.</p>
+          <p>{{ table ? $t('export.descTable') : $t('export.descQuery') }}</p>
+          <p>{{ $t('export.descChooseFormat') }}</p>
           <p>
-            For {{ table ? 'tables with many' : 'queries with many results' }} rows, this will run in the background,
-            allowing you to continue to do other work.
+            {{ table ? $t('export.descBackgroundTable') : $t('export.descBackgroundQuery') }}
           </p>
 
           <span class="close-btn btn btn-fab">
@@ -44,13 +43,13 @@
             class="alert alert-danger"
           >
             <i class="material-icons">error_outline</i>
-            <div>Error: {{ error.message }}</div>
+            <div>{{ $t('export.errorPrefix', { message: error.message }) }}</div>
           </div>
           <div class="modal-form export-form">
             <div class="flex">
               <!-- File Name -->
               <div class="file-name form-group expand">
-                <label for="fileName">File Name</label>
+                <label for="fileName">{{ $t('export.fileName') }}</label>
                 <input
                   type="text"
                   spellcheck="false"
@@ -60,7 +59,7 @@
 
               <!-- Format -->
               <div class="format form-group">
-                <label for="connectionType">Format</label>
+                <label for="connectionType">{{ $t('export.format') }}</label>
                 <select
                   name="connectionType"
                   class="form-control custom-select"
@@ -71,7 +70,7 @@
                     disabled
                     value="null"
                   >
-                    Select a format...
+                    {{ $t('export.selectFormat') }}
                   </option>
                   <option
                     :key="f.value"
@@ -88,13 +87,13 @@
 
             <!-- Location -->
             <div class="form-group">
-              <label for="fileDirectory">Output Directory</label>
+              <label for="fileDirectory">{{ $t('export.outputDir') }}</label>
               <file-picker
                 v-model="fileDirectory"
                 :default-path="defaultPath"
                 :save="false"
                 :options="dialogOptions"
-                button-text="Choose"
+                :button-text="$t('common.choose')"
               />
             </div>
 
@@ -104,7 +103,7 @@
               @click.prevent="toggleAdvanced"
             >
               <i class="material-icons">{{ toggleIcon }}</i>
-              <span>Advanced Options</span>
+              <span>{{ $t('export.advanced') }}</span>
             </div>
             <div
               class="advanced-options"
@@ -116,7 +115,7 @@
               />
               <div class="modal-form export-form export-advanced-options">
                 <div class="form-group row" v-if="!this.dialectData.disabledFeatures.chunkSizeStream">
-                  <label title="How many records to read at once from the cursor">Chunk size</label>
+                  <label :title="$t('export.chunkSizeTooltip')">{{ $t('export.chunkSize') }}</label>
                   <input
                     v-model="options.chunkSize"
                     type="number"
@@ -138,7 +137,7 @@
                       name="deleteOnAbort"
                       class="form-control"
                     >
-                    <span>Delete file on abort/error</span>
+                    <span>{{ $t('export.deleteOnAbort') }}</span>
                   </label>
                 </div>
               </div>
@@ -152,14 +151,14 @@
             @click.prevent="importExportTables"
           >
             <i class="material-icons">tab</i>
-            Export multiple tables
+            {{ $t('export.multipleTables') }}
           </button>
           <button
             class="btn btn-primary"
             type="submit"
             :disabled="!filePath"
           >
-            Run
+            {{ $t('export.run') }}
           </button>
         </div>
       </form>

@@ -41,7 +41,7 @@
           v-if="showPlaceholder"
           class="list-item empty"
         >
-          No items
+          {{ $t('common.noItems') }}
         </div>
       </div>
     </div>

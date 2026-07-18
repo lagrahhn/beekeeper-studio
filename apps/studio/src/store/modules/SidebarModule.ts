@@ -2,6 +2,7 @@ import _ from "lodash";
 import { Module } from "vuex";
 import { State as RootState } from "../index";
 import { SmartLocalStorage } from "@/common/LocalStorage";
+import { t } from "@/common/i18n";
 
 export interface SidebarTab {
   id: string;
@@ -52,7 +53,7 @@ export const SidebarModule: Module<State, RootState> = {
     tabs: [
       {
         id: "json-viewer",
-        label: "JSON Viewer",
+        label: t('sidebar.secondary.jsonViewer'),
       },
     ],
 

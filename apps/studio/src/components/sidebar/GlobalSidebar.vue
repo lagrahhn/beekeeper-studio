@@ -5,7 +5,7 @@
       @click.prevent="$emit('select', 'tables')"
       class="nav-item selectable"
       :class="{ active: activeItem === 'tables'}"
-      title="Database"
+      :title="$t('sidebar.nav.database')"
     >
       <span class="bk-database" />
     </a>
@@ -14,7 +14,7 @@
       @click.prevent="$emit('select', 'queries')"
       class="nav-item selectable"
       :class="{ active: activeItem === 'queries'}"
-      title="Saved Queries"
+      :title="$t('sidebar.nav.savedQueries')"
     >
       <span class="material-icons">code</span>
     </a>
@@ -23,7 +23,7 @@
       @click.prevent="$emit('select', 'history')"
       class="nav-item selectable"
       :class="{ active: activeItem === 'history'}"
-      title="Run History"
+      :title="$t('sidebar.nav.runHistory')"
     >
       <span class="material-icons">history</span>
     </a>

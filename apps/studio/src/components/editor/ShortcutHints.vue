@@ -1,11 +1,11 @@
 <template>
   <div class="shortcuts">
     <div class="shortcut-item">
-      <div>Quick Search</div>
+      <div>{{ $t('shortcuts.quickSearch') }}</div>
       <shortcut-display-helper shortcut-path="general.openQuickSearch" />
     </div>
     <div class="shortcut-item">
-      <div>Autocomplete</div>
+      <div>{{ $t('shortcuts.autocomplete') }}</div>
       <div class="shortcut">
         <span>Ctrl</span><span>Space</span>
       </div>
@@ -19,7 +19,7 @@
       <shortcut-display-helper shortcut-path="queryEditor.secondaryQueryAction" />
     </div>
     <div class="shortcut-item">
-      <div>New Window</div>
+      <div>{{ $t('shortcuts.newWindow') }}</div>
       <div
         class="shortcut"
         v-if="$config.isMac"
@@ -34,7 +34,7 @@
       </div>
     </div>
     <div class="shortcut-item">
-      <div>New Tab</div>
+      <div>{{ $t('shortcuts.newTab') }}</div>
       <div
         class="shortcut"
         v-if="$config.isMac"
@@ -49,15 +49,15 @@
       </div>
     </div>
     <div class="shortcut-item">
-      <div>Reopen Closed Tabs</div>
+      <div>{{ $t('shortcuts.reopenClosed') }}</div>
       <shortcut-display-helper shortcut-path="tab.reopenLastClosedTab" />
     </div>
     <div class="shortcut-item">
-      <div>Close Tab</div>
+      <div>{{ $t('shortcuts.closeTab') }}</div>
       <shortcut-display-helper shortcut-path="tab.closeTab" />
     </div>
     <div class="shortcut-item">
-      <div>Find</div>
+      <div>{{ $t('shortcuts.find') }}</div>
       <div
         v-if="$config.isMac"
         class="shortcut"
@@ -72,7 +72,7 @@
       </div>
     </div>
     <div v-if="!isMongo" class="shortcut-item">
-      <div>Find and Replace</div>
+      <div>{{ $t('shortcuts.findReplace') }}</div>
       <div
         class="shortcut"
         v-if="$config.isMac"
@@ -102,10 +102,10 @@ import ShortcutDisplayHelper from './ShortcutDisplayHelper.vue';
       },
       queryActionText(getPrimaryText) {
         if (getPrimaryText) {
-          return this.isPrimaryRunCurrentQuery() ? 'Run Current' : 'Run All'
+          return this.isPrimaryRunCurrentQuery() ? this.$t('query.runCurrent') : this.$t('query.runAll')
         }
 
-        return this.isPrimaryRunCurrentQuery() ? 'Run All' : 'Run Current'
+        return this.isPrimaryRunCurrentQuery() ? this.$t('query.runAll') : this.$t('query.runCurrent')
       }
     }
   }

@@ -3,14 +3,14 @@
     <form @submit.prevent="submitLicense">
       <div class="dialog-content">
         <div class="dialog-c-title">
-          License Key Management
+          {{ $t('license.manageTitle') }}
         </div>
         <!-- CLOSE BUTTON -->
         <a class="close-btn btn btn-fab" href="#" @click.prevent="$modal.hide('license')">
           <i class="material-icons">clear</i>
         </a>
         <div class="existing-licenses" v-if="license">
-          <p>Current license information</p>
+          <p>{{ $t('license.currentInfo') }}</p>
           <div class="dialog-c-subtitle">
             <license-information :license="license" :license-status="licenseStatus" />
           </div>
@@ -18,34 +18,31 @@
         <div v-else>
           <div class="alert alert-info">
             <i class="material-icons-outlined">info</i>
-            <span>Entering a license will unlock premium features such as Oracle, DuckDB, and ClickHouse connections,
-              JSON view, multi-table features, and more. <a
+            <span>{{ $t('license.enterInfo') }} <a
                 href="https://docs.beekeeperstudio.io/support/upgrading-from-the-community-edition/"
-              >Learn
-                more</a>.</span>
+              >{{ $t('common.learnMore') }}</a>.</span>
           </div>
-          <p>You don't have any licenses registered with the application at the moment. Register a new license below.</p>
+          <p>{{ $t('license.noLicenses') }}</p>
           <p class="text-muted small" v-if="trialLicense">
-            Free trial expiry: {{ timeAgo(trialLicense.validUntil) }}, on {{
-              trialLicense.validUntil.toLocaleDateString() }}
+            {{ $t('license.trialExpiry', { timeAgo: timeAgo(trialLicense.validUntil), date: trialLicense.validUntil.toLocaleDateString() }) }}
           </p>
           <error-alert :error=" error" />
           <div class="form-group">
-            <label for="email">License Name</label>
+            <label for="email">{{ $t('license.nameLabel') }}</label>
             <input type="text" v-model="email">
           </div>
           <div class="form-group">
-            <label for="key">License Key</label>
+            <label for="key">{{ $t('license.keyLabel') }}</label>
             <input type="text" v-model="key">
           </div>
         </div>
       </div>
       <div class="vue-dialog-buttons flex flex-middle">
-        <span class="app-version small text-muted">Current app version: {{ $config.appVersion }}</span>
+        <span class="app-version small text-muted">{{ $t('license.currentAppVersion', { version: $config.appVersion }) }}</span>
         <span class="expand" />
         <span>
-          <a href="https://beekeeperstudio.io/pricing" class="btn btn-flat">Buy a new license</a>
-          <button v-if="!realLicenses?.length" type="submit" class="btn btn-primary mt-2">Submit</button>
+          <a href="https://beekeeperstudio.io/pricing" class="btn btn-flat">{{ $t('license.buy') }}</a>
+          <button v-if="!realLicenses?.length" type="submit" class="btn btn-primary mt-2">{{ $t('license.submit') }}</button>
         </span>
       </div>
     </form>
@@ -103,7 +100,7 @@ export default Vue.extend({
     async submitLicense() {
       try {
         await this.$store.dispatch('licenses/add', { email: this.email, key: this.key })
-        this.$noty.success("License registered, thanks for supporting Beekeeper Studio.")
+        this.$noty.success(this.$t('license.registeredSuccess'))
         this.$modal.hide('license')
         this.$store.dispatch('licenseEntered')
       } catch (error) {

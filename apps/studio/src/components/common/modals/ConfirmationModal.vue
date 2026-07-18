@@ -1,15 +1,15 @@
 <template>
   <base-modal :name="id" @submit="confirm">
     <template #title>
-      <slot name="title">Are you sure?</slot>
+      <slot name="title">{{ $t('modal.confirm.title') }}</slot>
     </template>
-    <slot name="message">This action cannot be undone.</slot>
+    <slot name="message">{{ $t('modal.confirm.message') }}</slot>
     <template #footer>
       <button class="btn btn-flat" type="button" @click.prevent="cancel">
-        <slot name="cancel-label">Cancel</slot>
+        <slot name="cancel-label">{{ $t('modal.confirm.cancel') }}</slot>
       </button>
       <button class="btn btn-primary" type="submit" :data-variant="variant">
-        <slot name="confirm-label">Confirm</slot>
+        <slot name="confirm-label">{{ $t('modal.confirm.confirm') }}</slot>
       </button>
     </template>
   </base-modal>

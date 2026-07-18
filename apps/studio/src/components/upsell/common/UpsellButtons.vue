@@ -9,18 +9,18 @@
       <i class="material-icons">info_outline</i>
       <div class="alert-body">
         <span>
-          Your existing license is not valid for this version of the app.
-          <a @click.prevent="showLicenseInfo">Learn more.</a>
+          {{ $t('license.invalidForVersion') }}
+          <a @click.prevent="showLicenseInfo">{{ $t('common.learnMore') }}</a>
         </span>
       </div>
     </div>
     <div class="actions">
       <p v-if="trialExpired" class="help text-muted small">
-        Free trial ended on {{ trialEndDate }}
+        {{ $t('license.trialEndedOn', { date: trialEndDate }) }}
       </p>
-      <a v-if="trialAvailable" class="btn btn-flat" v-tooltip="'14 day free trial, no email or credit card required'" @click.prevent="startTrial">Start Free Trial</a>
-      <a v-else :href="learnUrl" class="btn btn-flat">Learn more</a>
-      <a @click.prevent="buyLicense" class="btn btn-primary" v-tooltip="'Get lifetime app access with any purchase'">Upgrade</a>
+      <a v-if="trialAvailable" class="btn btn-flat" v-tooltip="$t('upgrade.trialTooltip')" @click.prevent="startTrial">{{ $t('upgrade.startTrial') }}</a>
+      <a v-else :href="learnUrl" class="btn btn-flat">{{ $t('common.learnMore') }}</a>
+      <a @click.prevent="buyLicense" class="btn btn-primary" v-tooltip="$t('upgrade.lifetimeAccessTooltip')">{{ $t('common.upgrade') }}</a>
     </div>
   </div>
 </template>

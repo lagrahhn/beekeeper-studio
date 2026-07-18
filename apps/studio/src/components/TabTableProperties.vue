@@ -19,7 +19,7 @@
             :key="pill.id"
             class="nav-pill"
             :class="{active: pill.id === activePill}"
-            :title="pill.dirty ? 'Unsaved Changes' : ''"
+            :title="pill.dirty ? $t('table.unsavedChanges') : ''"
             @click.prevent="activePill = pill.id"
           >
             {{ pill.name }} {{ pill.dirty ? '*' : '' }}
@@ -55,9 +55,9 @@
               <x-button
                 @click.prevent="openData"
                 class="btn btn-flat btn-icon end"
-                title="View Data"
+                :title="$t('table.viewData')"
               >
-                Data <i class="material-icons">north_east</i>
+                {{ $t('table.data') }} <i class="material-icons">north_east</i>
               </x-button>
               <template v-if="properties">
                 <table-length
@@ -66,7 +66,7 @@
                 <span
                   class="statusbar-item"
                   v-if="humanSize !== null"
-                  :title="`Table Size ${humanSize}`"
+                  :title="$t('table.tableSize', { size: humanSize })"
                 >
                   <i class="material-icons">aspect_ratio</i>
                   <span>{{ humanSize }}</span>
@@ -74,7 +74,7 @@
                 <span
                   class="statusbar-item"
                   v-if="humanIndexSize !== null"
-                  :title="`Index Size ${humanIndexSize}`"
+                  :title="$t('table.indexSize', { size: humanIndexSize })"
                 >
                   <i class="material-icons">location_searching</i>
                   <span>{{ humanIndexSize }}</span>
@@ -82,9 +82,9 @@
                 <span
                   class="statusbar-item"
                   v-if="!editable"
-                  title="Only tables can be edited."
+                  :title="$t('table.onlyTablesEditable')"
                 >
-                  <i class="material-icons-outlined">report_problem</i> Read Only
+                  <i class="material-icons-outlined">report_problem</i> {{ $t('table.readOnly') }}
                 </span>
                 <span
                   class="statusbar-item permission-warning"
@@ -92,7 +92,7 @@
                   :title="permissionWarningsTooltip"
                   @click="showPermissionWarnings"
                 >
-                  <i class="material-icons-outlined">warning</i> Limited Info
+                  <i class="material-icons-outlined">warning</i> {{ $t('table.limitedInfo') }}
                 </span>
               </template>
             </div>
@@ -101,16 +101,16 @@
           <template #actions>
             <x-button
               class="actions-btn btn btn-flat"
-              title="Actions"
+              :title="$t('table.actions')"
             >
               <i class="material-icons">settings</i>
               <i class="material-icons">arrow_drop_down</i>
               <x-menu>
                 <x-menuitem @click.prevent="refresh">
-                  <x-label>Refresh</x-label>
+                  <x-label>{{ $t('common.refresh') }}</x-label>
                 </x-menuitem>
                 <x-menuitem @click.prevent="openTable">
-                  <x-label>View Data</x-label>
+                  <x-label>{{ $t('table.viewData') }}</x-label>
                 </x-menuitem>
                 <template v-for="item in extraPopupMenu">
                   <hr v-if="item.type === 'divider'" :key="item.slug">
@@ -267,6 +267,14 @@ export default {
       // TODO (day): when we support more dbs, this will need to be an array of all the possible types.
       // Postgres table type for a partitioned table.
       const partitionTableType = 'p';
+      const pillNameKeys = {
+        schema: 'table.columns',
+        indexes: 'table.indexes',
+        relations: 'table.relations',
+        triggers: 'table.triggers',
+        partitions: 'table.partitions',
+        'schema-validation': 'table.schemaValidation',
+      }
       return this.rawPills.filter((p) => {
 
         if (!this.properties) {
@@ -304,7 +312,10 @@ export default {
           return isTable
         }
         return true
-      })
+      }).map((p) => ({
+        ...p,
+        name: this.$t(pillNameKeys[p.id] || p.name),
+      }))
     },
     humanSize() {
       return humanBytes(this.properties.size)

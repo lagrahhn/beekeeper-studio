@@ -1,7 +1,7 @@
 <template>
   <nav class="list-group flex-col">
     <div class="list-heading">
-      <span class="sub">Pinned</span>
+      <span class="sub">{{ $t('sidebar.entities.pinned') }}</span>
       <span class="badge">{{ orderedPins.length }}</span>
       <div class="actions">
         <sidebar-sort-buttons

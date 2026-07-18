@@ -13,11 +13,11 @@
         <span
           v-show="results?.length > 1"
           class="statusbar-item result-selector"
-          :title="'Results'"
+          :title="$t('editor.status.results')"
         >
           <div
             class="select-wrap"
-            v-tooltip="{ content: 'More query results in here', placement: 'top', show: showHint, trigger: 'manual', classes: ['tooltip-info'] }"
+            v-tooltip="{ content: $t('editor.status.moreResultsHint'), placement: 'top', show: showHint, trigger: 'manual', classes: ['tooltip-info'] }"
           >
             <select
               name="resultSelector"
@@ -27,7 +27,7 @@
               @mouseover="showSwitch = editing && changesCount > 0"
               @mouseleave="showSwitch = false"
               :disabled="editing && changesCount > 0"
-              v-tooltip="{ content: 'Discard or apply your changes to switch result sets', trigger: 'manual', show: showSwitch }"
+              v-tooltip="{ content: $t('editor.status.switchResultsHint'), trigger: 'manual', show: showSwitch }"
             >
               <option
                 v-for="(resultOption, index) in results"
@@ -35,7 +35,7 @@
                 :key="index"
                 :value="index"
               >
-                Result {{ index + 1 }}: {{ shortNum(resultOption.rows.length, 0) }} {{ $pluralize('row', resultOption.rows.length, false) }}
+                {{ $t('editor.status.resultOption', { n: index + 1, rows: shortNum(resultOption.rows.length, 0) }) }}
               </option>
             </select>
           </div>
@@ -43,7 +43,7 @@
         <div
           class="statusbar-item row-counts"
           v-if="rowCount > 0"
-          v-tooltip="`${rowCount} Records${result && result.truncated ? ' (Truncated) - get the full resultset in the Download menu' : ''}`"
+          v-tooltip="rowCountTooltip"
         >
           <i class="material-icons">list_alt</i>
           <span class="num-rows">{{ rowCount }}</span>
@@ -55,10 +55,10 @@
         <div
           class="statusbar-item affected-rows"
           v-if="affectedRowsText"
-          :title="affectedRowsText + ' ' + 'Rows Affected'"
+          :title="$t('editor.status.affectedTitle', { n: affectedRowsText })"
         >
           <i class="material-icons">clear_all</i>
-          <span>{{ affectedRowsText }} affected</span>
+          <span>{{ $t('editor.status.affected', { n: affectedRowsText }) }}</span>
         </div>
         <span
           class="statusbar-item execute-time "
@@ -71,7 +71,7 @@
       </div>
     </template>
     <template v-else>
-      <span class="empty">No Data</span>
+      <span class="empty">{{ $t('editor.status.noData') }}</span>
       <span
         class="statusbar-item execute-time"
         v-if="this.elapsedTime > 1"
@@ -86,20 +86,20 @@
       class="btn btn-flat"
       @click.prevent="discardChanges"
     >
-      Reset
+      {{ $t('editor.status.reset') }}
     </x-button>
     <x-buttons v-if="canEdit && editing && changesCount > 0" class="pending-changes">
       <x-button
         class="btn btn-primary btn-badge btn-icon"
         @click.prevent="saveChanges"
-        v-tooltip="`Apply ${changesString}`"
+        v-tooltip="$t('editor.status.applyTooltip', { changes: changesString })"
       >
         <span
           class="badge"
         >
           <small>{{ changesCount }}</small>
         </span>
-        <span>Apply</span>
+        <span>{{ $t('editor.status.apply') }}</span>
       </x-button>
       <x-button
         class="btn btn-primary"
@@ -108,11 +108,11 @@
         <i class="material-icons">arrow_drop_down</i>
         <x-menu>
           <x-menuitem @click.prevent="saveChanges">
-            <x-label>Apply</x-label>
+            <x-label>{{ $t('editor.status.apply') }}</x-label>
             <!-- TODO (@day): Keyboard shortcut?? -->
           </x-menuitem>
           <x-menuitem @click.prevent="copyToSql">
-            <x-label>Copy to SQL</x-label>
+            <x-label>{{ $t('editor.status.copyToSql') }}</x-label>
           </x-menuitem>
         </x-menu>
       </x-button>
@@ -128,7 +128,7 @@
         @click.prevent="editResults"
       >
         <i class="material-icons">edit</i>
-        Edit Data
+        {{ $t('editor.status.editData') }}
       </x-button>
     </span>
     <x-button
@@ -136,26 +136,26 @@
       class="btn btn-flat"
       @click.prevent="stopEditing"
     >
-      Stop Editing
+      {{ $t('editor.status.stopEditing') }}
     </x-button>
     <x-button
       class="btn btn-flat btn-icon end"
       :disabled="results?.length === 0"
       menu
     >
-      Download <i class="material-icons">arrow_drop_down</i>
+      {{ $t('editor.status.download') }} <i class="material-icons">arrow_drop_down</i>
       <x-menu>
         <x-menuitem @click.prevent="download('csv')">
-          <x-label>Download as CSV</x-label>
+          <x-label>{{ $t('editor.status.downloadCsv') }}</x-label>
         </x-menuitem>
         <x-menuitem @click.prevent="download('xlsx')">
-          <x-label>Download as Excel</x-label>
+          <x-label>{{ $t('editor.status.downloadExcel') }}</x-label>
         </x-menuitem>
         <x-menuitem @click.prevent="download('json')">
-          <x-label>Download as JSON</x-label>
+          <x-label>{{ $t('editor.status.downloadJson') }}</x-label>
         </x-menuitem>
         <x-menuitem @click.prevent="download('md')">
-          <x-label>Download as Markdown</x-label>
+          <x-label>{{ $t('editor.status.downloadMarkdown') }}</x-label>
         </x-menuitem>
         <span
           v-if="dialect !== 'mongodb'"
@@ -167,7 +167,7 @@
             @click.prevent="$event => submitCurrentQueryToFile()"
             :disabled="!(result && result.truncated)"
           >
-            <x-label>Download Full Resultset</x-label>
+            <x-label>{{ $t('editor.status.downloadFull') }}</x-label>
             <i
               v-if="$store.getters.isCommunity"
               class="material-icons menu-icon"
@@ -176,22 +176,22 @@
         </span>
         <hr>
         <x-menuitem
-          title="Probably don't do this with large results (500+)"
+          :title="$t('editor.status.largeResultWarning')"
           @click.prevent="copyToClipboard"
         >
-          <x-label>Copy to Clipboard (TSV / Excel)</x-label>
+          <x-label>{{ $t('editor.status.copyTsv') }}</x-label>
         </x-menuitem>
         <x-menuitem
-          title="Probably don't do this with large results (500+)"
+          :title="$t('editor.status.largeResultWarning')"
           @click.prevent="copyToClipboardJson"
         >
-          <x-label>Copy to Clipboard (JSON)</x-label>
+          <x-label>{{ $t('editor.status.copyJson') }}</x-label>
         </x-menuitem>
         <x-menuitem
-          title="Probably don't do this with large results (500+)"
+          :title="$t('editor.status.largeResultWarning')"
           @click.prevent="copyToClipboardMarkdown"
         >
-          <x-label>Copy to Clipboard (Markdown)</x-label>
+          <x-label>{{ $t('editor.status.copyMarkdown') }}</x-label>
         </x-menuitem>
       </x-menu>
     </x-button>
@@ -203,7 +203,7 @@
       <i class="material-icons">arrow_drop_down</i>
       <x-menu>
         <x-menuitem disabled togglable>
-          <x-label>Editor keymap</x-label>
+          <x-label>{{ $t('editor.status.editorKeymap') }}</x-label>
         </x-menuitem>
         <x-menuitem
           :key="t.value"
@@ -220,7 +220,7 @@
           @click.prevent="$emit('wrap-text')"
         >
           <x-label class="flex-between">
-            Wrap Text
+            {{ $t('editor.status.wrapText') }}
           </x-label>
         </x-menuitem>
       </x-menu>
@@ -332,16 +332,23 @@ export default {
       if (!this.executeTime) {
         return null;
       }
-      return `Execution time: ${humanizeDuration(this.executeTime)}`
+      return this.$t('editor.status.executionTime', { time: humanizeDuration(this.executeTime) })
     },
     elapsedTimeText() {
       return formatSeconds(this.elapsedTime);
     },
+    rowCountTooltip() {
+      const base = this.$t('editor.status.records', { n: this.rowCount })
+      if (this.result && this.result.truncated) {
+        return `${base}${this.$t('editor.status.truncated')}`
+      }
+      return base
+    },
     downloadFullTooltip() {
       if (this.result?.truncated) {
-        return `Re - run the query and send the full result to a file${ this.result?.truncated ? ' (' + this.result.totalRowCount + ' rows)' : '' }`
+        return this.$t('editor.status.downloadFullTooltipTruncated', { rows: this.result.totalRowCount })
       }
-      return `Only needed for result sets that have been truncated (Beekeeper will tell you if this happens)`
+      return this.$t('editor.status.downloadFullTooltipDefault')
     },
     keymap() {
       return this.$vHotkeyKeymap({
@@ -354,11 +361,11 @@ export default {
     },
     editButtonTooltip() {
       if (this.usedConfig?.readOnlyMode) {
-        return "Read Only Mode is enabled for this connection. Editing is disabled.";
+        return this.$t('editor.status.editTooltipReadOnly');
       } else if (this.resultEditable) {
-        return "Edit table data directly from query results";
+        return this.$t('editor.status.editTooltipOk');
       } else {
-        return "There is not enough information in the result set to generate an update query.";
+        return this.$t('editor.status.editTooltipNoPk');
       }
     }
   },

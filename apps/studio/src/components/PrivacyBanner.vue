@@ -1,14 +1,14 @@
 <template>
   <div class="banner" v-if="privacyMode">
     <span>
-      <a href="https://docs.beekeeperstudio.io/user_guide/security/#privacy-mode">Privacy mode</a> is enabled. Some information is redacted.
+      <a href="https://docs.beekeeperstudio.io/user_guide/security/#privacy-mode">{{ $t('connection.privacy.link') }}</a>{{ $t('connection.privacy.bannerSuffix') }}
     </span>
     <button
       type="button"
       @click.prevent="togglePrivacy"
       class="btn btn-primary btn-small"
     >
-      Disable Privacy Mode
+      {{ $t('connection.privacy.disable') }}
     </button>
   </div>
 </template>

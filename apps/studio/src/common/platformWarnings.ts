@@ -3,9 +3,11 @@ export interface PlatformWarning {
   configKey: string
   /** Optional $config key that must be falsy for the warning to show */
   unless?: string
-  message: string
+  /** i18n key for the warning message */
+  messageKey: string
   link?: string
-  linkText?: string
+  /** i18n key for link text; falls back to common.readMore */
+  linkTextKey?: string
 }
 
 /**
@@ -17,32 +19,32 @@ export const platformWarnings: Record<string, PlatformWarning[]> = {
   'database-file': [
     {
       configKey: 'isSnap',
-      message: 'Snap packages have limited file access. To use a database on an external drive you\'ll need to grant extra permissions.',
+      messageKey: 'connection.platform.snapDbFile',
       link: 'https://docs.beekeeperstudio.io/support/troubleshooting/#i-get-permission-denied-when-trying-to-access-a-database-on-an-external-drive',
-      linkText: 'Learn more',
+      linkTextKey: 'connection.action.learnMore',
     },
     {
       configKey: 'isFlatpak',
-      message: 'Flatpak apps can only access files in your home directory by default.',
+      messageKey: 'connection.platform.flatpakDbFile',
       link: 'https://docs.beekeeperstudio.io/installation/linux/#flatpak',
-      linkText: 'Learn more',
+      linkTextKey: 'connection.action.learnMore',
     },
   ],
   'ssh-agent': [
     {
       configKey: 'isSnap',
-      message: 'SSH Agent Forwarding is not available in the Snap version of Beekeeper Studio due to the Snap security model.',
+      messageKey: 'connection.platform.snapSshAgent',
       link: 'https://docs.beekeeperstudio.io/installation/linux/#ssh-key-access-for-the-snap',
-      linkText: 'Learn more',
+      linkTextKey: 'connection.action.learnMore',
     },
   ],
   'ssh-keyfile': [
     {
       configKey: 'isSnap',
       unless: 'snapSshPlug',
-      message: 'Snap packages don\'t have access to your .ssh directory by default. You\'ll need to enable SSH access and restart Beekeeper.',
+      messageKey: 'connection.platform.snapSshKeyfile',
       link: 'https://docs.beekeeperstudio.io/installation/linux/#ssh-key-access-for-the-snap',
-      linkText: 'Learn more',
+      linkTextKey: 'connection.action.learnMore',
     },
   ],
 }

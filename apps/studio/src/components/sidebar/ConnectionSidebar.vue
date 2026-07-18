@@ -11,7 +11,7 @@
           @click.prevent="$emit('create')"
         >
           <i class="material-icons">add</i>
-          <span>New Connection</span>
+          <span>{{ $t('connection.sidebar.newConnection') }}</span>
         </a>
       </div>
       <!-- Filter -->
@@ -21,7 +21,7 @@
             <input
               class="filter-input"
               type="text"
-              placeholder="Filter"
+              :placeholder="$t('connection.sidebar.filterPlaceholder')"
               v-model="connFilter"
             >
             <x-buttons class="filter-actions">
@@ -48,7 +48,7 @@
             <div class="list-heading">
               <div class="flex">
                 <div class="sub row flex-middle noselect">
-                  Pinned <span class="badge">{{ (pinnedConnections || []).length }}</span>
+                  {{ $t('connection.sidebar.pinned') }} <span class="badge">{{ (pinnedConnections || []).length }}</span>
                 </div>
               </div>
               <span class="expand" />
@@ -59,7 +59,7 @@
             <error-alert
               :error="error"
               v-if="error"
-              title="Problem loading connections"
+              :title="$t('connection.sidebar.loadError')"
               @close="error = null"
               :closable="true"
             />
@@ -96,20 +96,20 @@
             <div class="list-heading">
               <div class="flex">
                 <div class="sub row flex-middle noselect">
-                  Saved <span class="badge">{{ (filteredConnections || []).length }}</span>
+                  {{ $t('connection.sidebar.saved') }} <span class="badge">{{ (filteredConnections || []).length }}</span>
                 </div>
                 <span class="expand" />
                 <div class="actions">
                   <a
                     v-if="isCloud"
                     @click.prevent="importFromLocal"
-                    title="Import connections from local workspace"
+                    :title="$t('connection.sidebar.importTooltip')"
                   >
                     <i class="material-icons">save_alt</i>
                   </a>
                   <a
                     @click.prevent="createFolder"
-                    title="New Folder"
+                    :title="$t('connection.folder.new')"
                   >
                     <i class="material-icons-outlined">create_new_folder</i>
                   </a>
@@ -138,7 +138,7 @@
             <error-alert
               :error="error"
               v-if="error"
-              title="Problem loading connections"
+              :title="$t('connection.sidebar.loadError')"
               @close="error = null"
               :closable="true"
             />
@@ -148,7 +148,7 @@
               class="empty"
             >
               <div class="empty-title">
-                No Saved Connections
+                {{ $t('connection.sidebar.emptySaved') }}
               </div>
               <div
                 class="empty-actions"
@@ -157,8 +157,8 @@
                 <a
                   class="btn btn-flat btn-block btn-icon"
                   @click.prevent="importFromLocal"
-                  title="Import connections from local workspace"
-                ><i class="material-icons">save_alt</i> Import</a>
+                  :title="$t('connection.sidebar.importTooltip')"
+                ><i class="material-icons">save_alt</i> {{ $t('connection.sidebar.import') }}</a>
               </div>
             </div>
             <nav
@@ -280,7 +280,7 @@
           <div class="list-group">
             <div class="list-heading">
               <div class="sub row flex-middle noselect">
-                Recent <span class="badge">{{ usedConfigs.length }}</span>
+                {{ $t('connection.sidebar.recent') }} <span class="badge">{{ usedConfigs.length }}</span>
               </div>
             </div>
             <nav class="list-body">
@@ -313,21 +313,21 @@
         <form @submit.prevent="submitFolderModal">
           <div class="dialog-content" v-kbd-trap="true">
             <div class="dialog-c-title">
-              {{ folderModalItem ? 'Rename Folder' : folderModalParentId ? 'New Subfolder' : 'New Folder' }}
+              {{ folderModalItem ? $t('connection.folder.rename') : folderModalParentId ? $t('connection.folder.newSubfolder') : $t('connection.folder.new') }}
             </div>
             <div class="form-group">
-              <label>Folder Name</label>
+              <label>{{ $t('connection.folder.name') }}</label>
               <input
                 ref="folderNameInput"
                 v-model="folderModalName"
                 type="text"
-                placeholder="Folder name"
+                :placeholder="$t('connection.folder.namePlaceholder')"
                 @input="folderModalError = null"
                 @keydown.esc.prevent="$modal.hide('connection-folder-modal')"
               >
             </div>
             <div class="form-group" v-if="isCloud && !folderModalItem && rootFolders.length > 0">
-              <label>Parent Folder</label>
+              <label>{{ $t('connection.folder.parent') }}</label>
               <select v-model="folderModalParentId" @change="folderModalError = null">
                 <option v-for="f in rootFolders" :key="f.id" :value="f.id">
                   {{ f.name }}
@@ -339,9 +339,9 @@
           <div class="vue-dialog-buttons flex-between">
             <span class="left" />
             <span class="right">
-              <button class="btn btn-flat" type="button" @click.prevent="$modal.hide('connection-folder-modal')">Cancel</button>
+              <button class="btn btn-flat" type="button" @click.prevent="$modal.hide('connection-folder-modal')">{{ $t('connection.action.cancel') }}</button>
               <button class="btn btn-primary" type="submit" :disabled="!folderModalName.trim() || folderModalSubmitting">
-                {{ folderModalItem ? 'Rename' : 'Create' }}
+                {{ folderModalItem ? $t('connection.action.rename') : $t('connection.action.create') }}
               </button>
             </span>
           </div>
@@ -383,12 +383,6 @@ export default {
   props: ['selectedConfig'],
   data: () => ({
     split: null,
-    sortables: {
-      labelColor: "Color",
-      id: "Created",
-      name: "Name",
-      connectionType: "Type",
-    },
     sort: { field: 'name', order: 'asc' },
     sortInitialized: false,
     sizes: [33, 33, 33],
@@ -410,6 +404,14 @@ export default {
     },
   },
   computed: {
+    sortables() {
+      return {
+        labelColor: this.$t('connection.sidebar.sort.color'),
+        id: this.$t('connection.sidebar.sort.created'),
+        name: this.$t('connection.sidebar.sort.name'),
+        connectionType: this.$t('connection.sidebar.sort.type'),
+      }
+    },
     ...mapState('data/connections', {
       connectionsLoading: 'loading',
       connectionsError: 'error',
@@ -578,18 +580,18 @@ export default {
       const options = []
       const canWrite = folder.canWrite ?? true;
       if (this.isCloud && !folder.parentId) {
-        options.push({ name: 'New Subfolder', handler: ({ item }) => this.createSubfolder(item) })
+        options.push({ name: this.$t('connection.folder.menu.newSubfolder'), handler: ({ item }) => this.createSubfolder(item) })
       }
       if (!canWrite) {
         // do nothing
       }
       options.push(...[
-        { name: 'Rename', handler: ({ item }) => this.renameFolder(item) },
+        { name: this.$t('connection.folder.menu.rename'), handler: ({ item }) => this.renameFolder(item) },
         folder.parentId && {
-          name: 'Move',
+          name: this.$t('connection.folder.menu.move'),
           handler: ({ item }) => this.trigger(AppEvent.openMoveFileModal, { type: 'connectionFolder', value: item }),
         },
-        { name: 'Delete', handler: ({ item }) => this.deleteFolder(item) }
+        { name: this.$t('connection.folder.menu.delete'), handler: ({ item }) => this.deleteFolder(item) }
       ].filter(Boolean))
       this.$bks.openMenu({ event, item: folder, options })
     },
@@ -614,7 +616,7 @@ export default {
       this.$bks.openMenu({
         event,
         item: null,
-        options: [{ name: 'New Folder', handler: () => this.createFolder() }]
+        options: [{ name: this.$t('connection.folder.menu.newFolder'), handler: () => this.createFolder() }]
       })
     },
     renameFolder(folder) {
@@ -628,13 +630,13 @@ export default {
       try {
         await this.$store.dispatch('data/connectionFolders/save', { ...folder, name })
       } catch (ex) {
-        this.$noty.error(`Rename error: ${ex.userMessage ?? ex.message}`)
+        this.$noty.error(this.$t('connection.folder.error.rename', { message: ex.userMessage ?? ex.message }))
       } finally {
         this.renamingFolderId = null
       }
     },
     async deleteFolder(folder) {
-      if (await this.$confirm(`Delete folder "${folder.name}"?`)) {
+      if (await this.$confirm(this.$t('connection.folder.confirmDelete', { name: folder.name }))) {
         try {
           await this.$store.dispatch('data/connectionFolders/remove', folder)
         } catch (e) {
@@ -691,7 +693,7 @@ export default {
         })
         n.show()
       } catch (ex) {
-        this.$noty.error(`Reorder error: ${ex.message}`)
+        this.$noty.error(this.$t('connection.folder.error.reorder', { message: ex.message }))
       }
     },
     onConnectionDragStart(event, list) {
@@ -714,7 +716,7 @@ export default {
           position: { before: null }
         })
       } catch (ex) {
-        this.$noty.error(`Move error: ${ex.userMessage ?? ex.message}`)
+        this.$noty.error(this.$t('connection.folder.error.move', { message: ex.userMessage ?? ex.message }))
       }
     },
     async onConnectionDrop(event, folder, currentList) {
@@ -736,7 +738,7 @@ export default {
           })
         }
       } catch (ex) {
-        this.$noty.error(`Move error: ${ex.userMessage ?? ex.message}`)
+        this.$noty.error(this.$t('connection.folder.error.move', { message: ex.userMessage ?? ex.message }))
       }
     },
     async submitFolderModal() {
@@ -752,7 +754,7 @@ export default {
         }
         this.$modal.hide('connection-folder-modal')
       } catch (e) {
-        this.folderModalError = e.userMessage ?? e.message ?? 'Failed to save folder'
+        this.folderModalError = e.userMessage ?? e.message ?? this.$t('connection.folder.error.save')
       } finally {
         this.folderModalSubmitting = false
       }

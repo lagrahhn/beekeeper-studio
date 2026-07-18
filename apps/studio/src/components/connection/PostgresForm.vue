@@ -164,7 +164,7 @@ export default {
       return this.isCockroach && this.authType === COCKROACH_JWT
     },
     passwordLabel() {
-      return this.jwtAuthEnabled ? 'JWT Token' : 'Password'
+      return this.jwtAuthEnabled ? 'JWT Token' : this.$t('connection.field.password')
     }
   }
 };

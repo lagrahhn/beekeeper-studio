@@ -50,13 +50,13 @@
         <span
           v-if="!pinned"
           @mousedown.prevent.stop="pin"
-          :title="'Pin'"
+          :title="$t('connection.item.pin')"
           class="btn-fab pin"
         ><i class="bk-pin" /></span>
         <span
           v-if="pinned"
           @mousedown.prevent.stop="unpin"
-          :title="'Unpin'"
+          :title="$t('connection.item.unpin')"
           class="btn-fab unpin"
         ><i class="material-icons">clear</i></span>
         <span
@@ -66,7 +66,7 @@
         >
           <i
             class="bk-pin"
-            :title="'Unpin'"
+            :title="$t('connection.item.unpin')"
           />
           <i class="material-icons">clear</i>
         </span>
@@ -121,12 +121,18 @@ export default {
 
       return this.$bks.simpleConnectionString(this.displayConfig)
     },
-    connectionType() {
-      if (this.displayConfig.connectionType === 'sqlite' || this.displayConfig.connectionType === 'libsql') {
-        return 'path'
-      }
-
-      return 'Url'
+    isFileConnection() {
+      return this.displayConfig.connectionType === 'sqlite' || this.displayConfig.connectionType === 'libsql'
+    },
+    copyMenuLabel() {
+      return this.isFileConnection
+        ? this.$t('connection.item.copyPath')
+        : this.$t('connection.item.copyUrl')
+    },
+    copyTypeLabel() {
+      return this.isFileConnection
+        ? this.$t('connection.item.pathType')
+        : this.$t('connection.item.urlType')
     },
     subtitleSimple() {
       if (this.isRecentList) {
@@ -137,7 +143,7 @@ export default {
     },
     title() {
       return this.privacyMode ?
-        'Connection details hidden by Privacy Mode' :
+        this.$t('connection.item.privacyTooltip') :
         this.$bks.buildConnectionString(this.displayConfig)
     },
     savedConnection() {
@@ -178,41 +184,41 @@ export default {
 
       const options = [
         {
-          name: "View",
+          name: this.$t('connection.item.menu.view'),
           slug: 'view',
           handler: (blob) => this.click(blob.item)
         },
         {
-          name: 'Connect',
+          name: this.$t('connection.item.menu.connect'),
           slug: 'connect',
           hideIf: !canConnect,
           handler: (blob) => this.doubleClick(blob.item)
         },
         { type: "divider" },
         {
-          name: this.pinned ? 'Unpin' : 'Pin',
+          name: this.pinned ? this.$t('connection.item.unpin') : this.$t('connection.item.pin'),
           handler: () => this.pinned ? this.unpin() : this.pin(),
           hideIf: this.isRecentList,
         },
         { type: "divider", hideIf: this.isRecentList },
         {
-          name: "Share",
+          name: this.$t('connection.item.menu.share'),
           slug: 'share',
           handler: this.share,
           hideIf: !this.isCloud || !this.savedConnection || !this.savedConnection.id,
         },
         {
-          name: "Duplicate",
+          name: this.$t('connection.item.menu.duplicate'),
           slug: 'duplicate',
           handler: this.duplicate
         },
         {
-          name: `Copy ${this.connectionType}`,
+          name: this.copyMenuLabel,
           handler: this.copyUrl
         },
         { type: "divider" },
         {
-          name: "Rename",
+          name: this.$t('connection.item.menu.rename'),
           slug: 'rename',
           handler: () => {
             this.rename = true;
@@ -220,7 +226,7 @@ export default {
           hideIf: this.isRecentList || !canWrite,
         },
         {
-          name: "Move",
+          name: this.$t('connection.item.menu.move'),
           handler: () => {
             this.trigger(AppEvent.openMoveFileModal, {
               type: "connection",
@@ -230,7 +236,7 @@ export default {
           hideIf: this.isRecentList || this.folders.length === 0,
         },
         {
-          name: "Delete",
+          name: this.$t('connection.item.menu.delete'),
           handler: this.remove
         },
       ].filter(({ hideIf }) => !hideIf)
@@ -268,11 +274,12 @@ export default {
       });
     },
     async copyUrl() {
+      const type = this.copyTypeLabel
       try {
         await this.$copyText(this.$bks.buildConnectionString(this.displayConfig))
-        this.$noty.success(`The ${this.connectionType} was successfully copied!`)
+        this.$noty.success(this.$t('connection.item.toast.copySuccess', { type }))
       } catch (err) {
-        this.$noty.success(`The ${this.connectionType} could not be copied!`)
+        this.$noty.error(this.$t('connection.item.toast.copyError', { type }))
       }
     },
     pin() {
@@ -290,7 +297,7 @@ export default {
         const updated = { ...this.savedConnection, name }
         await this.$store.dispatch('data/connections/save', updated)
       } catch (ex) {
-        this.$noty.error(`Rename error: ${ex.userMessage ?? ex.message}`)
+        this.$noty.error(this.$t('connection.item.error.rename', { message: ex.userMessage ?? ex.message }))
       } finally {
         this.rename = false
       }

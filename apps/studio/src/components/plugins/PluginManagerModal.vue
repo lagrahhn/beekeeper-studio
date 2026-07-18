@@ -6,7 +6,7 @@
     >
       <div class="dialog-content">
         <div class="dialog-c-title">
-          Plugins
+          {{ $t('modal.plugin.title') }}
         </div>
         <a class="close-btn btn btn-fab" href="#" @click.prevent="close">
           <i class="material-icons">clear</i>
@@ -15,7 +15,7 @@
         <div class="plugin-manager-content">
           <div class="plugin-list-container">
             <div class="description">
-              Manage and install plugins in Beekeeper Studio.
+              {{ $t('modal.plugin.description') }}
             </div>
             <div class="alerts">
               <div
@@ -23,10 +23,10 @@
                 v-if="$bksConfig.pluginSystem.disabled"
               >
                 <template v-if="allowedPluginsText">
-                  The plugin system is disabled. Installing and updating plugins is not available. Only the following bundled plugins are allowed to run: {{ allowedPluginsText }}.
+                  {{ $t('modal.plugin.disabledWithAllowed', { list: allowedPluginsText }) }}
                 </template>
                 <template v-else>
-                  The plugin system is disabled. Installing and updating plugins is not available, and no plugins are allowed to run.
+                  {{ $t('modal.plugin.disabledNoAllowed') }}
                 </template>
               </div>
               <error-alert :error="errors" />
@@ -86,7 +86,7 @@ export default Vue.extend({
   },
   async mounted() {
     if (this.$plugin.failedToInitialize) {
-      this.$noty.error("Failed to initialize plugin manager.");
+      this.$noty.error(this.$t('modal.plugin.initFailed'));
     }
     this.registerHandlers(this.rootBindings);
   },
@@ -120,7 +120,7 @@ export default Vue.extend({
     pluginManagerStatus: {
       async handler() {
         if (this.pluginManagerStatus === "failed-to-initialize") {
-          this.errors = ["Plugin system was not initialized properly. Please restart Beekeeper Studio to continue using plugins or report this issue."]
+          this.errors = [this.$t('modal.plugin.notInitialized')]
         } else {
           this.errors = null
         }
@@ -157,7 +157,7 @@ export default Vue.extend({
       } catch (e) {
         log.error(e);
         state.error = e;
-        this.$noty.error(`Failed to install plugin: ${e.message}`);
+        this.$noty.error(this.$t('modal.plugin.installFailed', { message: e.message }));
       } finally {
         state.installing = false;
       }
@@ -175,7 +175,7 @@ export default Vue.extend({
       } catch (e) {
         log.error(e);
         state.error = e;
-        this.$noty.error(`Failed to update plugin: ${e.message}`);
+        this.$noty.error(this.$t('modal.plugin.updateFailed', { message: e.message }));
       } finally {
         state.installing = false;
       }
@@ -196,7 +196,7 @@ export default Vue.extend({
         });
       } catch (e) {
         log.error(e);
-        this.$noty.error(`Failed to check for update: ${e.message}`);
+        this.$noty.error(this.$t('modal.plugin.checkUpdateFailed', { message: e.message }));
       } finally {
         this.$set(this.plugins, idx, {
           ...this.plugins[idx],
@@ -205,7 +205,7 @@ export default Vue.extend({
       }
     },
     async uninstall({ id }) {
-      if (!(await this.$confirm("Are you sure you want to uninstall?"))) {
+      if (!(await this.$confirm(this.$t('modal.plugin.uninstallConfirm')))) {
         return;
       }
 
@@ -217,7 +217,7 @@ export default Vue.extend({
       } catch (e) {
         log.error(e);
         state.error = e;
-        this.$noty.error(`Failed to uninstall plugin: ${e.message}`);
+        this.$noty.error(this.$t('modal.plugin.uninstallFailed', { message: e.message }));
       }
     },
     async openPluginPage({ id }) {
@@ -229,10 +229,10 @@ export default Vue.extend({
 
         if (e instanceof PluginSystemError && e.code === "PLUGIN_NOT_FOUND") {
           // FIXME use error alert box
-          this.selectedPluginReadme = "We can't find the repository for this plugin.";
+          this.selectedPluginReadme = this.$t('modal.plugin.repoNotFound');
         } else {
-          this.selectedPluginReadme = "Something went wrong.";
-          this.$noty.error(`Error opening plugin page: ${e.message}`);
+          this.selectedPluginReadme = this.$t('modal.plugin.somethingWrong');
+          this.$noty.error(this.$t('modal.plugin.openPageError', { message: e.message }));
         }
       }
       this.selectedPluginIdx = this.plugins.findIndex((p) => p.id === id);

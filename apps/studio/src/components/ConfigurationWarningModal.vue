@@ -4,7 +4,7 @@
       <div class="dialog-content">
         <div class="dialog-c-title">
           <i class="material-icons alert-warning">warning</i>
-          Configuration Warnings
+          {{ $t('modal.configWarning.title') }}
         </div>
         <div class="alert config-modal-warnings">
           <template v-if="'unrecognized-key' in groupedWarnings">
@@ -90,7 +90,7 @@
           @click.prevent="$modal.hide(modalName)"
           autofocus
         >
-          Close
+          {{ $t('common.close') }}
         </button>
       </div>
     </modal>

@@ -2,6 +2,7 @@ import { IMenuActionHandler } from '@/common/interfaces/IMenuActionHandler';
 import { DevLicenseState } from '@/lib/license';
 import { IPlatformInfo } from '../IPlatformInfo';
 import { IGroupedUserSettings } from '../transport/TransportUserSetting';
+import { t } from '@/common/i18n';
 
 
 export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedUserSettings, platformInfo: IPlatformInfo) {
@@ -15,13 +16,13 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     },
     quit: {
       id: 'quit',
-      label: platformInfo.isMac ? 'Quit' : 'Exit',
+      label: platformInfo.isMac ? t('menu.quit') : t('menu.exit'),
       accelerator: platformInfo.isMac ? 'CommandOrControl+Q' : undefined,
       click: actionHandler.quit
     },
     undo: {
       id: 'undo',
-      label: "Undo",
+      label: t('menu.undo'),
       // Displayed only — the focused editor (CodeMirror, text inputs)
       // handles the shortcut itself. Registering it would fire an extra
       // webContents.undo() per keypress, undoing 2-3 steps at once.
@@ -32,7 +33,7 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     },
     redo: {
       id: "redo",
-      label: "Redo",
+      label: t('menu.redo'),
       accelerator: platformInfo.isWindows ? 'Ctrl+Y' : 'Shift+CommandOrControl+Z',
       click: actionHandler.redo,
       registerAccelerator: false,
@@ -40,7 +41,7 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     },
     cut: {
       id: 'cut',
-      label: 'Cut',
+      label: t('menu.cut'),
       accelerator: 'CommandOrControl+X',
       click: actionHandler.cut,
       registerAccelerator: false,
@@ -48,7 +49,7 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     },
     copy: {
       id: 'copy',
-      label: 'Copy',
+      label: t('menu.copy'),
       accelerator: 'CommandOrControl+C',
       click: actionHandler.copy,
       registerAccelerator: false,
@@ -56,7 +57,7 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     },
     paste: {
       id: 'paste',
-      label: 'Paste',
+      label: t('menu.paste'),
       accelerator: 'CommandOrControl+V',
       click: actionHandler.paste,
       registerAccelerator: false,
@@ -64,7 +65,7 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     },
     pasteAsNewRows: {
       id: 'paste-as-new-rows',
-      label: 'Paste as new rows',
+      label: t('menu.pasteAsNewRows'),
       // Displayed only — the shortcut is handled by the table grid's own
       // keymap so it stays scoped to the table and doesn't fire elsewhere
       // (e.g. plain-text paste in the query editor).
@@ -75,7 +76,7 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
 
     selectAll: {
       id: 'select-all',
-      label: 'Select All',
+      label: t('menu.selectAll'),
       accelerator: 'CommandOrControl+A',
       click: actionHandler.selectAll,
       role: 'selectAll',
@@ -83,124 +84,124 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     // view
     zoomreset: {
       id: 'zoom-reset',
-      label: "Reset Zoom",
+      label: t('menu.zoomReset'),
       accelerator: "CommandOrControl+0",
       click: actionHandler.zoomreset
     },
     zoomin: {
       id: 'zoom-in',
-      label: "Zoom In",
+      label: t('menu.zoomIn'),
       accelerator: 'CommandOrControl+=',
       click: actionHandler.zoomin
     },
     zoominNumpad: {
       id: 'zoom-in-numpad',
-      label: "Zoom In (numpad)",
+      label: t('menu.zoomInNumpad'),
       accelerator: 'CommandOrControl+numadd',
       click: actionHandler.zoomin,
       visible: false,
     },
     zoomout: {
       id: 'zoom-out',
-      label: "Zoom Out",
+      label: t('menu.zoomOut'),
       accelerator: "CommandOrControl+-",
       click: actionHandler.zoomout
     },
     zoomoutNumpad: {
       id: 'zoom-out-numpad',
-      label: "Zoom Out (numpad)",
-      accelerator: "CommandOrControl+numsub",
+      label: t('menu.zoomOutNumpad'),
+      accelerator: 'CommandOrControl+numsub',
       click: actionHandler.zoomout,
       visible: false,
     },
     editorFontSizeReset: {
       id: 'editor-font-size-reset',
-      label: "Reset Editor Font Size",
+      label: t('menu.editorFontSizeReset'),
       click: actionHandler.editorFontSizeReset
     },
     editorFontSizeIncrease: {
       id: 'editor-font-size-increase',
-      label: "Increase Editor Font Size",
+      label: t('menu.editorFontSizeIncrease'),
       accelerator: platformInfo.isMac ? "Command+Shift+." : "Ctrl+Shift+.",
       click: actionHandler.editorFontSizeIncrease
     },
     editorFontSizeDecrease: {
       id: 'editor-font-size-decrease',
-      label: "Decrease Editor Font Size",
+      label: t('menu.editorFontSizeDecrease'),
       accelerator: platformInfo.isMac ? "Command+Shift+," : "Ctrl+Shift+,",
       click: actionHandler.editorFontSizeDecrease
     },
     fullscreen: {
       id: 'fullscreen',
-      label: "Toggle Full Screen",
+      label: t('menu.fullscreen'),
       accelerator: platformInfo.isMac ? 'Command+Control+F' : 'F11',
       click: actionHandler.fullscreen
     },
     // help
     about: {
       id: 'about',
-      label: 'About Beekeeper Studio',
+      label: t('menu.about'),
       click: actionHandler.about,
       role: 'about',
     },
     devtools: {
       id: 'dev-tools',
-      label: "Show Developer Tools",
+      label: t('menu.devtools'),
       nonNativeMacOSRole: true,
       click: actionHandler.devtools
     },
     restart: {
       id: 'restart',
-      label: "Restart Beekeeper",
+      label: t('menu.restart'),
       click: actionHandler.restart
     },
     checkForUpdate: {
       id: 'updatecheck',
-      label: 'Check for Software Updates',
+      label: t('menu.checkForUpdate'),
       click: actionHandler.checkForUpdates
     },
     opendocs : {
       id: 'opendocs',
-      label: 'Documentation',
+      label: t('menu.documentation'),
       click: actionHandler.opendocs
     },
     support: {
       id: 'contactSupport',
-      label: 'Contact Support',
+      label: t('menu.contactSupport'),
       click: actionHandler.contactSupport
     },
     gettingStartedGuide: {
       id: 'gettingStartedGuide',
-      label: 'Getting Started Guide',
+      label: t('menu.gettingStartedGuide'),
       click: actionHandler.openGettingStarted
     },
     reload: {
       id: 'reload-window',
-      label: "Reload Window",
+      label: t('menu.reload'),
       accelerator: "CommandOrControl+Shift+R",
       click: actionHandler.reload
     },
     newWindow: {
       id: 'new-window',
-      label: "New Window",
+      label: t('menu.newWindow'),
       accelerator: "CommandOrControl+Shift+N",
       click: actionHandler.newWindow
     },
     addBeekeeper: {
       id: 'add-beekeeper',
-      label: "Add Beekeeper's Database",
+      label: t('menu.addBeekeeper'),
       click: actionHandler.addBeekeeper
     },
     newTab: {
       id: "new-query-menu",
-      label: "New Tab",
+      label: t('menu.newTab'),
       accelerator: "CommandOrControl+T",
       click: actionHandler.newQuery,
       enabled: false,
     },
     closeTab: {
       id: 'close-tab',
-      label: "Close Tab",
+      label: t('menu.closeTab'),
       accelerator: "CommandOrControl+W",
       click: actionHandler.closeTab,
       registerAccelerator: false,
@@ -208,7 +209,7 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     },
     importSqlFiles: {
       id: 'import-sql-files',
-      label: "Import Saved Queries",
+      label: t('menu.importSqlFiles'),
       accelerator: "CommandOrControl+I",
       click: actionHandler.importSqlFiles,
       showWhenConnected: true,
@@ -216,7 +217,7 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     },
     quickSearch: {
       id: 'go-to',
-      label: "Quick Search",
+      label: t('menu.quickSearch'),
       accelerator: "CommandOrControl+P",
       registerAccelerator: false,
       click: actionHandler.quickSearch,
@@ -224,62 +225,62 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     },
     disconnect: {
       id: 'disconnect',
-      label: "Disconnect",
+      label: t('menu.disconnect'),
       accelerator: "Shift+CommandOrControl+Q",
       click: actionHandler.disconnect,
       enabled: false,
     },
     primarySidebarToggle: {
       id: 'menu-toggle-sidebar',
-      label: 'Toggle Primary Sidebar',
+      label: t('menu.togglePrimarySidebar'),
       accelerator: platformInfo.isMac? "CommandOrControl+B" : "Alt+S",
       click: actionHandler.togglePrimarySidebar,
       enabled: false,
     },
     secondarySidebarToggle: {
       id: 'menu-secondary-sidebar',
-      label: 'Toggle Secondary Sidebar',
+      label: t('menu.toggleSecondarySidebar'),
       // accelerator: "Alt+S",
       click: actionHandler.toggleSecondarySidebar,
       enabled: false,
     },
     privacyModeToggle: {
       id: 'privacy-mode-toggle',
-      label: 'Toggle Privacy Mode',
+      label: t('menu.togglePrivacyMode'),
       click: actionHandler.togglePrivacyMode,
       checked: settings?.privacyMode?.value
     },
     themeToggle: {
       id: "theme-toggle-menu",
-      label: "Theme",
+      label: t('menu.theme'),
       submenu: [
         {
           type: 'radio',
-          label: "System",
+          label: t('menu.themeSystem'),
           click: actionHandler.switchTheme,
           checked: settings?.theme?.value === 'system'
         },
         {
           type: "radio",
-          label: "Light",
+          label: t('menu.themeLight'),
           click: actionHandler.switchTheme,
           checked: settings?.theme?.value === 'light'
         },
         {
           type: 'radio',
-          label: "Dark",
+          label: t('menu.themeDark'),
           click: actionHandler.switchTheme,
           checked: settings?.theme?.value === 'dark'
         },
         {
           type: 'radio',
-          label: 'Solarized',
+          label: t('menu.themeSolarized'),
           click: actionHandler.switchTheme,
           checked: settings?.theme?.value === 'solarized'
         },
         {
           type: 'radio',
-          label: 'Solarized Dark',
+          label: t('menu.themeSolarizedDark'),
           click: actionHandler.switchTheme,
           checked: settings?.theme?.value === 'solarized-dark'
         }
@@ -287,104 +288,104 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     },
     enterLicense: {
       id: 'enter-license',
-      label: "Manage License Keys",
+      label: t('menu.manageLicenseKeys'),
       click: actionHandler.enterLicense,
 
     },
     backupDatabase: {
       id: 'backup-database',
-      label: "Create a Database Backup",
+      label: t('menu.backupDatabase'),
       click: actionHandler.backupDatabase,
       enabled: false,
     },
     restoreDatabase: {
       id: 'restore-database',
-      label: "Restore a Database Backup",
+      label: t('menu.restoreDatabase'),
       click: actionHandler.restoreDatabase,
       enabled: false,
     },
     exportTables: {
       id: 'export-tables',
-      label: 'Export Data',
+      label: t('menu.exportData'),
       click: actionHandler.exportTables,
       enabled: false,
     },
     updatePin: {
       id: 'update-pin',
-      label: 'Update Pin',
+      label: t('menu.updatePin'),
       click: actionHandler.updatePin,
     },
     minimalModeToggle: {
       id: "minimal-mode-toggle",
-      label: "Toggle Minimal Mode",
+      label: t('menu.toggleMinimalMode'),
       click: actionHandler.toggleMinimalMode,
     },
     simulatePlatform: {
       id: "simulate-platform",
-      label: "DEV Simulate Platform",
+      label: t('menu.simulatePlatform'),
       submenu: [
         {
           type: 'radio',
-          label: "None (use real platform)",
+          label: t('menu.simulatePlatformNone'),
           checked: true,
           click: (item, win) => actionHandler.simulatePlatform(item, win, 'none'),
         },
         {
           type: 'radio',
-          label: "Snap",
+          label: t('menu.simulatePlatformSnap'),
           click: (item, win) => actionHandler.simulatePlatform(item, win, 'snap'),
         },
         {
           type: 'radio',
-          label: "Flatpak",
+          label: t('menu.simulatePlatformFlatpak'),
           click: (item, win) => actionHandler.simulatePlatform(item, win, 'flatpak'),
         },
       ],
     },
     licenseState: {
       id: "license-state",
-      label: "DEV Switch License State",
+      label: t('menu.switchLicenseState'),
       submenu: [
-        { label: ">>> BEWARE: ALL LICENSES WILL BE LOST! <<<" },
+        { label: t('menu.licenseBeware') },
         {
-          label: "First time install, no license, no trial.",
+          label: t('menu.licenseFirstInstall'),
           click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.firstInstall),
         },
         {
-          label: "On a trial license",
+          label: t('menu.licenseOnTrial'),
           click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.onTrial),
         },
         {
-          label: "Trial expired",
+          label: t('menu.licenseTrialExpired'),
           click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.trialExpired),
         },
         {
-          label: "On an active paid license",
+          label: t('menu.licenseActivePaid'),
           click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.activePaidLicense),
         },
         {
-          label: "On an expired, lifetime license, that covers this version",
+          label: t('menu.licenseExpiredLifetimeCoversThis'),
           click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.expiredLifetimeCoversThisVersion),
         },
         {
-          label: "On an expired, lifetime license, that covers an earlier version",
+          label: t('menu.licenseExpiredLifetimeCoversEarlier'),
           click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.expiredLifetimeCoversEarlierVersion),
         },
       ],
     },
     toggleBeta: {
       id: "toggle-beta",
-      label: "Release Channel",
+      label: t('menu.releaseChannel'),
       submenu: [
         {
           type: 'radio',
-          label: 'Stable',
+          label: t('menu.channelStable'),
           click: actionHandler.toggleBeta,
           checked: settings?.useBeta?.value == false
         },
         {
           type: 'radio',
-          label: 'Beta',
+          label: t('menu.channelBeta'),
           click: actionHandler.toggleBeta,
           checked: settings?.useBeta?.value == true
         }
@@ -392,12 +393,12 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     },
     managePlugins: {
       id: 'manage-plugins',
-      label: 'Manage Plugins',
+      label: t('menu.managePlugins'),
       click: actionHandler.managePlugins,
     },
     keyboardShortcuts: {
       id: 'keyboard-shortcuts',
-      label: 'Keyboard Shortcuts',
+      label: t('menu.keyboardShortcuts'),
       click: actionHandler.keyboardShortcuts,
     },
   }

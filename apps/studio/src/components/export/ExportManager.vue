@@ -66,12 +66,10 @@ export default Vue.extend({
         const status = await this.$util.send('export/status', { id: exp.id });
 
         if (status == ExportStatus.Error) {
-          const error = await this.$util.send('export/error', { id: exp.id });
-        // Error handling for export failure
-        let errorMessage = "An unexpected error occurred during export.";
-        const error_notice = this.$noty.error(`Export of ${exportName} failed: ${errorMessage}`, {
+          await this.$util.send('export/error', { id: exp.id });
+        const error_notice = this.$noty.error(this.$t('export.failed', { name: exportName }), {
             buttons: [
-              Noty.button('Close', "btn btn-primary", () => {
+              Noty.button(this.$t('common.close'), "btn btn-primary", () => {
                 error_notice.close()
               })
             ]
@@ -79,16 +77,16 @@ export default Vue.extend({
           return
         }
         if (status !== ExportStatus.Completed) return;
-        const n = this.$noty.success(`Export of ${exportName} complete`, {
+        const n = this.$noty.success(this.$t('export.complete', { name: exportName }), {
           buttons: [
-            Noty.button('Show', "btn btn-primary", () => {
+            Noty.button(this.$t('export.show'), "btn btn-primary", () => {
               this.$native.files.showItemInFolder(options.filePath)
               n.close()
             })
           ]
         })
       } catch (e) {
-        this.$noty.error(`Failed to export: ${e?.message || "Unexpected error"}`, {
+        this.$noty.error(this.$t('export.failedGeneric', { message: e?.message || this.$t('export.unexpectedError') }), {
         })
       }
     },

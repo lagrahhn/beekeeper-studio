@@ -6,20 +6,20 @@
     >
       <i class="material-icons">info_outlined</i>
       <div class="alert-body">
-        Merge Completed
+        {{ $t('editor.merge.completed') }}
       </div>
       <span class="alert-footer btn-group">
         <span class="expand" />
         <a
           class="btn btn-sm btn-link"
           @click.prevent="undoMerge"
-          title="What have you done to my query!?"
-        >Undo</a>
+          :title="$t('editor.merge.undoTitle')"
+        >{{ $t('editor.merge.undo') }}</a>
         <a
           class="btn btn-sm btn-primary"
           @click.prevent="acceptMerge"
-          title="Like magic"
-        >Looks Good</a>
+          :title="$t('editor.merge.looksGoodTitle')"
+        >{{ $t('editor.merge.looksGood') }}</a>
       </span>
     </div>
 
@@ -29,20 +29,20 @@
     >
       <i class="material-icons">error_outline</i>
       <div class="alert-body">
-        This query has been updated by someone else.
+        {{ $t('editor.merge.remoteUpdated') }}
       </div>
       <span class="alert-footer btn-group">
         <span class="expand" />
         <x-button
           @click.prevent="viewDiff"
           class="btn btn-link"
-        >Preview Merge</x-button>
+        >{{ $t('editor.merge.preview') }}</x-button>
         <x-buttons>
           <x-button
-            title="Merge local and remote changes together"
+            :title="$t('editor.merge.mergeTitle')"
             class="btn btn-primary btn-small"
             @click.prevent="merge"
-          >Merge</x-button>
+          >{{ $t('editor.merge.merge') }}</x-button>
           <x-button
             class="btn btn-primary btn-small"
             menu
@@ -50,10 +50,10 @@
             <i class="material-icons">arrow_drop_down</i>
             <x-menu>
               <x-menuitem
-                title="Discard local changes and reload with only the remote changes"
+                :title="$t('editor.merge.discardTitle')"
                 @click.prevent="discardLocal"
               >
-                <x-label>Discard Local Changes</x-label>
+                <x-label>{{ $t('editor.merge.discardLocal') }}</x-label>
               </x-menuitem>
             </x-menu>
           </x-button>
@@ -70,7 +70,7 @@
           <!-- TODO: Make sure one of the elements in this modal is focused so that the keyboard trap works -->
           <div class="dialog-content">
             <div class="dialog-c-title">
-              Merge Preview
+              {{ $t('editor.merge.previewTitle') }}
             </div>
             <diff-viewer
               v-if="diff"
@@ -82,7 +82,7 @@
               class="btn btn-flat"
               @click.prevent="$modal.hide('diff-modal')"
             >
-              Close
+              {{ $t('common.close') }}
             </button>
           </div>
         </div>

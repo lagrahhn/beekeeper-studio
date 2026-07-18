@@ -24,13 +24,13 @@
         v-show="isEmpty && !dataLoading"
         class="empty-placeholder"
       >
-        No Data
+        {{ $t('common.noData') }}
       </div>
       <div
         v-show="dataLoading"
         class="empty-placeholder"
       >
-        <loading-spinner :size="20" /> Loading...
+        <loading-spinner :size="20" /> {{ $t('common.loading') }}
       </div>
       <div
         class="table-view-wrapper"
@@ -54,9 +54,9 @@
         <x-button
           @click.prevent="openProperties"
           class="btn btn-flat btn-icon end"
-          title="View Structure"
+          :title="$t('sidebar.context.viewStructure')"
         >
-          Structure <i class="material-icons">north_east</i>
+          {{ $t('table.structure') }} <i class="material-icons">north_east</i>
         </x-button>
         <!-- Info -->
         <table-length
@@ -70,7 +70,7 @@
           role="button"
           class="statusbar-item hoverable"
           v-if="lastUpdatedText && !error && !minimalMode"
-          :title="'Updated' + ' ' + lastUpdatedText"
+          :title="$t('table.updated') + ' ' + lastUpdatedText"
         >
           <i class="material-icons">update</i>
           <span>{{ lastUpdatedText }}</span>
@@ -140,7 +140,7 @@
             class="btn btn-flat"
             @click.prevent="discardChanges"
           >
-            Reset
+            {{ $t('editor.status.reset') }}
           </x-button>
           <x-buttons class="pending-changes">
             <x-button
@@ -158,7 +158,7 @@
                 class="badge"
                 v-if="!error"
               ><small>{{ pendingChangesCount }}</small></span>
-              <span>Apply</span>
+              <span>{{ $t('common.apply') }}</span>
             </x-button>
             <x-button
               v-if="dialect !== 'mongodb'"
@@ -168,11 +168,11 @@
               <i class="material-icons">arrow_drop_down</i>
               <x-menu>
                 <x-menuitem :disabled="running" @click.prevent="saveChanges">
-                  <x-label>Apply</x-label>
+                  <x-label>{{ $t('common.apply') }}</x-label>
                   <x-shortcut value="Control+S" />
                 </x-menuitem>
                 <x-menuitem @click.prevent="copyToSql">
-                  <x-label>Copy to SQL</x-label>
+                  <x-label>{{ $t('editor.status.copyToSql') }}</x-label>
                   <x-shortcut value="Control+Shift+S" />
                 </x-menuitem>
               </x-menu>
@@ -201,7 +201,7 @@
             :title="readOnlyNotice"
           >
             <i class="material-icons-outlined">info</i>
-            <span> Editing Disabled</span>
+            <span> {{ $t('table.editingDisabled') }}</span>
           </span>
         </template>
 
@@ -233,22 +233,22 @@
             >
               <x-label>
                 <i class="material-icons">{{ this.isCassandra ? 'check' : 'horizontal_rule' }}</i>
-                Allow Filtering
+                {{ $t('table.allowFiltering') }}
               </x-label>
             </x-menuitem>
             <x-menuitem @click="exportTable" :disabled="dialectData?.disabledFeatures?.exportTable">
-              <x-label>Export whole table</x-label>
+              <x-label>{{ $t('table.exportWholeTable') }}</x-label>
             </x-menuitem>
 
             <x-menuitem @click="exportFiltered" :disabled="dialectData?.disabledFeatures?.exportTable">
-              <x-label>Export filtered view</x-label>
+              <x-label>{{ $t('table.exportFilteredView') }}</x-label>
             </x-menuitem>
             <x-menuitem @click="showColumnFilterModal">
-              <x-label>Hide columns ({{ hiddenColumnCount }})</x-label>
+              <x-label>{{ $t('table.hideColumns', { count: hiddenColumnCount }) }}</x-label>
             </x-menuitem>
             <x-menuitem @click="importTab" :disabled="dialectData?.disabledFeatures?.importFromFile || usedConfig.readOnlyMode">
               <x-label>
-                Import from file
+                {{ $t('table.importFromFile') }}
                 <i
                   v-if="$store.getters.isCommunity"
                   class="material-icons menu-icon"
@@ -256,7 +256,7 @@
               </x-label>
             </x-menuitem>
             <x-menuitem @click="openQueryTab">
-              <x-label>Copy view to SQL</x-label>
+              <x-label>{{ $t('table.copyViewToSql') }}</x-label>
             </x-menuitem>
           </x-menu>
         </x-button>
@@ -271,11 +271,10 @@
         <div v-kbd-trap="true">
           <div class="dialog-content">
             <div class="dialog-c-title">
-              Confirmation
+              {{ $t('table.discardChangesTitle') }}
             </div>
             <div class="modal-form">
-              Sorting or Filtering will discard {{ pendingChangesCount }} pending change(s) to <b>{{ table.name }}</b>.
-              Are you sure?
+              {{ $t('table.discardChangesBody', { count: pendingChangesCount, table: table.name }) }}
             </div>
           </div>
           <div class="vue-dialog-buttons">
@@ -284,7 +283,7 @@
               type="button"
               @click.prevent="$modal.hide(`discard-changes-modal-${tab.id}`)"
             >
-              Cancel
+              {{ $t('common.cancel') }}
             </button>
             <button
               class="btn btn-primary"
@@ -292,7 +291,7 @@
               @click.prevent="forceFilter"
               autofocus
             >
-              I'm Sure
+              {{ $t('table.imSure') }}
             </button>
           </div>
         </div>

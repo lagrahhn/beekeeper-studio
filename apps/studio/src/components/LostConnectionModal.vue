@@ -10,12 +10,12 @@
           <div
             class="dialog-c-title"
           >
-            Lost Connection
+            {{ $t('modal.lostConnection.title') }}
           </div>
         </slot>
         <slot name="message">
           <div>
-            {{ connError }} Would you like to reconnect?
+            {{ connError }} {{ $t('modal.lostConnection.message') }}
           </div>
         </slot>
       </div>
@@ -27,14 +27,14 @@
           autofocus
           ref="dcButton"
         >
-          Disconnect
+          {{ $t('modal.lostConnection.disconnect') }}
         </button>
         <button
           class="btn btn-primary"
           type="button"
           @click.prevent="connect"
         >
-          Reconnect
+          {{ $t('modal.lostConnection.reconnect') }}
         </button>
       </div>
     </modal>

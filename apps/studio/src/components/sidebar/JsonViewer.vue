@@ -14,7 +14,7 @@
           <input
             class="form-control"
             type="text"
-            placeholder="Filter keys by text or /regex/"
+            :placeholder="$t('sidebar.json.filterPlaceholder')"
             v-model="debouncedFilter"
           >
           <button
@@ -332,32 +332,32 @@ export default Vue.extend({
     menuOptions() {
       return [
         {
-          name: "Copy Visible",
+          name: this.$t('sidebar.json.copyVisible'),
           handler: () => {
             this.$native.clipboard.writeText(this.text);
           },
         },
         {
-          name: "Collapse all",
+          name: this.$t('sidebar.json.collapseAll'),
           handler: () => {
             this.foldAll++;
           },
         },
         {
-          name: "Expand all",
+          name: this.$t('sidebar.json.expandAll'),
           handler: () => {
             this.unfoldAll++;
           },
         },
         {
-          name: "Always Expand Foreign Keys",
+          name: this.$t('sidebar.json.alwaysExpandFk'),
           handler: () => {
             this.$store.dispatch("toggleExpandFKDetailsByDefault");
           },
           checked: this.expandFKDetailsByDefault,
         },
         {
-          name: "Wrap Text",
+          name: this.$t('sidebar.json.wrapText'),
           handler: () => {
             this.wrapText = !this.wrapText
           },

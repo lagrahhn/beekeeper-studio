@@ -3,26 +3,25 @@
     <modal class="vue-dialog beekeeper-modal" :name="modalName">
       <div class="dialog-content">
         <div class="dialog-c-title">
-          Your license has ended
+          {{ $t('license.licenseEnded') }}
         </div>
         <div>
-          Your license has ended. But you can continue using all features using
-          Beekeeper Studio version {{ maxAllowedVersion }} or later.
+          {{ $t('license.lifetimeContinue', { version: maxAllowedVersion }) }}
         </div>
       </div>
       <div class="vue-dialog-buttons">
         <button class="btn btn-flat" type="button" @click.prevent="close">
-          Close
+          {{ $t('common.close') }}
         </button>
         <a
           ref="learnMore"
           href="https://docs.beekeeperstudio.io/docs/upgrading-from-the-community-edition"
           class="btn btn-flat"
         >
-          Learn more
+          {{ $t('common.learnMore') }}
         </a>
         <button class="btn btn-flat" type="button" @click.prevent="purchase">
-          Purchase a license
+          {{ $t('license.purchase') }}
         </button>
       </div>
     </modal>

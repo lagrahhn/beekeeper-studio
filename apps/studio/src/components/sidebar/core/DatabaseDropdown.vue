@@ -10,18 +10,18 @@
       </p>
       <v-select
         v-else
-        :title="'Database: ' + selectedDatabase"
+        :title="$t('sidebar.database.title', { name: selectedDatabase })"
         v-model="selectedDatabase"
         :options="availableDatabases"
         :components="{OpenIndicator}"
-        placeholder="Select a database..."
+        :placeholder="$t('sidebar.database.placeholder')"
         class="dropdown-search"
       />
       <a
         v-if="supportsMultipleDatabases"
         class="refresh"
         @click.prevent="refreshDatabases"
-        :title="'Refresh Databases'"
+        :title="$t('sidebar.database.refresh')"
       >
         <i class="material-icons" :class="{'refreshing-db-icon': isRefreshing }">{{ isRefreshing ? 'sync' : 'refresh' }}</i>
       </a>
@@ -29,7 +29,7 @@
         v-if="!usedConfig?.readOnlyMode && supportsAddDatabase"
         class="refresh"
         @click.prevent="$modal.show('config-add-database')"
-        :title="'Add Database'"
+        :title="$t('sidebar.database.add')"
       >
         <i class="material-icons">add</i>
       </a>
@@ -48,26 +48,27 @@
           v-kbd-trap="true"
         >
           <p>
-            Oracle has a lot of <a
+            {{ $t('sidebar.database.oracleIntro') }}
+            <a
               class="external-link"
               href="https://docs.oracle.com/cd/B19306_01/server.102/b14231/create.htm#i1008760"
-            >configuration requirements to create a new database</a> which makes it difficult for Beekeeper to do automatically.
+            >{{ $t('common.learnMore') }}</a>
           </p>
-          <p>Beekeeper can generate you some boilerplate code to get you started if you like.</p>
+          <p>{{ $t('sidebar.database.oracleBoilerplate') }}</p>
           <div class="vue-dialog-buttons">
             <button
               class="btn btn-flat"
               type="button"
               @click.prevent="$modal.hide('config-add-database')"
             >
-              Cancel
+              {{ $t('common.cancel') }}
             </button>
             <button
               class="btn btn-primary"
               type="button"
               @click.prevent="createDatabaseSQL"
             >
-              Generate Create Database Boilerplate
+              {{ $t('sidebar.database.oracleGenerate') }}
             </button>
           </div>
         </div>

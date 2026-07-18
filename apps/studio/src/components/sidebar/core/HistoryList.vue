@@ -9,35 +9,35 @@
           <div class="sub row flex-middle expand">
             <div
               class="expand"
-              title="Query execution history for this workspace"
+              :title="$t('sidebar.history.tooltip')"
             >
-              History
+              {{ $t('sidebar.history.title') }}
             </div>
             <div class="actions">
               <a @click.prevent="refresh">
                 <i
-                  title="Refresh Query History"
+                  :title="$t('sidebar.history.refresh')"
                   class="material-icons"
                 >refresh</i>
               </a>
             </div>
           </div>
         </div>
-        <div class="show-all-history-container" title="By default, only the history executed on the current connection are shown.">
+        <div class="show-all-history-container" :title="$t('sidebar.history.showAllTooltip')">
           <input type="checkbox" id="show-all-history-checkbox" v-model="showAllHistory">
-          <label for="show-all-history-checkbox" class="show-all-history-text">Show all</label>
+          <label for="show-all-history-checkbox" class="show-all-history-text">{{ $t('sidebar.history.showAll') }}</label>
         </div>
         <error-alert
           v-if="error"
           :error="error"
-          title="Problem loading history"
+          :title="$t('sidebar.history.loadError')"
         />
         <sidebar-loading v-else-if="loading" />
         <div
           v-else-if="!currentHistory.length"
           class="empty"
         >
-          No recent queries
+          {{ $t('sidebar.history.empty') }}
         </div>
         <div
           v-else
@@ -60,7 +60,7 @@
               <!-- <input @click.stop="" type="checkbox" :value="item" class="form-control delete-checkbox" v-model="checkedHistoryQueries" v-bind:class="{ shown: checkedHistoryQueries.length > 0 }"> -->
               <div class="list-title flex-col">
                 <span class="item-text expand truncate">{{ nicelySized(item.excerpt) }}</span>
-                <span class="subtitle"><span>{{ item.numberOfRecords || 0 }} Results</span>, {{ formatTimeAgo(item) }}</span>
+                <span class="subtitle"><span>{{ $t('sidebar.history.resultsCount', { n: item.numberOfRecords || 0 }) }}</span>, {{ formatTimeAgo(item) }}</span>
               </div>
             </a>
           </div>
@@ -129,7 +129,7 @@ import SidebarLoading from '@/components/common/SidebarLoading.vue'
           event, item,
           options: [
             {
-              name: "Remove",
+              name: this.$t('sidebar.history.remove'),
               handler: ({ item }) => this.remove(item)
             }
           ]

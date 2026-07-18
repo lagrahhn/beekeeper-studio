@@ -10,51 +10,51 @@
         <div class="dialog-content">
           <div class="dialog-c-title has-icon">
             <i class="material-icons">lock</i>
-            Create your PIN
+            {{ $t('modal.pin.createYourPin') }}
           </div>
           <div class="description">
-            <p>Create a secure PIN to protect your database connections. This PIN will be required whenever you connect to any database.</p>
+            <p>{{ $t('modal.pin.createDescription') }}</p>
           </div>
 
           <error-alert v-if="errorMessage" :error="errorMessage" />
           <error-alert
             v-else-if="!validation.isValid && attemptedSubmit"
             :error="validation.message"
-            title="Please fix the following errors"
+            :title="$t('modal.pin.fixErrors')"
           />
 
           <div class="form-group form-group-password">
-            <label for="input-pin">PIN</label>
+            <label for="input-pin">{{ $t('modal.pin.pinLabel') }}</label>
             <input
               id="input-pin"
               name="pin"
               :type="showPin ? 'text' : 'password'"
               v-model="pin"
               ref="pinInput"
-              :placeholder="`Enter at least ${$bksConfig.security.minPinLength} characters`"
+              :placeholder="$t('modal.pin.pinPlaceholder', { min: $bksConfig.security.minPinLength })"
             >
             <i
               class="material-icons password-icon"
               @click="togglePinVisibility"
-              :title="showPin ? 'Hide PIN' : 'Show PIN'"
+              :title="showPin ? $t('modal.pin.hidePin') : $t('modal.pin.showPin')"
             >
               {{ showPin ? "visibility_off" : "visibility" }}
             </i>
           </div>
 
           <div class="form-group form-group-password">
-            <label for="input-confirm-pin">Confirm PIN</label>
+            <label for="input-confirm-pin">{{ $t('modal.pin.confirmPin') }}</label>
             <input
               id="input-confirm-pin"
               name="confirmPin"
               :type="showConfirmPin ? 'text' : 'password'"
               v-model="confirmPin"
-              placeholder="Enter PIN again to confirm"
+              :placeholder="$t('modal.pin.confirmPlaceholder')"
             >
             <i
               class="material-icons password-icon"
               @click="toggleConfirmPinVisibility"
-              :title="showConfirmPin ? 'Hide PIN' : 'Show PIN'"
+              :title="showConfirmPin ? $t('modal.pin.hidePin') : $t('modal.pin.showPin')"
             >
               {{ showConfirmPin ? "visibility_off" : "visibility" }}
             </i>
@@ -63,7 +63,7 @@
           <div class="alert alert-info">
             <i class="material-icons">info</i>
             <div class="alert-body">
-              Your PIN is encrypted and stored securely on your device.
+              {{ $t('modal.pin.pinEncrypted') }}
             </div>
           </div>
 
@@ -71,10 +71,9 @@
             <i class="material-icons">warning</i>
             <div class="alert-body">
               <span>
-                Make sure to remember your PIN - if you lose it, it CANNOT be recovered.
-                Learn about
+                {{ $t('modal.pin.pinRecoveryWarning') }}
                 <external-link href="https://docs.beekeeperstudio.io/user_guide/configuration#forgot-pin">
-                  PIN recovery.
+                  {{ $t('modal.pin.pinRecovery') }}
                 </external-link>
               </span>
             </div>
@@ -87,7 +86,7 @@
             @click.prevent="submit"
             :disabled="submitting || !validation.isValid"
           >
-            Submit
+            {{ $t('common.submit') }}
           </button>
         </div>
       </form>
@@ -119,13 +118,13 @@ export default Vue.extend({
       if (this.pin.length < this.$bksConfig.security.minPinLength) {
         return {
           isValid: false,
-          message: `PIN must be at least ${this.$bksConfig.security.minPinLength} characters long`
+          message: this.$t('modal.pin.pinMinLength', { min: this.$bksConfig.security.minPinLength })
         };
       }
       if (this.pin !== this.confirmPin) {
         return {
           isValid: false,
-          message: "PINs do not match"
+          message: this.$t('modal.pin.pinMismatch')
         };
       }
       return {

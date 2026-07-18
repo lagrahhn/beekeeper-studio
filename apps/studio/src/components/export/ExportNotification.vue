@@ -10,34 +10,20 @@ export default {
   mixins: [ExportInfo],
   props: ['exporter', 'exportId'],
   data() {
-    // TODO (@day): this should be queried from the process based on the id that's received in the prop
     return {
       percentComplete: 0,
       countExported: 0,
       exportName: null,
-      notification: new Noty({
-        // NOTE (@day): not sure this actually works lol
-        text: `Exporting '${this.exportName}'`,
-        layout: "bottomRight",
-        timeout: false,
-        closeWith: 'button',
-        buttons: [
-          Noty.button("Cancel", "btn btn-flat", this.cancelExport.bind(this)),
-          Noty.button("Hide", "btn btn-primary", () => this.notification.close()),
-        ],
-        queue: "export",
-      }),
+      notification: null,
     }
   },
   computed: {
     notificationText() {
-      // CoPilot suggested the comment below, and it was right af lol
-      // this is a hack to get the countExported to update
       const countExported = this.countExported;
       const percentComplete = this.percentComplete;
       return percentComplete && percentComplete >= 0
-        ? `(${percentComplete}%) Exporting table '${this.exportName}'`
-        : `(${countExported ?? "0"} rows) Exporting query '${this.exportName}'`// Fallback to "0" if countExported is undefined
+        ? this.$t('export.exportingTable', { percent: percentComplete, name: this.exportName })
+        : this.$t('export.exportingQuery', { count: countExported ?? '0', name: this.exportName })
     },
   },
   methods: {
@@ -48,7 +34,7 @@ export default {
       await this.$util.send('export/cancel', { id: this.exportId });
       this.notification.close();
       const exportName = await this.$util.send('export/name', { id: this.exportId });
-      this.$noty.error(`${exportName} export aborted`);
+      this.$noty.error(this.$t('export.aborted', { name: exportName }));
     },
     async updateExportName() {
       this.exportName = await this.$util.send('export/name', { id: this.exportId });
@@ -76,6 +62,17 @@ export default {
   async mounted() {
     const status = await this.$util.send('export/status', { id: this.exportId });
     this.exportName = await this.$util.send('export/name', { id: this.exportId });
+    this.notification = new Noty({
+      text: this.notificationText,
+      layout: "bottomRight",
+      timeout: false,
+      closeWith: 'button',
+      buttons: [
+        Noty.button(this.$t('common.cancel'), "btn btn-flat", this.cancelExport.bind(this)),
+        Noty.button(this.$t('common.hide'), "btn btn-primary", () => this.notification.close()),
+      ],
+      queue: "export",
+    });
     if (status === ExportStatus.Exporting) {
       this.$util.addListener(`onExportProgress/${this.exportId}`, this.updateProgress.bind(this));
       this.notification.show();
@@ -83,7 +80,7 @@ export default {
   },
   beforeDestroy() {
     this.$util.removeListener(`onExportProgress/${this.exportId}`);
-    this.notification.close();
+    this.notification?.close();
   },
 };
 </script>

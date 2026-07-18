@@ -5,28 +5,28 @@
         <div class="list-heading row">
           <div class="sub row flex-middle expand">
             <div class="expand">
-              Saved Queries
+              {{ $t('sidebar.queries.title') }}
             </div>
             <div class="actions">
               <a
                 @click.prevent="createFolder"
-                title="New Folder"
+                :title="$t('sidebar.queries.newFolder')"
               >
                 <i class="material-icons-outlined">create_new_folder</i>
               </a>
               <x-button
-                title="Import queries"
+                :title="$t('sidebar.queries.import')"
               >
                 <i class="material-icons">save_alt</i>
                 <x-menu style="--align: end;">
                   <x-menuitem @click.prevent="importFromComputer">
-                    <x-label>Import .sql files into Saved Queries</x-label>
+                    <x-label>{{ $t('sidebar.queries.importTooltip') }}</x-label>
                   </x-menuitem>
                   <x-menuitem
                     v-if="isCloud"
                     @click.prevent="importFromLocal"
                   >
-                    <x-label>Import from local workspace</x-label>
+                    <x-label>{{ $t('sidebar.queries.importWorkspace') }}</x-label>
                     <i
                       v-if="$store.getters.isCommunity"
                       class="material-icons menu-icon"
@@ -39,7 +39,7 @@
                 @click.prevent="refresh"
               >
                 <i
-                  title="Refresh Saved Queries"
+                  :title="$t('sidebar.queries.refresh')"
                   class="material-icons"
                 >refresh</i>
               </a>
@@ -53,7 +53,7 @@
               <input
                 class="filter-input"
                 type="text"
-                placeholder="Filter"
+                :placeholder="$t('common.filter')"
                 v-model="filterQuery"
               >
               <x-buttons class="filter-actions">
@@ -70,7 +70,7 @@
         <error-alert
           v-if="error"
           :error="error"
-          title="Problem loading queries"
+          :title="$t('sidebar.queries.loadError')"
         />
         <sidebar-loading v-if="loading" />
         <nav
@@ -183,7 +183,7 @@
           class="empty"
           v-else
         >
-          <span class="empty-title">No Saved Queries</span>
+          <span class="empty-title">{{ $t('sidebar.queries.empty') }}</span>
           <span
             class="empty-actions"
             v-if="isCloud"
@@ -191,8 +191,8 @@
             <a
               class="btn btn-flat btn-block btn-icon"
               @click.prevent="importFromLocal"
-              title="Import queries from local workspace"
-            ><i class="material-icons">save_alt</i> Import</a>
+              :title="$t('sidebar.queries.importWorkspace')"
+            ><i class="material-icons">save_alt</i> {{ $t('common.import') }}</a>
           </span>
         </div>
       </div>
@@ -209,21 +209,21 @@
         <form @submit.prevent="submitFolderModal">
           <div class="dialog-content" v-kbd-trap="true">
             <div class="dialog-c-title">
-              {{ folderModalItem ? 'Rename Folder' : folderModalParentId ? 'New Subfolder' : 'New Folder' }}
+              {{ folderModalItem ? $t('sidebar.queries.renameFolder') : folderModalParentId ? $t('sidebar.queries.newSubfolder') : $t('sidebar.queries.newFolder') }}
             </div>
             <div class="form-group">
-              <label>Folder Name</label>
+              <label>{{ $t('sidebar.queries.folderName') }}</label>
               <input
                 ref="folderNameInput"
                 v-model="folderModalName"
                 type="text"
-                placeholder="Folder name"
+                :placeholder="$t('sidebar.queries.folderNamePlaceholder')"
                 @input="folderModalError = null"
                 @keydown.esc.prevent="$modal.hide('query-folder-modal')"
               >
             </div>
             <div class="form-group" v-if="isCloud && !folderModalItem && rootFolders.length > 0">
-              <label>Parent Folder</label>
+              <label>{{ $t('sidebar.queries.parentFolder') }}</label>
               <select v-model="folderModalParentId" @change="folderModalError = null">
                 <option v-for="f in rootFolders" :key="f.id" :value="f.id">
                   {{ f.name }}
@@ -235,9 +235,9 @@
           <div class="vue-dialog-buttons flex-between">
             <span class="left" />
             <span class="right">
-              <button class="btn btn-flat" type="button" @click.prevent="$modal.hide('query-folder-modal')">Cancel</button>
+              <button class="btn btn-flat" type="button" @click.prevent="$modal.hide('query-folder-modal')">{{ $t('common.cancel') }}</button>
               <button class="btn btn-primary" type="submit" :disabled="!folderModalName.trim() || folderModalSubmitting">
-                {{ folderModalItem ? 'Rename' : 'Create' }}
+                {{ folderModalItem ? $t('common.rename') : $t('common.create') }}
               </button>
             </span>
           </div>
@@ -369,7 +369,7 @@ export default {
       this.trigger('favoriteClick', item, { openHistory: true })
     },
     async remove(favorite) {
-      if (await this.$confirm(`Delete "${favorite.name}"?`, undefined, { variant: "danger" })) {
+      if (await this.$confirm(this.$t('sidebar.queries.confirmDelete', { name: favorite.name }), undefined, { variant: "danger" })) {
         await this.$store.dispatch('data/queries/remove', favorite)
       }
     },
@@ -404,18 +404,18 @@ export default {
       const options = []
       const canWrite = folder.canWrite ?? true;
       if (this.isCloud && !folder.parentId) {
-        options.push({ name: 'New Subfolder', handler: ({ item }) => this.createSubfolder(item) })
+        options.push({ name: this.$t('sidebar.queries.newSubfolder'), handler: ({ item }) => this.createSubfolder(item) })
       }
       if (!canWrite) {
         // do nothing
       }
       options.push(...[
-        { name: 'Rename', handler: ({ item }) => this.renameQueryFolder(item) },
+        { name: this.$t('common.rename'), handler: ({ item }) => this.renameQueryFolder(item) },
         folder.parentId && {
-          name: 'Move',
+          name: this.$t('common.move'),
           handler: ({ item }) => this.trigger(AppEvent.openMoveFileModal, { type: 'queryFolder', value: item }),
         },
-        { name: 'Delete', handler: ({ item }) => this.deleteFolder(item) }
+        { name: this.$t('common.delete'), handler: ({ item }) => this.deleteFolder(item) }
       ].filter(Boolean))
       this.$bks.openMenu({ event, item: folder, options })
     },
@@ -440,14 +440,14 @@ export default {
       this.$bks.openMenu({
         event,
         item: null,
-        options: [{ name: 'New Folder', handler: () => this.createFolder() }]
+        options: [{ name: this.$t('sidebar.queries.newFolder'), handler: () => this.createFolder() }]
       })
     },
     async duplicate(query) {
       const cloned = await this.$store.dispatch('data/queries/clone', query)
-      cloned.title = 'Copy of ' + cloned.title
+      cloned.title = this.$t('sidebar.queries.duplicatePrefix', { name: cloned.title })
       await this.$store.dispatch('data/queries/save', cloned)
-      this.$noty.success('Query duplicated')
+      this.$noty.success(this.$t('sidebar.queries.toastDuplicated'))
     },
     renameQueryFolder(folder) {
       this.renamingFolderId = folder.id
@@ -460,13 +460,13 @@ export default {
       try {
         await this.$store.dispatch('data/queryFolders/save', { ...folder, name })
       } catch (ex) {
-        this.$noty.error(`Rename error: ${ex.userMessage ?? ex.message}`)
+        this.$noty.error(this.$t('sidebar.queries.errorRename', { message: ex.userMessage ?? ex.message }))
       } finally {
         this.renamingFolderId = null
       }
     },
     async deleteFolder(folder) {
-      if (await this.$confirm(`Delete folder "${folder.name}"?`)) {
+      if (await this.$confirm(this.$t('sidebar.queries.confirmDeleteFolder', { name: folder.name }))) {
         try {
           await this.$store.dispatch('data/queryFolders/remove', folder)
         } catch (e) {
@@ -494,7 +494,7 @@ export default {
           position: { before: null }
         })
       } catch (ex) {
-        this.$noty.error(`Move error: ${ex.userMessage ?? ex.message}`)
+        this.$noty.error(this.$t('sidebar.queries.errorMove', { message: ex.userMessage ?? ex.message }))
       }
     },
     async onQueryDrop(event, folder, currentList) {
@@ -516,7 +516,7 @@ export default {
           })
         }
       } catch (ex) {
-        this.$noty.error(`Move error: ${ex.userMessage ?? ex.message}`)
+        this.$noty.error(this.$t('sidebar.queries.errorMove', { message: ex.userMessage ?? ex.message }))
       }
     },
     async submitFolderModal() {
@@ -532,7 +532,7 @@ export default {
         }
         this.$modal.hide('query-folder-modal')
       } catch (e) {
-        this.folderModalError = e.userMessage ?? e.message ?? 'Failed to save folder'
+        this.folderModalError = e.userMessage ?? e.message ?? this.$t('sidebar.queries.errorSaveFolder')
       } finally {
         this.folderModalSubmitting = false
       }

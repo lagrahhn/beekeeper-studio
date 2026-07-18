@@ -3,23 +3,23 @@
     <modal class="vue-dialog beekeeper-modal" :name="modalName">
       <div class="dialog-content">
         <div class="dialog-c-title">
-          Your trial has ended
+          {{ $t('license.trialEnded') }}
         </div>
-        <div>Your trial has ended</div>
+        <div>{{ $t('license.trialEnded') }}</div>
       </div>
       <div class="vue-dialog-buttons">
         <button class="btn btn-flat" type="button" @click.prevent="close">
-          Downgrade to limited free edition
+          {{ $t('license.downgrade') }}
         </button>
         <a
           ref="learnMore"
           href="https://docs.beekeeperstudio.io/docs/upgrading-from-the-community-edition"
           class="btn btn-flat"
         >
-          Learn more
+          {{ $t('common.learnMore') }}
         </a>
         <button class="btn btn-flat" type="button" @click.prevent="purchase">
-          Purchase a license
+          {{ $t('license.purchase') }}
         </button>
       </div>
     </modal>

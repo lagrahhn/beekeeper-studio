@@ -2,17 +2,17 @@
   <base-modal :name="modalName" @submit="move">
     <template #title>
       <template v-if="target">
-        Move
+        {{ $t('modal.move.title') }}
         <span class="target-name">
           <i class="material-icons" :data-target-type="target.type">
             {{ targetIcon }}
           </i>
           {{ targetName }}
         </span>
-        to
+        {{ $t('modal.move.to') }}
       </template>
       <template v-else>
-        Move
+        {{ $t('modal.move.title') }}
       </template>
     </template>
     <template v-if="target">
@@ -29,9 +29,9 @@
           v-model="selectedFolderId"
         >
         <i class="move-folder-icon material-icons">subdirectory_arrow_left</i>
-        <span class="move-folder-name">(Top level)</span>
+        <span class="move-folder-name">{{ $t('modal.move.topLevel') }}</span>
         <span v-if="currentFolderId === null" class="current-location">
-          (current location)
+          {{ $t('modal.move.currentLocation') }}
         </span>
       </label>
 
@@ -54,7 +54,7 @@
           <i class="move-folder-icon material-icons">folder</i>
           <span class="move-folder-name">{{ folder.name }}</span>
           <span v-if="currentFolderId === folder.id" class="current-location">
-            (current location)
+            {{ $t('modal.move.currentLocation') }}
           </span>
         </label>
         <template v-if="subfolders.length">
@@ -78,7 +78,7 @@
               v-if="currentFolderId === subfolder.id"
               class="current-location"
             >
-              (current location)
+              {{ $t('modal.move.currentLocation') }}
             </span>
           </label>
         </template>
@@ -86,14 +86,14 @@
     </template>
     <template #footer="{ close }">
       <button class="btn btn-flat" type="button" @click.prevent="close">
-        Cancel
+        {{ $t('common.cancel') }}
       </button>
       <button
         class="btn btn-primary"
         type="submit"
         :disabled="!canMove || saving"
       >
-        Move
+        {{ $t('modal.move.title') }}
       </button>
     </template>
   </base-modal>
@@ -229,7 +229,7 @@ export default Vue.extend({
         }
         this.$modal.hide(this.modalName);
       } catch (ex) {
-        this.$noty.error(`Move Error: ${ex.message}`);
+        this.$noty.error(this.$t('modal.move.error', { message: ex.message }));
       } finally {
         this.saving = false;
       }

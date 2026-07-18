@@ -3,7 +3,7 @@
     class="connection-button"
     v-if="config"
     :title="privacyMode ?
-      'Connection details hidden by Privacy Mode' :
+      $t('connection.item.privacyTooltip') :
       $bks.buildConnectionString(config)"
     :class="classes"
   >
@@ -24,14 +24,14 @@
           @click.prevent="disconnect(false)"
           class="red"
         >
-          <x-label><i class="material-icons">power_settings_new</i>Disconnect</x-label>
+          <x-label><i class="material-icons">power_settings_new</i>{{ $t('sidebar.connection.disconnect') }}</x-label>
         </x-menuitem>
         <x-menuitem @click.prevent="$modal.show('config-save-modal')">
           <x-label v-if="config.id">
-            <i class="material-icons">edit</i>Edit Connection
+            <i class="material-icons">edit</i>{{ $t('sidebar.connection.edit') }}
           </x-label>
           <x-label v-else>
-            <i class="material-icons">save</i>Save Connection
+            <i class="material-icons">save</i>{{ $t('sidebar.connection.save') }}
           </x-label>
         </x-menuitem>
         <!-- FIXME: Let's not use connection.connectionType -->
@@ -40,14 +40,14 @@
           @click.prevent="syncDatabase"
         >
           <x-label>
-            <i class="material-icons">sync</i>Sync Database
+            <i class="material-icons">sync</i>{{ $t('sidebar.connection.sync') }}
           </x-label>
         </x-menuitem>
         <x-menuitem @click.stop.prevent="showQuickSwitcher">
           <x-label class="flex items-center justify-between">
             <span class="flex items-center">
               <i class="material-icons">swap_horiz</i>
-              Switch Connection
+              {{ $t('sidebar.connection.switch') }}
             </span>
             <span style="font-size: 22px;">
               {{ isQuickSwitcherVisible ? '‹' : '›' }}
@@ -73,7 +73,7 @@
           >
             <i class="material-icons">error_outline</i>
             <div class="alert-body flex-col">
-              <span>Please fix the following errors:</span>
+              <span>{{ $t('sidebar.connection.fixErrors') }}</span>
               <ul>
                 <li
                   v-for="(e, i) in errors"
@@ -108,9 +108,9 @@
         >
           <div class="dialog-content">
             <div class="dialog-c-title">
-              Confirm Disconnect
+              {{ $t('sidebar.connection.confirmDisconnectTitle') }}
             </div>
-            There are active exports running. Are you sure you want to disconnect?
+            {{ $t('sidebar.connection.confirmDisconnectBody') }}
           </div>
           <div class="vue-dialog-buttons">
             <button
@@ -119,13 +119,13 @@
               ref="cancel"
               @click.prevent="$modal.hide('running-exports-modal')"
             >
-              Cancel
+              {{ $t('common.cancel') }}
             </button>
             <button
               class="btn btn-danger"
               type="submit"
             >
-              Disconnect
+              {{ $t('sidebar.connection.disconnect') }}
             </button>
           </div>
         </form>
@@ -139,7 +139,7 @@
         @click.stop
       >
         <div class="quick-switcher-header">
-          {{ showingMore ? 'Saved Connections:' : 'Recent Connections:' }}
+          {{ showingMore ? $t('sidebar.connection.savedList') : $t('sidebar.connection.recentList') }}
         </div>
         <div class="quick-switcher-list-wrapper">
           <div class="quick-switcher-list">
@@ -157,7 +157,7 @@
         </div>
         <div class="quick-switcher-footer">
           <button class="quick-switcher-item more" @click.stop="toggleMore">
-            <span class="label">{{ showingMore ? 'less' : 'more' }}</span>
+            <span class="label">{{ showingMore ? $t('common.less') : $t('common.more') }}</span>
             <span style="font-size: 22px;">
               {{ showingMore ? '‹' : '›' }}
             </span>
@@ -203,7 +203,7 @@ export default {
       privacyMode: 'settings/privacyMode'
     }),
     connectionName() {
-      return this.config ? this.$bks.buildConnectionName(this.config) : 'Connection'
+      return this.config ? this.$bks.buildConnectionName(this.config) : this.$t('sidebar.connection.fallbackName')
     },
     connectionType() {
       return `${this.config.connectionType}`
@@ -239,7 +239,7 @@ export default {
         await this.$store.dispatch('pins/maybeSavePins')
         await this.$store.dispatch('hideEntities/maybeSave')
         this.$modal.hide('config-save-modal')
-        this.$noty.success("Connection Saved")
+        this.$noty.success(this.$t('sidebar.connection.toastSaved'))
       } catch (error) {
         this.errors = [error.message]
       }
@@ -255,7 +255,7 @@ export default {
     async syncDatabase() {
       try {
         await this.$store.dispatch('syncDatabase')
-        this.$noty.success("Database Synced")
+        this.$noty.success(this.$t('sidebar.connection.toastSynced'))
       } catch (error) {
         log.error(error)
         this.$noty.error(error.message)
@@ -269,7 +269,7 @@ export default {
     },
     async selectConnection(config) {
       if (!this.isUltimate && isUltimateType(config?.connectionType)) {
-        this.$noty.error('Cannot switch to Ultimate only connection.')
+        this.$noty.error(this.$t('sidebar.connection.toastUltimateOnly'))
         return;
       }
 
@@ -280,7 +280,7 @@ export default {
         await this.$store.dispatch('connect', { config, auth });
       } catch (ex) {
         log.error(ex)
-        this.$noty.error("Error establishing a connection")
+        this.$noty.error(this.$t('sidebar.connection.toastConnectError'))
       }
       this.isQuickSwitcherVisible = false
     },

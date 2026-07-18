@@ -1,9 +1,15 @@
-import sqlanywhere from 'sqlanywhere';
 import { promisify } from 'util';
 import rawLog from '@bksLogger';
 import _ from 'lodash';
 
 const log = rawLog.scope('SqlAnywherePool');
+
+// Lazy-load so a failed sqlanywhere native build does not crash the utility
+// process at import time (Windows installs often lack a usable Windows SDK).
+function getSqlAnywhere() {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require('sqlanywhere');
+}
 
 export class SqlAnywhereConn {
   config: any;
@@ -13,7 +19,7 @@ export class SqlAnywhereConn {
 
   constructor(config, pool: SqlAnywherePool) {
     this.config = config;
-    this.rawConnection = sqlanywhere.createConnection();
+    this.rawConnection = getSqlAnywhere().createConnection();
     this.pool = pool;
   }
 

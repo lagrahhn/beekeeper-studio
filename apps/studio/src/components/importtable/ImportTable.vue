@@ -2,11 +2,11 @@
   <section class="import-section-wrapper schema-builder">
     <div class="card-flat padding">
       <h3 class="card-title">
-        Create Table
+        {{ $t('import.createTable') }}
       </h3>
       <div class="table-switch">
         <label for="createTableSwitch">
-          Create Table from Import File
+          {{ $t('import.createTableFromFile') }}
         </label>
         <x-switch
           id="createTableSwitch"
@@ -16,14 +16,14 @@
       </div>
     </div>
     <h3 class="card-title decision-break">
-      OR
+      {{ $t('import.or') }}
     </h3>
     <div class="card-flat padding">
       <h3 class="card-title" v-if="selectedTable">
-        Selected Table: {{ selectedTableName }}
+        {{ $t('import.selectedTable', { name: selectedTableName }) }}
       </h3>
       <h3 class="card-title" v-else>
-        Select Table 
+        {{ $t('import.selectTable') }}
       </h3>
       <div class="fixed">
         <div class="filter">
@@ -31,7 +31,7 @@
             <input
               class="filter-input"
               type="text"
-              placeholder="Filter"
+              :placeholder="$t('common.filter')"
               v-model="filterQuery"
             >
             <x-buttons class="filter-actions">
@@ -48,7 +48,7 @@
       <form class="schema-toggle-container">
         <toggle-form-area
           v-for="(schemaTable, index) in this.schemaTables" :key="index"
-          :title="schemaTable.schema ?? 'Select Table'"
+          :title="schemaTable.schema ?? $t('import.selectTable')"
           :expanded="true"
           class="schema-toggle-item"
         >

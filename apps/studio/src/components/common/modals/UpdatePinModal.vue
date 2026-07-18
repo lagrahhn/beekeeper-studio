@@ -10,54 +10,54 @@
         <div class="dialog-content">
           <div class="dialog-c-title has-icon">
             <i class="material-icons">edit</i>
-            Update your PIN
+            {{ $t('modal.pin.updateYourPin') }}
             <a class="close-btn btn btn-fab" href="#" @click.prevent="close">
               <i class="material-icons">clear</i>
             </a>
           </div>
           <div class="description">
-            <p>Enter your current PIN and choose a new one. Your new PIN will be required for all future database connections.</p>
+            <p>{{ $t('modal.pin.updateDescription') }}</p>
           </div>
 
           <error-alert v-if="errorMessage" :error="errorMessage" />
           <error-alert
             v-if="!valid && attemptedSubmit"
-            :error="`New PIN must be at least ${$bksConfig.security.minPinLength} characters long`"
-            title="Please fix the following errors"
+            :error="$t('modal.pin.newPinMinLength', { min: $bksConfig.security.minPinLength })"
+            :title="$t('modal.pin.fixErrors')"
           />
 
           <div class="form-group form-group-password">
-            <label for="input-old-pin">Current PIN</label>
+            <label for="input-old-pin">{{ $t('modal.pin.currentPin') }}</label>
             <input
               id="input-old-pin"
               name="oldPin"
               :type="showOldPin ? 'text' : 'password'"
               v-model="oldPin"
               ref="oldPinInput"
-              placeholder="Enter your current PIN"
+              :placeholder="$t('modal.pin.enterCurrentPin')"
             >
             <i
               class="material-icons password-icon"
               @click="toggleOldPinVisibility"
-              :title="showOldPin ? 'Hide current PIN' : 'Show current PIN'"
+              :title="showOldPin ? $t('modal.pin.hideCurrentPin') : $t('modal.pin.showCurrentPin')"
             >
               {{ showOldPin ? "visibility_off" : "visibility" }}
             </i>
           </div>
 
           <div class="form-group form-group-password">
-            <label for="input-new-pin">New PIN</label>
+            <label for="input-new-pin">{{ $t('modal.pin.newPin') }}</label>
             <input
               id="input-new-pin"
               name="newPin"
               :type="showNewPin ? 'text' : 'password'"
               v-model="newPin"
-              :placeholder="`Enter at least ${$bksConfig.security.minPinLength} characters`"
+              :placeholder="$t('modal.pin.pinPlaceholder', { min: $bksConfig.security.minPinLength })"
             >
             <i
               class="material-icons password-icon"
               @click="toggleNewPinVisibility"
-              :title="showNewPin ? 'Hide new PIN' : 'Show new PIN'"
+              :title="showNewPin ? $t('modal.pin.hideNewPin') : $t('modal.pin.showNewPin')"
             >
               {{ showNewPin ? "visibility_off" : "visibility" }}
             </i>
@@ -66,8 +66,8 @@
           <div class="alert alert-info">
             <i class="material-icons">info</i>
             <div class="alert-body">
-              Your new PIN will be encrypted and stored securely on your device.&nbsp;<external-link href="https://docs.beekeeperstudio.io/user_guide/configuration#forgot-pin">
-                Forgot your current PIN?
+              {{ $t('modal.pin.newPinEncrypted') }}&nbsp;<external-link href="https://docs.beekeeperstudio.io/user_guide/configuration#forgot-pin">
+                {{ $t('modal.pin.forgotCurrentPin') }}
               </external-link>
             </div>
           </div>
@@ -78,7 +78,7 @@
             type="button"
             @click.prevent="close"
           >
-            Cancel
+            {{ $t('common.cancel') }}
           </button>
           <button
             class="btn btn-primary"
@@ -86,7 +86,7 @@
             @click.prevent="submit"
             :disabled="submitting || !valid"
           >
-            Submit
+            {{ $t('common.submit') }}
           </button>
         </div>
       </form>

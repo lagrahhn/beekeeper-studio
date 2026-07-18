@@ -1,6 +1,6 @@
 <template>
   <toggle-form-area
-    title="SSH Tunnel"
+    :title="$t('connection.ssh.tunnel')"
     :expanded="config.sshEnabled"
   >
     <template #header>
@@ -14,20 +14,20 @@
       <div class="row alert-row">
         <div class="alert alert-info">
           <i class="material-icons-outlined">info</i>
-          <div>For the SSH tunnel to work, AllowTcpForwarding must be set to "yes" in your ssh server config.</div>
+          <div>{{ $t('connection.ssh.allowTcpForwarding') }}</div>
         </div>
       </div>
 
       <!-- Bastion -->
 
       <toggle-form-area
-        title="Bastion Host (optional)"
+        :title="$t('connection.ssh.bastionOptional')"
         class="bastion-host"
       >
         <div class="row gutter">
           <div class="col s9 form-group">
             <label for="bastionHost">
-              Bastion Host (Jump Host)
+              {{ $t('connection.ssh.bastionHost') }}
               <i
                 class="material-icons help-icon"
                 v-tooltip="{ content: hostTooltip, html: true }"
@@ -40,7 +40,7 @@
             />
           </div>
           <div class="col s3 form-group">
-            <label for="sshBastionHostPort">Port <span class="hint">(Optional)</span></label>
+            <label for="sshBastionHostPort">{{ $t('connection.field.port') }} <span class="hint">{{ $t('connection.hint.optional') }}</span></label>
             <masked-input
               :value="config.sshBastionHostPort"
               @input="val => config.sshBastionHostPort = val"
@@ -51,7 +51,7 @@
         </div>
 
         <div class="form-group">
-          <label>Bastion Host Authentication</label>
+          <label>{{ $t('connection.ssh.bastionAuth') }}</label>
           <select
             class="form-control"
             v-model="config.sshBastionMode"
@@ -84,7 +84,7 @@
         >
           <div class="form-group">
             <label>
-              Bastion Username <span class="hint">(Optional)</span>
+              {{ $t('connection.ssh.bastionUsername') }} <span class="hint">{{ $t('connection.hint.optional') }}</span>
               <i
                 class="material-icons help-icon"
                 v-tooltip="{ content: usernameTooltip, html: true }"
@@ -107,7 +107,7 @@
             <div class="col">
               <div class="form-group">
                 <label>
-                  Bastion Username <span class="hint">(Optional)</span>
+                  {{ $t('connection.ssh.bastionUsername') }} <span class="hint">{{ $t('connection.hint.optional') }}</span>
                   <i
                     class="material-icons help-icon"
                     v-tooltip="{ content: usernameTooltip, html: true }"
@@ -123,7 +123,7 @@
           </div>
           <div class="row gutter">
             <div class="col s6 form-group">
-              <label>Private Key File</label>
+              <label>{{ $t('connection.ssh.privateKeyFile') }}</label>
               <file-picker
                 v-model="config.sshBastionKeyfile"
                 :show-hidden-files="true"
@@ -132,7 +132,7 @@
               />
             </div>
             <div class="col s6 form-group">
-              <label>Key File PassPhrase <span class="hint">(Optional)</span></label>
+              <label>{{ $t('connection.ssh.keyPassphrase') }} <span class="hint">{{ $t('connection.hint.optional') }}</span></label>
               <input
                 type="password"
                 class="form-control"
@@ -150,7 +150,7 @@
           <div class="col s6">
             <div class="form-group">
               <label>
-                Bastion Username <span class="hint">(Optional)</span>
+                {{ $t('connection.ssh.bastionUsername') }} <span class="hint">{{ $t('connection.hint.optional') }}</span>
                 <i
                   class="material-icons help-icon"
                   v-tooltip="{ content: usernameTooltip, html: true }"
@@ -165,7 +165,7 @@
           </div>
           <div class="col s6">
             <div class="form-group">
-              <label>Bastion Password</label>
+              <label>{{ $t('connection.ssh.bastionPassword') }}</label>
               <input
                 class="form-control"
                 type="password"
@@ -182,7 +182,7 @@
       <div class="row gutter">
         <div class="col s9 form-group">
           <label for="sshHost">
-            SSH Hostname
+            {{ $t('connection.ssh.hostname') }}
             <i
               class="material-icons help-icon"
               v-tooltip="{ content: hostTooltip, html: true }"
@@ -195,7 +195,7 @@
           />
         </div>
         <div class="col s3 form-group">
-          <label for="sshPort">Port <span class="hint">(Optional)</span></label>
+          <label for="sshPort">{{ $t('connection.field.port') }} <span class="hint">{{ $t('connection.hint.optional') }}</span></label>
           <masked-input
             :value="config.sshPort"
             @input="val => config.sshPort = val"
@@ -205,7 +205,7 @@
         </div>
       </div>
       <div class="form-group">
-        <label>SSH Authentication</label>
+        <label>{{ $t('connection.ssh.authentication') }}</label>
         <select
           class="form-control"
           v-model="config.sshMode"
@@ -237,7 +237,7 @@
       >
         <div class="form-group">
           <label for="sshUsername">
-            SSH Username <span class="hint">(Optional)</span>
+            {{ $t('connection.ssh.username') }} <span class="hint">{{ $t('connection.hint.optional') }}</span>
             <i
               class="material-icons help-icon"
               v-tooltip="{ content: usernameTooltip, html: true }"
@@ -260,7 +260,7 @@
           <div class="col">
             <div class="form-group">
               <label for="sshUsername">
-                SSH Username <span class="hint">(Optional)</span>
+                {{ $t('connection.ssh.username') }} <span class="hint">{{ $t('connection.hint.optional') }}</span>
                 <i
                   class="material-icons help-icon"
                   v-tooltip="{ content: usernameTooltip, html: true }"
@@ -277,7 +277,7 @@
         <platform-warning location="ssh-keyfile" />
         <div class="row gutter">
           <div class="col s6 form-group">
-            <label for="sshKeyfile">Private Key File</label>
+            <label for="sshKeyfile">{{ $t('connection.ssh.privateKeyFile') }}</label>
             <file-picker
               v-model="config.sshKeyfile"
               :show-hidden-files="true"
@@ -286,7 +286,7 @@
             />
           </div>
           <div class="col s6 form-group">
-            <label for="sshKeyfilePassword">Key File PassPhrase <span class="hint">(Optional)</span></label>
+            <label for="sshKeyfilePassword">{{ $t('connection.ssh.keyPassphrase') }} <span class="hint">{{ $t('connection.hint.optional') }}</span></label>
             <input
               type="password"
               class="form-control"
@@ -303,7 +303,7 @@
         <div class="col s6">
           <div class="form-group">
             <label for="sshUsername">
-              SSH Username <span class="hint">(Optional)</span>
+              {{ $t('connection.ssh.username') }} <span class="hint">{{ $t('connection.hint.optional') }}</span>
               <i
                 class="material-icons help-icon"
                 v-tooltip="{ content: usernameTooltip, html: true }"
@@ -318,7 +318,7 @@
         </div>
         <div class="col s6">
           <div class="form-group">
-            <label for="sshPassword">SSH Password</label>
+            <label for="sshPassword">{{ $t('connection.ssh.password') }}</label>
             <input
               class="form-control"
               type="password"
@@ -332,17 +332,17 @@
       <div class="row gutter">
         <div class="col form-group">
           <label for="sshKeepaliveInterval">
-            Keepalive Interval <i
+            {{ $t('connection.ssh.keepaliveInterval') }} <i
               class="material-icons"
               style="padding-left: 0.25rem"
-              v-tooltip="{ content: 'Ping the server after this many seconds when idle <br /> to prevent getting disconnected due to inactiviy <br/> (like<code> ServerAliveInterval 60 </code>in ssh/config)', html: true}"
+              v-tooltip="{ content: $t('connection.ssh.keepaliveTooltip'), html: true}"
             >help_outlined</i>
           </label>
           <input
             type="number"
             v-model.number="config.sshKeepaliveInterval"
             name="sshKeepaliveInterval"
-            placeholder="(in seconds)"
+            :placeholder="$t('connection.ssh.keepalivePlaceholder')"
             :disabled="disabled"
           >
         </div>
@@ -373,17 +373,25 @@ export default {
   },
   data() {
     return {
-      sshModeOptions: [
-        { label: "Automatic", mode: "agent" },
-        { label: "Key File", mode: 'keyfile' },
-        { label: "Username & Password", mode: "userpass" },
-      ],
       filePickerDefaultPath: window.main.join(platformInfo.homeDirectory, '.ssh'),
       sshConfigPath: window.main.join(platformInfo.homeDirectory, '.ssh', 'config'),
       homeDirectory: platformInfo.homeDirectory,
-      hostTooltip: "Hostname or IP. A <code>Host</code> alias from <code>~/.ssh/config</code> resolves to <code>HostName</code>, <code>Port</code>, and <code>User</code> from the matching entry.",
-      usernameTooltip: "If blank, falls back to <code>User</code> from <code>~/.ssh/config</code>, then your OS username.",
     }
+  },
+  computed: {
+    sshModeOptions() {
+      return [
+        { label: this.$t('connection.ssh.mode.automatic'), mode: "agent" },
+        { label: this.$t('connection.ssh.mode.keyFile'), mode: 'keyfile' },
+        { label: this.$t('connection.ssh.mode.userPass'), mode: "userpass" },
+      ]
+    },
+    hostTooltip() {
+      return this.$t('connection.ssh.tooltip.host')
+    },
+    usernameTooltip() {
+      return this.$t('connection.ssh.tooltip.username')
+    },
   },
   methods: {
     setMode(option) {

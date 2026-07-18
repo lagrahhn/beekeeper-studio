@@ -5,9 +5,9 @@
       <a
         v-if="canCancel"
         @click.prevent="$emit('cancel')"
-        title="Cancel Query Execution (Esc)"
+        :title="$t('editor.progress.cancelTooltip')"
         class="cancel-query btn btn-flat"
-      >Cancel</a>
+      >{{ $t('editor.progress.cancel') }}</a>
     </div>
   </div>
 </template>

@@ -41,6 +41,7 @@ import { WebPluginManager } from '@/services/plugin/web'
 import PluginStoreService from '@/services/plugin/web/PluginStoreService'
 import * as UIKit from '@beekeeperstudio/ui-kit'
 import ProductTourPlugin from '@/plugins/ProductTourPlugin'
+import { i18n } from '@/plugins/I18nPlugin'
 
 (async () => {
 
@@ -184,6 +185,7 @@ import ProductTourPlugin from '@/plugins/ProductTourPlugin'
     Vue.use(ProductTourPlugin, { store, utility })
 
     const app = new Vue({
+      i18n,
       render: h => h(App),
       store,
       mounted() {

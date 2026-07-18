@@ -5,25 +5,25 @@
       :class="{ ok: agentAvailable, missing: !agentAvailable }"
       v-tooltip="agentTooltip"
     >
-      <span>Agent</span>
+      <span>{{ $t('connection.ssh.auto.agent') }}</span>
     </span>
     <span
       class="badge"
       :class="{ ok: sshConfigExists, missing: !sshConfigExists }"
       v-tooltip="configLabel"
     >
-      <span>SSH Config</span>
+      <span>{{ $t('connection.ssh.auto.sshConfig') }}</span>
     </span>
     <span
       class="badge"
       :class="{ ok: !!defaultSshIdentityFile, missing: !defaultSshIdentityFile }"
       v-tooltip="defaultKeyLabel"
     >
-      <span>Default Key</span>
+      <span>{{ $t('connection.ssh.auto.defaultKey') }}</span>
     </span>
     <button
       class="btn btn-fab"
-      v-tooltip="'About Automatic mode'"
+      v-tooltip="$t('connection.ssh.auto.about')"
       type="button"
       @click.prevent="$modal.show('auto-mode-help')"
     >
@@ -38,42 +38,39 @@
       >
         <div class="dialog-content">
           <div class="dialog-c-title">
-            Automatic SSH authentication
+            {{ $t('connection.ssh.auto.helpTitle') }}
           </div>
-          <p>
-            Like <code>ssh</code> on the command line, each source below is
-            tried in order — the first one that authenticates is used.
-          </p>
+          <p v-html="$t('connection.ssh.auto.helpIntro')" />
           <ol class="auto-mode-help-list">
             <li>
               <div class="list-item-heading">
-                <strong>SSH agent</strong>
+                <strong>{{ $t('connection.ssh.auto.helpAgent') }}</strong>
                 <i v-if="sshAuthSock" class="material-icons">check</i>
               </div>
               <div class="list-item-body">
                 <code v-if="sshAuthSock">{{ privacyMode ? '******' : sshAuthSock }}</code>
-                <span v-else-if="isWindows">Not set — PuTTY's pageant will be used if it's running.</span>
-                <span v-else>Not detected — skipped.</span>
+                <span v-else-if="isWindows">{{ $t('connection.ssh.auto.notSetPageant') }}</span>
+                <span v-else>{{ $t('connection.ssh.auto.notDetected') }}</span>
               </div>
             </li>
             <li>
               <div class="list-item-heading">
-                <strong>SSH config</strong>
+                <strong>{{ $t('connection.ssh.auto.helpConfig') }}</strong>
                 <i v-if="sshConfigExists" class="material-icons">check</i>
               </div>
               <div class="list-item-body">
                 <code v-if="sshConfigExists">{{ privacyMode ? '******' : sshConfigPath }}</code>
-                <span v-else>Not detected — skipped.</span>
+                <span v-else>{{ $t('connection.ssh.auto.notDetected') }}</span>
               </div>
             </li>
             <li>
               <div class="list-item-heading">
-                <strong>Default key </strong>
+                <strong>{{ $t('connection.ssh.auto.helpDefaultKey') }} </strong>
                 <i v-if="defaultSshIdentityFile" class="material-icons">check</i>
               </div>
               <div class="list-item-body">
                 <code v-if="defaultSshIdentityFile">{{ privacyMode ? '******' : defaultSshIdentityFile }}</code>
-                <span v-else>Not detected — skipped.</span>
+                <span v-else>{{ $t('connection.ssh.auto.notDetected') }}</span>
               </div>
             </li>
           </ol>
@@ -83,14 +80,14 @@
             class="btn btn-flat"
             href="https://docs.beekeeperstudio.io/user_guide/connecting/connecting/#automatic-authentication-default"
           >
-            Learn more
+            {{ $t('connection.action.learnMore') }}
           </a>
           <button
             class="btn btn-primary"
             type="button"
             @click.prevent="$modal.hide('auto-mode-help')"
           >
-            Close
+            {{ $t('connection.action.close') }}
           </button>
         </div>
       </modal>
@@ -123,13 +120,19 @@ export default {
       return !!this.sshAuthSock || this.isWindows
     },
     agentTooltip() {
-      return this.agentAvailable ? 'Using SSH agent' : 'No SSH agent'
+      return this.agentAvailable
+        ? this.$t('connection.ssh.auto.usingAgent')
+        : this.$t('connection.ssh.auto.noAgent')
     },
     configLabel() {
-      return this.sshConfigExists ? 'Using SSH config' : 'No SSH config'
+      return this.sshConfigExists
+        ? this.$t('connection.ssh.auto.usingConfig')
+        : this.$t('connection.ssh.auto.noConfig')
     },
     defaultKeyLabel() {
-      return this.defaultSshIdentityFile ? 'Using default key' : 'No default key'
+      return this.defaultSshIdentityFile
+        ? this.$t('connection.ssh.auto.usingDefaultKey')
+        : this.$t('connection.ssh.auto.noDefaultKey')
     },
     defaultKeyCandidates() {
       const sshDir = this.homeDirectory

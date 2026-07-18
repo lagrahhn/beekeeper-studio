@@ -7,7 +7,7 @@
       <div v-kbd-trap="true">
         <div class="dialog-content">
           <div class="dialog-c-title">
-            Keyboard Shortcuts
+            {{ $t('modal.shortcuts.title') }}
           </div>
           <a class="close-btn btn btn-fab" href="#" @click.prevent="close">
             <i class="material-icons">clear</i>
@@ -15,7 +15,7 @@
           <div class="search-wrapper">
             <input
               type="text"
-              placeholder="Search shortcuts"
+              :placeholder="$t('modal.shortcuts.search')"
               v-model="searchQuery"
             >
             <span
@@ -67,7 +67,7 @@
               v-if="!filteredSections.length"
               class="no-matching-results"
             >
-              No matching results
+              {{ $t('modal.shortcuts.empty') }}
             </div>
           </div>
         </div>

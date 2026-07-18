@@ -29,16 +29,16 @@
                 @click="share"
               >
                 <i class="material-icons">share</i>
-                Share
+                {{ $t('connection.action.share') }}
               </button>
               <ImportButton :config="config" :disabled="editingDisabled">
-                Import from URL
+                {{ $t('connection.action.importFromUrl') }}
               </ImportButton>
             </div>
-            <error-alert :error="errors" title="Please fix the following errors" />
+            <error-alert :error="errors" :title="$t('connection.error.formValidation')" />
             <form @action="submit" v-if="config">
               <div class="form-group">
-                <label for="connection-select">Connection Type</label>
+                <label for="connection-select">{{ $t('connection.field.connectionType') }}</label>
                 <select
                   name="connectionType"
                   class="form-control custom-select"
@@ -47,7 +47,7 @@
                   :disabled="editingDisabled"
                 >
                   <option disabled hidden value="null">
-                    Select a connection type...
+                    {{ $t('connection.field.connectionTypePlaceholder') }}
                   </option>
                   <option :key="`${t.value}-${t.name}`" v-for="t in communityConnectionTypes" :value="t.value">
                     {{ t.name }}
@@ -198,8 +198,8 @@
                       name="readOnlyMode"
                       v-model="config.readOnlyMode"
                     >
-                    <span>Read Only Mode</span>
-                    <i v-if="!isUltimate" v-tooltip="'Upgrade to use Read Only Mode'" class="material-icons">stars</i>
+                    <span>{{ $t('connection.field.readOnlyMode') }}</span>
+                    <i v-if="!isUltimate" v-tooltip="$t('connection.tooltip.readOnlyUpgrade')" class="material-icons">stars</i>
                     <!-- <i class="material-icons" v-tooltip="'Limited to '">help_outlined</i> -->
                   </label>
                 </div>
@@ -213,7 +213,7 @@
                       type="button"
                       @click.prevent="testConnection"
                     >
-                      Test
+                      {{ $t('connection.action.test') }}
                     </button>
                     <button
                       :disabled="testing || connecting"
@@ -221,7 +221,7 @@
                       type="submit"
                       @click.prevent="submit"
                     >
-                      Connect
+                      {{ $t('connection.action.connect') }}
                     </button>
                   </div>
                 </div>
@@ -256,17 +256,16 @@
           />
           <template v-if="!config.connectionType">
             <div class="pitch" v-if="!isUltimate">
-              🌟 <strong>Upgrade</strong> to access the JSON sidebar, AI shell, robust import/export and much more!
-              <a href="https://beekeeperstudio.io/pricing" class="">Upgrade</a>.
+              {{ $t('connection.pitch.upgrade') }}
+              <a href="https://beekeeperstudio.io/pricing" class="">{{ $t('connection.action.upgrade') }}</a>.
             </div>
             <div class="pitch" v-else-if="isTrial">
-              🌟 <strong>Trial expires {{ $bks.timeAgo(trialLicense.validUntil) }}</strong> Upgrade now to make sure you
-              don't lose access.
-              <a href="https://beekeeperstudio.io/pricing" class="">Upgrade</a>.
+              {{ $t('connection.pitch.trial', { time: $bks.timeAgo(trialLicense.validUntil) }) }}
+              <a href="https://beekeeperstudio.io/pricing" class="">{{ $t('connection.action.upgrade') }}</a>.
             </div>
             <div class="pitch" v-else>
-              🌟 <strong>AI Shell</strong> - Let an LLM explore your database and write SQL for you. Bring your own API key. Simply open a new tab to get started.
-              <a href="https://www.beekeeperstudio.io/features/sql-ai">Learn more</a>
+              {{ $t('connection.pitch.aiShell') }}
+              <a href="https://www.beekeeperstudio.io/features/sql-ai">{{ $t('connection.action.learnMore') }}</a>
             </div>
           </template>
         </div>
@@ -387,7 +386,7 @@ export default Vue.extend({
     },
     pageTitle() {
       if (this.isNewConnection) {
-        return "New Connection"
+        return this.$t('connection.title.new')
       } else {
         return this.config.name
       }
@@ -497,8 +496,8 @@ export default Vue.extend({
       if (!warnings || warnings.length === 0) return
       const escaped = warnings.map((w) => escapeHtml(w))
       const body = escaped.length === 1
-        ? `<strong>SSH config</strong><br>${escaped[0]}`
-        : `<strong>SSH config warnings</strong><ul class="noty-warning-list">${escaped.map((w) => `<li>${w}</li>`).join('')}</ul>`
+        ? `<strong>${this.$t('connection.ssh.configTitle')}</strong><br>${escaped[0]}`
+        : `<strong>${this.$t('connection.ssh.configWarningsTitle')}</strong><ul class="noty-warning-list">${escaped.map((w) => `<li>${w}</li>`).join('')}</ul>`
       this.$noty.warning(body, { timeout: 8000, allowRawHtml: true })
     },
     async maybeLoadSqlite({ files }) {
@@ -512,7 +511,7 @@ export default Vue.extend({
         this.config = conf;
         this.submit();
       } catch {
-        this.$noty.error(`Unable to open '${file.name}'. It is not a valid SQLite file.`);
+        this.$noty.error(this.$t('connection.toast.invalidSqlite', { file: file.name }));
       }
 
     },
@@ -527,7 +526,7 @@ export default Vue.extend({
       this.connectionError = null
     },
     async remove(config) {
-      if (!await this.$confirm(`Delete "${config.name}"?`, undefined, { variant: "danger" })) {
+      if (!await this.$confirm(this.$t('connection.confirm.delete', { name: config.name }), undefined, { variant: "danger" })) {
         return
       }
       if (this.config === config) {
@@ -540,19 +539,19 @@ export default Vue.extend({
       }
       await this.$store.dispatch('pinnedConnections/remove', config)
       await this.$store.dispatch('data/connections/remove', config)
-      this.$noty.success(`${config.name} deleted`)
+      this.$noty.success(this.$t('connection.toast.deleteSuccess', { name: config.name }))
     },
     async duplicate(config) {
       // Duplicates ES 6 class of the connection, without any reference to the old one.
       const duplicateConfig = await this.$store.dispatch('data/connections/clone', config)
-      duplicateConfig.name = 'Copy of ' + duplicateConfig.name
+      duplicateConfig.name = this.$t('connection.duplicate.namePrefix', { name: duplicateConfig.name })
 
       try {
         const id = await this.$store.dispatch('data/connections/save', duplicateConfig)
-        this.$noty.success(`The connection was successfully duplicated!`)
+        this.$noty.success(this.$t('connection.toast.duplicateSuccess'))
         this.config = this.connections.find((c) => c.id === id) || this.config
       } catch (ex) {
-        this.$noty.error(`Could not duplicate Connection: ${ex.message}`)
+        this.$noty.error(this.$t('connection.toast.duplicateError', { message: ex.message }))
       }
 
     },
@@ -580,7 +579,7 @@ export default Vue.extend({
       } catch (ex) {
         console.log("CONNECTION ERROR", ex)
         this.connectionError = ex
-        this.$noty.error("Error establishing a connection")
+        this.$noty.error(this.$t('connection.toast.connectError'))
         log.error(ex)
       } finally {
         this.connecting = false
@@ -603,11 +602,11 @@ export default Vue.extend({
         this.connectionError = null
         const connected = await this.$store.dispatch('test', this.config)
         if (!connected) return false
-        this.$noty.success("Connection looks good!")
+        this.$noty.success(this.$t('connection.toast.testSuccess'))
         return true
       } catch (ex) {
         this.connectionError = ex
-        this.$noty.error("Error establishing a connection")
+        this.$noty.error(this.$t('connection.toast.connectError'))
       } finally {
         this.testing = false
         this.afterConnect()
@@ -618,7 +617,7 @@ export default Vue.extend({
         this.errors = null
         this.connectionError = null
         if (!this.config.name) {
-          throw new Error("Name is required")
+          throw new Error(this.$t('connection.error.nameRequired'))
         }
         // create token cache for azure auth
         if (this.config.azureAuthOptions?.azureAuthEnabled && !this.config.authId) {
@@ -634,20 +633,20 @@ export default Vue.extend({
           await this.$store.dispatch('data/usedconnections/save', this.config);
         }
 
-        this.$noty.success("Connection Saved")
+        this.$noty.success(this.$t('connection.toast.saveSuccess'))
         // we want to fetch the saved one in case it's changed
         const connection = this.connections.find((c) => c.id === id)
         this.edit(connection)
       } catch (ex) {
         console.error(ex)
         this.errors = [ex.message]
-        this.$noty.error("Could not save connection information")
+        this.$noty.error(this.$t('connection.toast.saveError'))
       }
     },
     handleErrorMessage(message) {
       if (message) {
         this.errors = [message]
-        this.$noty.error("Could not parse connection URL.")
+        this.$noty.error(this.$t('connection.toast.parseUrlError'))
       } else {
         this.errors = null
       }

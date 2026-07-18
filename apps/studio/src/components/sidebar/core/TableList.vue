@@ -10,7 +10,7 @@
           <input
             class="filter-input"
             type="text"
-            placeholder="Filter"
+            :placeholder="$t('common.filter')"
             v-model="filterQuery"
           >
           <x-buttons class="filter-actions">
@@ -22,7 +22,7 @@
             </x-button>
             <x-button
               v-if="this.dialect != 'mongodb'"
-              :title="entitiesHidden ? 'Filter active' : 'No filters'"
+              :title="entitiesHidden ? $t('sidebar.entities.filterActive') : $t('sidebar.entities.noFilters')"
               class="btn btn-fab btn-link action-item"
               :class="{active: entitiesHidden}"
               menu
@@ -34,21 +34,21 @@
                     type="checkbox"
                     v-model="showTables"
                   >
-                  <span>Tables</span>
+                  <span>{{ $t('sidebar.entities.tables') }}</span>
                 </label>
                 <label>
                   <input
                     type="checkbox"
                     v-model="showViews"
                   >
-                  <span>Views</span>
+                  <span>{{ $t('sidebar.entities.views') }}</span>
                 </label>
                 <label v-if="supportsRoutines">
                   <input
                     type="checkbox"
                     v-model="showRoutines"
                   >
-                  <span>Routines</span>
+                  <span>{{ $t('sidebar.entities.routines') }}</span>
                 </label>
                 <x-menuitem />
               </x-menu>
@@ -83,14 +83,14 @@
       ref="tables"
     >
       <div class="list-heading">
-        <span class="sub">Entities</span>
+        <span class="sub">{{ $t('sidebar.entities.title') }}</span>
         <span
-          :title="`Total Entities`"
+          :title="$t('sidebar.entities.total')"
           class="badge"
           v-if="!filterQuery"
         >{{ totalEntities }}</span>
         <span
-          :title="`${totalFilteredEntities} hidden by filters`"
+          :title="$t('sidebar.entities.hiddenByFilters', { count: totalFilteredEntities })"
           class="badge"
           v-else
           :class="{active: entitiesHidden}"
@@ -104,21 +104,21 @@
             <span>{{ totalHiddenEntities > 99 ? '99+' : totalHiddenEntities }}</span>
           </span>
           <div class="hi-tooltip bks-tooltip bks-tooltip-bottom-center">
-            <span>Right click an entity to hide it. </span>
-            <a @click="$modal.show('hidden-entities')">View hidden</a><span>.</span>
+            <span>{{ $t('sidebar.entities.hideHint') }} </span>
+            <a @click="$modal.show('hidden-entities')">{{ $t('sidebar.entities.viewHidden') }}</a><span>.</span>
           </div>
         </span>
         <div class="actions">
           <button
             @click.prevent="toggleExpandCollapse"
-            :title="isExpanded ? 'Collapse All' : 'Expand All'"
+            :title="isExpanded ? $t('sidebar.entities.collapseAll') : $t('sidebar.entities.expandAll')"
             :disabled="tablesLoading"
           >
             <i class="material-icons">{{ isExpanded ? 'unfold_less' : 'unfold_more' }}</i>
           </button>
           <button
             @click.prevent="refreshTables"
-            :title="'Refresh'"
+            :title="$t('common.refresh')"
             :disabled="tablesLoading"
           >
             <i class="material-icons">refresh</i>
@@ -135,7 +135,7 @@
               <x-menuitem
                 :disabled="tablesLoading || createDisabled"
                 @click.prevent="newTable"
-                :title="createDisabled ? `Creating tables is not supported for ${dialect}` : ''"
+                :title="createDisabled ? $t('sidebar.entities.createUnsupported', { dialect }) : ''"
               >
                 <x-label>
                   {{ newTableOrCollection }}
@@ -144,10 +144,10 @@
               <x-menuitem
                 :disabled="tablesLoading || createDisabled"
                 @click.prevent="newTableFromFile"
-                :title="createDisabled ? `Creating tables is not supported for ${dialect}` : ''"
+                :title="createDisabled ? $t('sidebar.entities.createUnsupported', { dialect }) : ''"
               >
                 <x-label>
-                  {{ newTableOrCollection }} from File
+                  {{ $t('sidebar.entities.fromFile', { name: newTableOrCollection }) }}
                   <i
                     v-if="$store.getters.isCommunity"
                     class="material-icons menu-icon"
@@ -167,10 +167,10 @@
         v-if="!tablesLoading && (!tables || tables.length === 0)"
       >
         <p class="no-entities" v-if="database">
-          There are no entities in the <strong>{{ database }}</strong> database
+          {{ $t('sidebar.entities.emptyWithDb', { db: database }) }}
         </p>
         <p class="no-entities" v-else>
-          Please select a database to see tables, views, and other entities
+          {{ $t('sidebar.entities.emptyNoDb') }}
         </p>
       </div>
     </nav>
@@ -230,9 +230,9 @@
       },
       newTableOrCollection() {
         // FIXME: shouldn't be doing dialect checks like this.
-        if (this.dialect === 'mongodb') return 'New Collection'
+        if (this.dialect === 'mongodb') return this.$t('sidebar.entities.newCollection')
 
-        return 'New Table'
+        return this.$t('sidebar.entities.newTable')
       },
       totalEntities() {
         return this.tables.length + this.routines.length - this.hiddenEntities.length
@@ -345,7 +345,7 @@
           this.refreshExpandedColumns()
           this.refreshPinnedColumns()
         } catch (ex) {
-          this.$noty.error(`Unable to refresh tables ${ex.message}`)
+          this.$noty.error(this.$t('sidebar.entities.refreshError', { message: ex.message }))
         }
       },
       newTable() {

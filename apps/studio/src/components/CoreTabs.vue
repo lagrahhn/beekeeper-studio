@@ -59,10 +59,10 @@
       <a
         @click.prevent="showUpgradeModal"
         class="btn btn-brand btn-icon btn-upgrade"
-        v-tooltip="'Upgrade for: backup/restore, import from file, larger query results, and more!'"
+        v-tooltip="$t('upgrade.bannerTooltip')"
         v-if="$store.getters.isCommunity"
       >
-        <i class="material-icons">stars</i> Upgrade
+        <i class="material-icons">stars</i> {{ $t('common.upgrade') }}
       </a>
     </div>
     <x-progressbar v-if="activeTab?.isLoading" />
@@ -184,11 +184,11 @@
         <div v-kbd-trap="true">
           <div class="dialog-content">
             <div class="dialog-c-title">
-              Really {{ this.dbAction | titleCase }} <span class="tab-like"><tab-icon
+              {{ $t('tabAction.reallyAction', { action: localizedDbAction }) }} <span class="tab-like"><tab-icon
                 :tab="tabIcon"
               /> {{ this.dbElement }}</span>?
             </div>
-            <p>This change cannot be undone</p>
+            <p>{{ $t('tabAction.cannotUndo') }}</p>
           </div>
           <div class="vue-dialog-buttons">
             <span class="expand" />
@@ -197,14 +197,14 @@
               @click.prevent="$modal.hide(modalName)"
               class="btn btn-sm btn-flat"
             >
-              Cancel
+              {{ $t('common.cancel') }}
             </button>
             <button
               @focusout="sureOpen && $refs.no && $refs.no.focus()"
               @click.prevent="completeDeleteAction"
               class="btn btn-sm btn-primary"
             >
-              {{ this.titleCaseAction }} {{ this.dbElement }}
+              {{ localizedDbAction }} {{ this.dbElement }}
             </button>
           </div>
         </div>
@@ -225,7 +225,7 @@
             v-if="this.dialectData.disabledFeatures.duplicateTable"
           >
             <div class="dialog-c-title text-center">
-              Table Duplication not supported for {{ this.dialectTitle }} yet. Stay tuned!
+              {{ $t('tabAction.dupUnsupported') }}
             </div>
           </div>
           <div
@@ -233,11 +233,11 @@
             v-else
           >
             <div class="dialog-c-title">
-              {{ this.dbAction | titleCase }} <span class="tab-like"><tab-icon :tab="tabIcon" />
+              {{ localizedDbAction }} <span class="tab-like"><tab-icon :tab="tabIcon" />
                 {{ this.dbElement }}</span>?
             </div>
             <div class="form-group">
-              <label for="duplicateTableName">New table name</label>
+              <label for="duplicateTableName">{{ $t('tabAction.newTableName') }}</label>
               <input
                 type="text"
                 name="duplicateTableName"
@@ -261,7 +261,7 @@
               @click.prevent="$modal.hide(duplicateTableModal)"
               class="btn btn-sm btn-flat"
             >
-              Cancel
+              {{ $t('common.cancel') }}
             </button>
             <pending-changes-button
               :submit-apply="duplicateTable"
@@ -274,7 +274,7 @@
 
     <confirmation-modal :id="confirmModalId">
       <template #title>
-        Really close
+        {{ $t('tabAction.reallyClose') }}
         <span
           class="tab-like"
           v-if="closingTab"
@@ -284,7 +284,7 @@
         ?
       </template>
       <template #message>
-        You will lose unsaved changes
+        {{ $t('tabAction.loseChanges') }}
       </template>
     </confirmation-modal>
 
@@ -413,6 +413,13 @@ export default Vue.extend({
     titleCaseAction() {
       return _.capitalize(this.dbAction)
     },
+    localizedDbAction() {
+      const action = this.dbAction?.toLowerCase()
+      if (action === 'drop') return this.$t('sidebar.context.drop')
+      if (action === 'truncate') return this.$t('sidebar.context.truncate')
+      if (action === 'duplicate') return this.$t('common.duplicate')
+      return this.titleCaseAction
+    },
     modalName() {
       return "dropTruncateModal"
     },
@@ -505,7 +512,7 @@ export default Vue.extend({
     completeDeleteAction() {
       const { schema, name: dbName, entityType } = this.dbDeleteElementParams
       if (entityType !== 'table' && this.dbAction == 'truncate') {
-        this.$noty.warning("Sorry, you can only truncate tables.")
+        this.$noty.warning(this.$t('tabAction.truncateTablesOnly'))
         return;
       }
       this.$modal.hide(this.modalName)
@@ -526,7 +533,7 @@ export default Vue.extend({
             await this.connection.truncateElement(dbName, entityType?.toUpperCase(), schema);
           }
 
-          this.$noty.success(`${this.dbAction} completed successfully`)
+          this.$noty.success(this.$t('tabAction.actionSuccess', { action: this.localizedDbAction }))
 
         } catch (ex) {
           this.$noty.error(`Error performing ${this.dbAction}: ${ex.message}`)
@@ -537,12 +544,12 @@ export default Vue.extend({
       const { tableName, schema, entityType } = this.dbDuplicateTableParams
 
       if (entityType !== 'table' && this.dbAction == 'duplicate') {
-        this.$noty.warning("Sorry, you can only duplicate tables.")
+        this.$noty.warning(this.$t('tabAction.duplicateTablesOnly'))
         return;
       }
 
       if (tableName === this.duplicateTableName) {
-        this.$noty.warning("Sorry, you can't duplicate with the same name.")
+        this.$noty.warning(this.$t('tabAction.duplicateSameName'))
         return;
       }
 
@@ -576,12 +583,12 @@ export default Vue.extend({
       const { tableName, schema, entityType } = this.dbDuplicateTableParams
 
       if (entityType !== 'table' && this.dbAction == 'duplicate') {
-        this.$noty.warning("Sorry, you can only duplicate tables.")
+        this.$noty.warning(this.$t('tabAction.duplicateTablesOnly'))
         return;
       }
 
       if (tableName === this.duplicateTableName) {
-        this.$noty.warning("Sorry, you can't duplicate with the same name.")
+        this.$noty.warning(this.$t('tabAction.duplicateSameName'))
         return;
       }
 
@@ -607,7 +614,7 @@ export default Vue.extend({
           }, 500)
 
 
-          this.$noty.success(`${this.dbAction} completed successfully`)
+          this.$noty.success(this.$t('tabAction.actionSuccess', { action: this.localizedDbAction }))
 
         } catch (ex) {
           this.$noty.error(`Error performing ${this.dbAction}: ${ex.message}`)
@@ -715,13 +722,13 @@ export default Vue.extend({
     },
     getNextQueryTitle(queryTitle?) {
       let qNum = 0;
-      let tabName = "New Query";
+      let tabName = this.$t('tab.newQuery');
       if (queryTitle) {
         tabName = queryTitle
       } else {
         do {
           qNum = qNum + 1;
-          tabName = `Query #${qNum}`;
+          tabName = this.$t('tab.queryNumber', { n: qNum });
         } while (this.tabItems.filter((t) => t.title === tabName).length > 0);
       }
 
@@ -769,7 +776,7 @@ export default Vue.extend({
     importExportTables() {
       // we want this to open a tab with the schema and tables open
       const t = { tabType: 'import-export-database' }
-      t.title = `Data Export`
+      t.title = this.$t('tab.dataExport')
       t.unsavedChanges = false
       const existing = this.tabItems.find((tab) => matches(tab, t))
       if (existing) return this.$store.dispatch('tabs/setActive', existing)
@@ -777,7 +784,7 @@ export default Vue.extend({
     },
     backupDatabase() {
       const t = { tabType: 'backup' }
-      t.title = 'Backup';
+      t.title = this.$t('tab.backup');
       t.unsavedChanges = false;
       const existing = this.tabItems.find((tab) => matches(tab, t));
       if (existing) return this.$store.dispatch('tabs/setActive', existing);
@@ -794,7 +801,7 @@ export default Vue.extend({
         return;
       }
       const t = { tabType: 'import-table' }
-      t.title = table ? `Import Table: ${table.name}` : 'Create Table and Import Data'
+      t.title = table ? this.$t('tab.importTable', { name: table.name }) : this.$t('tab.createAndImport')
       t.unsavedChanges = false
       if (table) {
         t.schemaName = table.schema
@@ -806,7 +813,7 @@ export default Vue.extend({
     },
     restoreDatabase() {
       const t = { tabType: 'restore' };
-      t.title = 'Restore';
+      t.title = this.$t('tab.restore');
       t.unsavedChanges = false;
       const existing = this.tabItems.find((tab) => matches(tab, t));
       if (existing) return this.$store.dispatch('tabs/setActive', existing);
@@ -1121,8 +1128,8 @@ export default Vue.extend({
       const unsavedTabs = this.tabs.filter((tab) => tab.unsavedChanges)
       if (unsavedTabs.length > 0) {
         const confirmed = await this.$confirm(
-          'Close all tabs?',
-          `You have ${unsavedTabs.length} unsaved ${this.$pluralize('tab', unsavedTabs.length)}. Are you sure?`
+          this.$t('tab.closeAll'),
+          this.$t('tab.closeUnsavedBody', { count: unsavedTabs.length })
         )
         if (!confirmed) return
       }
@@ -1133,8 +1140,8 @@ export default Vue.extend({
       const unsavedTabs = others.filter((t) => t.unsavedChanges)
       if (unsavedTabs.length > 0) {
         const confirmed = await this.$confirm(
-          'Close other tabs?',
-          `You have ${unsavedTabs.length} unsaved ${this.$pluralize('tab', unsavedTabs.length)}. Are you sure?`
+          this.$t('tab.closeOthers'),
+          this.$t('tab.closeUnsavedBody', { count: unsavedTabs.length })
         )
         if (!confirmed) return
       }
@@ -1153,8 +1160,8 @@ export default Vue.extend({
       const unsavedTabs = tabsToRight.filter((t) => t.unsavedChanges)
       if (unsavedTabs.length > 0) {
         const confirmed = await this.$confirm(
-          'Close tabs to the right?',
-          `You have ${unsavedTabs.length} unsaved ${this.$pluralize('tab', unsavedTabs.length)} to be closed. Are you sure?`
+          this.$t('tab.closeToRight'),
+          this.$t('tab.closeUnsavedRightBody', { count: unsavedTabs.length })
         )
         if (!confirmed) return
       }
@@ -1169,7 +1176,7 @@ export default Vue.extend({
       const tab = duplicate(other);
 
       if (tab.tabType === 'query') {
-        tab.title = "Query #" + (this.tabItems.length + 1)
+        tab.title = this.$t('tab.queryNumber', { n: this.tabItems.length + 1 })
         tab.unsavedChanges = true
       }
       this.addTab(tab)

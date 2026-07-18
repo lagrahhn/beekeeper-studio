@@ -6,7 +6,7 @@
         v-if="selectedAuditId == null && !loadingList && !loadingPreview"
         class="empty-state"
       >
-        No history yet.
+        {{ $t('queryHistory.empty') }}
       </div>
       <merge-text-editor
         v-else-if="hasPreviewContent"
@@ -21,11 +21,11 @@
     </section>
     <section class="audit-list" ref="auditList">
       <header class="sub">
-        <span>Query Edit History</span>
+        <span>{{ $t('queryHistory.title') }}</span>
         <button
           class="close-btn btn btn-flat btn-fab"
           type="button"
-          aria-label="Close"
+          :aria-label="$t('common.close')"
           @click="$emit('close')"
         >
           <i class="material-icons">close</i>
@@ -42,8 +42,8 @@
                 :aria-current="selectedAuditId === 'unsaved' ? 'true' : 'false'"
                 @click="selectAudit('unsaved')"
               >
-                <span class="current-version-badge">Current version</span>
-                <span class="title">Currently unsaved changes</span>
+                <span class="current-version-badge">{{ $t('queryHistory.currentVersion') }}</span>
+                <span class="title">{{ $t('queryHistory.unsavedChanges') }}</span>
               </button>
             </li>
           </ul>
@@ -74,7 +74,7 @@
                   class="current-version-badge"
                   v-if="audit.isCurrentVersion"
                 >
-                  Current version
+                  {{ $t('queryHistory.currentVersion') }}
                 </span>
                 <time class="title" v-text="audit.time" />
                 <span class="editor-label">{{ audit.user }}</span>
@@ -88,12 +88,12 @@
         <div>
           <label class="checkbox-group">
             <input type="checkbox" v-model="showDiff" class="form-control">
-            <span>Highlight changes</span>
+            <span>{{ $t('queryHistory.highlight') }}</span>
           </label>
         </div>
         <div>
           <button class="btn btn-flat" type="button" @click="$emit('close')">
-            Close
+            {{ $t('common.close') }}
           </button>
           <button
             v-if="query?.canWrite"
@@ -104,7 +104,7 @@
               isCurrentVersion() || restoring || selectedAuditId === 'unsaved' || loadingList
             "
           >
-            Restore this version
+            {{ $t('queryHistory.restore') }}
           </button>
         </div>
       </footer>
@@ -433,9 +433,9 @@ export default Vue.extend({
         return;
       }
       const confirmed = await this.$confirm(
-        "Restore this version?",
-        "The current query text will be replaced with this revision. This will create a new entry in the edit history.",
-        { confirmLabel: "Restore" }
+        this.$t('queryHistory.restoreConfirm'),
+        this.$t('queryHistory.restoreBody'),
+        { confirmLabel: this.$t('queryHistory.restore') }
       );
       if (!confirmed) {
         return;

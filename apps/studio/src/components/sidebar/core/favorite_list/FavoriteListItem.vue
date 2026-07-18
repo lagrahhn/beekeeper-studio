@@ -76,37 +76,37 @@ export default Vue.extend({
 
       const options = [
         {
-          name: "Open",
+          name: this.$t('sidebar.queries.menu.open'),
           handler: ({ item }) => this.$emit('open', item)
         },
         {
-          name: "View Edit History",
+          name: this.$t('sidebar.queries.menu.editHistory'),
           handler: ({ item }) => this.$emit('open-history', item)
         },
         { type: 'divider' },
         {
-          name: "Share",
+          name: this.$t('sidebar.queries.menu.share'),
           slug: 'share',
           handler: this.share,
           hideIf: !this.isCloud || !this.item.id,
         },
         {
-          name: "Duplicate",
+          name: this.$t('sidebar.queries.menu.duplicate'),
           handler: ({ item }) => this.$emit('duplicate', item)
         },
         {
-          name: "Export",
+          name: this.$t('sidebar.queries.menu.export'),
           handler: ({ item }) => this.$emit('export', item)
         },
         { type: 'divider' },
         {
-          name: "Rename",
+          name: this.$t('sidebar.queries.menu.rename'),
           handler: () => {
             this.rename = true;
           },
         },
         {
-          name: "Move",
+          name: this.$t('sidebar.queries.menu.move'),
           handler: () => {
             this.trigger(AppEvent.openMoveFileModal, {
               type: "query",
@@ -116,7 +116,7 @@ export default Vue.extend({
           hideIf: this.folders.length === 0,
         },
         {
-          name: "Delete",
+          name: this.$t('sidebar.queries.menu.delete'),
           handler: ({ item }) => this.$emit('remove', item)
         },
       ].filter(({ hideIf }) => !hideIf)
@@ -144,7 +144,7 @@ export default Vue.extend({
           title,
         });
       } catch (ex) {
-        this.$noty.error(`Rename error: ${ex.userMessage ?? ex.message}`)
+        this.$noty.error(this.$t('sidebar.queries.errorRename', { message: ex.userMessage ?? ex.message }))
       } finally {
         this.rename = false;
       }

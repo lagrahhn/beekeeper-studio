@@ -7,21 +7,21 @@
         <div class="title-block" :class="{ triggered }">
           <div v-if="triggered" class="eyebrow">
             <i class="material-icons">lock</i>
-            <span>Upgrade required</span>
+            <span>{{ $t('upgrade.required') }}</span>
           </div>
           <h2 class="title">
-            {{ triggered ? `Unlock ${featureName}` : 'Upgrade Beekeeper Studio' }}
+            {{ triggered ? $t('upgrade.unlock', { feature: featureName }) : $t('upgrade.upgradeApp') }}
           </h2>
         </div>
       </div>
       <p v-if="triggered" class="subtitle">
-        … plus a bunch of other intuitive and useful features.
+        {{ $t('upgrade.plusMoreFeatures') }}
       </p>
 
       <!-- What you unlock -->
       <div class="unlock-section">
         <div class="section-label">
-          What you unlock by upgrading
+          {{ $t('upgrade.whatYouUnlock') }}
         </div>
         <ul class="unlock-list">
           <li
@@ -43,8 +43,8 @@
               href="#"
               @click.prevent="learnMore"
             >
-              …and much, much more
-              <span class="link-emphasis">see the full list</span>
+              {{ $t('upgrade.andMuchMore') }}
+              <span class="link-emphasis">{{ $t('upgrade.seeFullList') }}</span>
               <i class="material-icons">arrow_forward</i>
             </a>
           </li>
@@ -75,11 +75,11 @@
     </div>
 
     <!-- Lifetime license footer band -->
-    <div class="lifetime-footer" v-tooltip="'Subscribe for 12+ months and get lifetime access to any version released within your subscription period.'">
+    <div class="lifetime-footer" v-tooltip="$t('upgrade.lifetimeTooltip')">
       <i class="material-icons">all_inclusive</i>
       <span>
-        <strong>Lifetime license</strong>
-        - included as part of every subscription.<span class="asterisk">*</span>
+        <strong>{{ $t('upgrade.lifetimeLicense') }}</strong>
+        - {{ $t('upgrade.lifetimeIncluded') }}<span class="asterisk">*</span>
       </span>
     </div>
   </div>
@@ -95,29 +95,29 @@ const UPGRADE_URL = 'https://www.beekeeperstudio.io/upgrade'
 const FEATURES = [
   {
     id: 'ai',
-    title: 'SQL AI Shell',
-    blurb: 'Bring your own model; Claude, OpenAI, Gemini, or local.',
+    titleKey: 'upgrade.features.ai.title',
+    blurbKey: 'upgrade.features.ai.blurb',
     icon: 'auto_awesome',
     color: 'var(--bks-brand-pink, #ff78f7)'
   },
   {
     id: 'json',
-    title: 'JSON Sidebar',
-    blurb: 'View any row as JSON and expand foreign keys inline.',
+    titleKey: 'upgrade.features.json.title',
+    blurbKey: 'upgrade.features.json.blurb',
     icon: 'data_object',
     color: 'var(--bks-item-view, #4ad0ff)'
   },
   {
     id: 'organize',
-    title: 'Folders',
-    blurb: 'Folders, drag-and-drop reordering, color coding.',
+    titleKey: 'upgrade.features.organize.title',
+    blurbKey: 'upgrade.features.organize.blurb',
     icon: 'folder',
     color: 'var(--bks-text, rgba(255,255,255,0.67))'
   },
   {
     id: 'workspaces',
-    title: 'Cloud Workspaces',
-    blurb: 'Sync connections across devices, share a Team folder.',
+    titleKey: 'upgrade.features.workspaces.title',
+    blurbKey: 'upgrade.features.workspaces.blurb',
     icon: 'cloud',
     color: 'var(--bks-brand-secondary, #4ad0ff)'
   }
@@ -146,11 +146,20 @@ export default Vue.extend({
     },
     unlockList(): Array<{ id: string, title: string, blurb: string, icon: string, color: string }> {
       const match = this.featureName
-        ? FEATURES.find((f) => f.title.toLowerCase() === this.featureName!.toLowerCase())
+        ? FEATURES.find((f) => this.$t(f.titleKey).toLowerCase() === this.featureName!.toLowerCase()
+          || f.id === this.featureName!.toLowerCase())
         : null
 
+      const toItem = (f: typeof FEATURES[number]) => ({
+        id: f.id,
+        title: this.$t(f.titleKey),
+        blurb: this.$t(f.blurbKey),
+        icon: f.icon,
+        color: f.color,
+      })
+
       if (match) {
-        return [match, ...FEATURES.filter((f) => f.id !== match.id)]
+        return [toItem(match), ...FEATURES.filter((f) => f.id !== match.id).map(toItem)]
       }
 
       if (this.featureName) {
@@ -161,10 +170,10 @@ export default Vue.extend({
           icon: 'workspace_premium',
           color: 'var(--bks-theme-primary, #fad83b)'
         }
-        return [synthetic, ...FEATURES]
+        return [synthetic, ...FEATURES.map(toItem)]
       }
 
-      return [...FEATURES]
+      return FEATURES.map(toItem)
     }
   },
   methods: {

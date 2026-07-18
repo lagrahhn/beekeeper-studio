@@ -11,37 +11,37 @@
         <div class="dialog-content">
           <div class="dialog-c-title has-icon">
             <i class="material-icons">lock_open</i>
-            Please input your PIN
+            {{ $t('modal.pin.inputYourPin') }}
             <a class="close-btn btn btn-fab" href="#" @click.prevent="close">
               <i class="material-icons">clear</i>
             </a>
           </div>
           <div class="description">
-            <p>Enter your PIN to connect to the database.</p>
+            <p>{{ $t('modal.pin.inputDescription') }}</p>
           </div>
           
           <error-alert v-if="errorMessage" :error="errorMessage" />
           
           <div class="form-group form-group-password">
-            <label for="input-pin">PIN</label>
+            <label for="input-pin">{{ $t('modal.pin.pinLabel') }}</label>
             <input
               id="input-pin"
               name="pin"
               :type="showPin ? 'text' : 'password'"
               v-model="pin"
               ref="pinInput"
-              placeholder="Enter your PIN"
+              :placeholder="$t('modal.pin.enterPin')"
             >
             <i
               class="material-icons password-icon"
               @click="togglePinVisibility"
-              :title="showPin ? 'Hide PIN' : 'Show PIN'"
+              :title="showPin ? $t('modal.pin.hidePin') : $t('modal.pin.showPin')"
             >
               {{ showPin ? "visibility_off" : "visibility" }}
             </i>
           </div>
 
-          <small style="margin-top: 8px; display: block;"><external-link href="https://docs.beekeeperstudio.io/user_guide/configuration#forgot-pin" style="text-decoration: underline;">Forgot your PIN?</external-link></small>
+          <small style="margin-top: 8px; display: block;"><external-link href="https://docs.beekeeperstudio.io/user_guide/configuration#forgot-pin" style="text-decoration: underline;">{{ $t('modal.pin.forgotPin') }}</external-link></small>
         </div>
         <div class="vue-dialog-buttons">
           <button
@@ -49,7 +49,7 @@
             type="button"
             @click.prevent="close"
           >
-            Cancel
+            {{ $t('common.cancel') }}
           </button>
           <button
             class="btn btn-primary"
@@ -57,7 +57,7 @@
             @click.prevent="submit"
             :disabled="submitting"
           >
-            Submit
+            {{ $t('common.submit') }}
           </button>
         </div>
       </form>
@@ -106,7 +106,7 @@ export default Vue.extend({
     },
     submit() {
       if (!this.pin) {
-        this.errorMessage = "PIN is required";
+        this.errorMessage = this.$t('modal.pin.pinRequired');
         return;
       }
 

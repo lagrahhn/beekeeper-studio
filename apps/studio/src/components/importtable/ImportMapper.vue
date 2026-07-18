@@ -10,7 +10,7 @@
           class="form-control"
           v-model="truncateTable"
         >
-        Truncate the table before importing new data
+        {{ $t('import.truncateBeforeImport') }}
       </label>
       <label class="checkbox-group">
         <input
@@ -18,7 +18,7 @@
           class="form-control"
           v-model="runAsUpsert"
         >
-        Import data as an Upsert (Be sure to map a primary key field!)
+        {{ $t('import.upsertHint') }}
       </label>
     </div>
     <form
@@ -29,7 +29,7 @@
         class="form-group"
         v-if="defaultSchema"
       >
-        <label for="schema">Schema</label>
+        <label for="schema">{{ $t('import.schema') }}</label>
         <input
           type="text"
           v-model="newTableSchema"
@@ -37,7 +37,7 @@
         >
       </div>
       <div class="form-group">
-        <label for="table">Table Name</label>
+        <label for="table">{{ $t('import.tableName') }}</label>
         <input
           type="text"
           v-model="newTableName"
@@ -55,7 +55,7 @@
       type="button"
       @click.prevent="$emit('finish')"
     >
-      <span>Review &amp; Execute</span>
+      <span>{{ $t('import.reviewExecute') }}</span>
       <span class="material-icons">
         keyboard_arrow_right
       </span>
@@ -131,14 +131,14 @@ export default {
 
       return [
         {
-          title: 'Map to File Column',
+          title: this.$t('import.mapToFileColumn'),
           field: 'fileColumn',
           editable: false,
           formatter: this.fileColumnFormatter,
           cssClass: 'import-file-column'
         },
         {
-          title: 'New Table Column',
+          title: this.$t('import.newTableColumn'),
           editor: vueEditor(NullableInputEditorVue),
           field: 'tableColumn',
           editable: true,
@@ -146,7 +146,7 @@ export default {
           cssClass: 'import-file-column'
         },
         {
-          title: 'Type',
+          title: this.$t('import.type'),
           field: 'dataType',
           editor: 'list',
           editorParams: autocompleteOptions,
@@ -155,9 +155,9 @@ export default {
           minWidth: 90,
         },
         (this.disabledFeatures?.nullable ? null : {
-          title: 'Nullable',
+          title: this.$t('import.nullable'),
           field: 'nullable',
-          headerTooltip: "Allow this column to contain a null value",
+          headerTooltip: this.$t('import.nullableTooltip'),
           editor: vueEditor(CheckboxEditorVue),
           formatter: vueFormatter(CheckboxFormatterVue),
           formatterParams: {
@@ -169,9 +169,9 @@ export default {
           cssClass: 'import-table-column',
         }),
         (this.disabledFeatures?.primary ? null : {
-          title: 'Primary',
+          title: this.$t('import.primary'),
           field: 'primary',
-          headerTooltip: "Select none, one, or multiple primary keys for your table.  ",
+          headerTooltip: this.$t('import.primaryTooltip'),
           editor: vueEditor(CheckboxEditorVue),
           formatter: vueFormatter(CheckboxFormatterVue),
           formatterParams: {
@@ -185,7 +185,7 @@ export default {
         {
           field: 'trash-button',
           title: null,
-          formatter: (_cell) => `<div class="dynamic-action" title="Remove mapping" />`,
+          formatter: (_cell) => `<div class="dynamic-action" title="${escapeHtml(this.$t('import.removeMapping'))}" />`,
           width: 36,
           minWidth: 36,
           hozAlign: 'center',
@@ -205,13 +205,13 @@ export default {
 
       return [
         {
-          title: 'File Column',
+          title: this.$t('import.fileColumn'),
           field: 'fileColumn',
           formatter: this.fileColumnFormatter,
           cssClass: 'import-file-column'
         },
         {
-          title: 'Table Column',
+          title: this.$t('import.tableColumn'),
           field: 'tableColumn',
           editable: true,
           editor: 'list',
@@ -222,7 +222,7 @@ export default {
         {
           field: 'trash-button',
           title: null,
-          formatter: (_cell) => `<div class="dynamic-action" title="Remove mapping" />`,
+          formatter: (_cell) => `<div class="dynamic-action" title="${escapeHtml(this.$t('import.removeMapping'))}" />`,
           width: 36,
           minWidth: 36,
           hozAlign: 'center',
@@ -338,7 +338,7 @@ export default {
           data: await this.createTableData(),
           columns: this.createTableColumns,
           layout: 'fitColumns',
-          placeholder: 'No Data',
+          placeholder: this.$t('common.noData'),
           columnDefaults: {
             resizable: false,
             headerSort: false,
@@ -354,7 +354,7 @@ export default {
         data: await this.tableData(importedColumns),
         columns: this.importColumns,
         layout: 'fitColumns',
-        placeholder: 'No Data',
+        placeholder: this.$t('common.noData'),
         columnDefaults: {
           resizable: false,
           headerSort: false,
